@@ -1894,7 +1894,7 @@ zeppelin.302 = {
 	flavor = zeppelin.302.f
 
 	event_image = {
-		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_icebergs.dds"
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_disaster.dds"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2181,6 +2181,179 @@ zeppelin.314 = {
 		default_option = yes
 		scope:flight_addict_culture = {
 			add_cultural_obsession = air_travel
+		}
+	}
+}
+
+###########################################################################################################
+
+### Military Operation ###
+
+#Zeppelin 402: Military Operation: Zeppelin Shot
+zeppelin.402 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.402.t
+	desc = zeppelin.402.d
+	flavor = zeppelin.402.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_shot.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+		any_country = {
+			has_war_with = ROOT
+			has_technology_researched = curtiss_modern_aviation_tech
+			any_scope_front = {
+				any_scope_general = {
+					owner = THIS
+					this.commander_military_formation = {
+						OR = {
+							has_mobilization_option = mobilization_option:mobilization_option_aerial_recon
+							has_mobilization_option = mobilization_option:mobilization_option_bomber_squadron
+							has_mobilization_option = mobilization_option:mobilization_option_advanced_aircrafts_1
+							has_mobilization_option = mobilization_option:mobilization_option_advanced_aircrafts_2
+							has_mobilization_option = mobilization_option:mobilization_option_advanced_aircrafts_3
+						}
+					}
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_front = {
+			random_scope_state = {
+				save_scope_as = zeppelin_state_scope
+			}
+		}
+		random_country = {
+			limit = {
+				has_war_with = ROOT
+				has_technology_researched = curtiss_modern_aviation_tech
+				any_scope_front = {
+					any_scope_general = {
+						owner = THIS
+						this.commander_military_formation = {
+							OR = {
+								has_mobilization_option = mobilization_option:mobilization_option_aerial_recon
+								has_mobilization_option = mobilization_option:mobilization_option_bomber_squadron
+								has_mobilization_option = mobilization_option:mobilization_option_advanced_aircrafts_1
+								has_mobilization_option = mobilization_option:mobilization_option_advanced_aircrafts_2
+								has_mobilization_option = mobilization_option:mobilization_option_advanced_aircrafts_3
+							}
+						}
+					}
+				}
+			}
+			save_scope_as = zeppelin_country_scope
+		}
+	}
+
+	option = { #Tragedy!
+		name = zeppelin.402.g
+		default_option = yes
+		kill_captain_effect = yes
+		scope:zeppelin_country_scope = {
+			trigger_event = {
+				id = zeppelin.403
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:zeppelin_captain_var.var:zeppelin_captain_experience >= 100
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			var:zeppelin_captain_var.var:zeppelin_captain_experience >= 200
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			var:zeppelin_captain_var.var:zeppelin_captain_experience >= 300
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = vikelas_streamliners_tech
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = compression_ignition
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = art_silk
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = arc_welding
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			var:zeppelin_captain_var ?= { var:zeppelin_fuel_var ?= flag:zeppelin_fuel_helium_flag }
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		#######################################################
+		modifier = {
+			any_country = {
+				has_war_with = ROOT
+				curtiss_has_pilot = yes
+			}
+		  	factor = 2 #An enemy pilot is more dangerous
+		}
+		#######################################################
+		modifier = {
+			zeppelin_age_value >= 10
+		  	factor = 1.5
+		}
+		modifier = {
+			zeppelin_age_value >= 20
+		  	factor = 2
+		}
+		modifier = {
+			zeppelin_age_value >= 30
+		  	factor = 3
+		}
+	}
+}
+
+#Zeppelin 402: Military Operation: Enemy Zeppelin Shot
+zeppelin.402 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.403.t
+	desc = zeppelin.403.d
+	flavor = zeppelin.403.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_shot.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	option = { #Tragedy!
+		name = zeppelin.402.g
+		default_option = yes
+		add_modifier = {
+			name = zeppelin_enemy_shot_modifier
+			days = 365
 		}
 	}
 }
