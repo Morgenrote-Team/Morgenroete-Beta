@@ -25,8 +25,8 @@ zeppelin.1 = {
 		value = 0
 	}
 		agassiz_add_helium_at_start_effect = yes
-		zeppelin_new_speed_effect = yes
-		zeppelin_country_speed_record_effect = yes
+		#zeppelin_new_speed_effect = yes
+		#zeppelin_country_speed_record_effect = yes
 	}
 }
 
@@ -2210,6 +2210,7 @@ zeppelin.402 = {
 	duration = 3
 
 	trigger = {
+		is_at_war = yes
 		any_country = {
 			has_war_with = ROOT
 			has_technology_researched = curtiss_modern_aviation_tech
@@ -2328,8 +2329,8 @@ zeppelin.402 = {
 	}
 }
 
-#Zeppelin 402: Military Operation: Enemy Zeppelin Shot
-zeppelin.402 = {
+#Zeppelin 403: Military Operation: Enemy Zeppelin Shot
+zeppelin.403 = {
 	dlc = dlc_morgenrote
 
 	type = country_event
@@ -2354,6 +2355,137 @@ zeppelin.402 = {
 		add_modifier = {
 			name = zeppelin_enemy_shot_modifier
 			days = 365
+		}
+	}
+}
+
+#Zeppelin 411: Military Operation: Zeppelin Raid
+zeppelin.411 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.411.t
+	desc = zeppelin.411.d
+	flavor = zeppelin.411.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_raid.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = {
+			name = zeppelin_raid_var
+			years = 3
+		}
+		zeppelin_select_enemy_country_effect = yes
+		scope:zeppelin_target_scope = {
+			random_scope_state = {
+				limit = {
+					is_capital = yes
+				}
+				save_scope_as = zeppelin_capital_scope
+			}
+		}
+	}
+
+	option = { #Do it!
+		name = zeppelin.411.g
+		default_option = yes
+		change_infamy = 5
+		scope:zeppelin_capital_scope.state_region = {
+			if = {
+				limit = {
+					var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_giant_flag }
+				}
+				add_devastation = 25
+			}
+			else_if = {
+				limit = {
+					var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_large_flag }
+				}
+				add_devastation = 20
+			}
+			else_if = {
+				limit = {
+					var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_medium_flag }
+				}
+				add_devastation = 20
+			}
+			else = {
+				add_devastation = 15
+			}
+		}
+		scope:zeppelin_target_scope = {
+			trigger_event = {
+				id = zeppelin.412
+			}
+		}
+	}
+
+	option = { #Such cowardly acts are a disgrace to $COUNTRY$.
+		name = zeppelin.411.h
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= {
+					NOT = {
+						has_trait = honorable
+					}
+				}
+			}
+			var:zeppelin_captain_var ?= {
+				add_trait = honorable
+			}
+		}
+	}
+}
+
+#Zeppelin 412: Military Operation: Capital bombed!
+zeppelin.412 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.412.t
+	desc = zeppelin.412.d
+	flavor = zeppelin.412.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_raid.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				is_capital = yes
+			}
+			save_scope_as = zeppelin_capital_scope
+		}
+	}
+
+	option = { #Tragedy!
+		name = zeppelin.412.g
+		default_option = yes
+		scope:zeppelin_capital_scope = {
+			add_modifier = {
+				name = zeppelin_terror_modifier
+				years = 5
+			}
 		}
 	}
 }
