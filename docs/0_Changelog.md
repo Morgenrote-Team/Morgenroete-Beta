@@ -5,3 +5,4 @@ Characters:
 - János Bolyai (Hungarian Physicist)
 - Ottaviano Fabrizio Mossotti (Italian Physicist and Astronomer)
 - Atanasije Nikolić (Serbian Physicist and Engineer)
+- Adolph Theodor Kupffer (Baltic Physicist and Geologist)
