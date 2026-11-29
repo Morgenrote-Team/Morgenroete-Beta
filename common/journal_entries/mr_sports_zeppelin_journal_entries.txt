@@ -338,11 +338,6 @@ je_zeppelin_passenger_flight = {
 		value = zeppelin_cargo_value
 	}
 
-	#Expedition Logs: Clear Weather (+1 Progress), Strong Winds (0 progress, +100 km/h), Icy Propellers (+1 Danger, Arctic Equipment), Superheat (+1 Danger, Synthetic-Latex), Engine failure (+1 Danger, High Performance Engine), Zeppelin Anchorage (-1 Danger)
-	#Progress 2: Aurora Borealis/Ice Bear
-	#Progress 5: First Arctic Region. Posibility to explore: Search Fossiles and Specimen (Ichthyostega/Meteorite/Storm), Build Meteorological Station (Nacreous Cloud)
-	#Progress 8: Magnetic Studies/Narwhal
-	#Progress 10: Second Arctic Region. No Possibility to explore.
 	on_yearly_pulse = {
 		effect = {
 			zeppelin_new_speed_effect = yes
@@ -398,4 +393,85 @@ je_zeppelin_passenger_flight = {
 	weight = 25
 }
 
-je_zeppelin_military_operation = {}
+je_zeppelin_military_operation = {
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = zeppelin_stop_military_operation_button
+
+	group = je_group_curtiss_aviation
+
+	modifiers_while_active = {
+		zeppelin_military_operation_cost_modifier
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = zeppelin_menace_modifier
+		value = zeppelin_military_value 
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = zeppelin_cargo_modifier
+		value = zeppelin_cargo_value
+	}
+
+	immediate = {
+		zeppelin_military_module_effect = yes
+	}
+	on_yearly_pulse = {
+		effect = {
+			zeppelin_new_speed_effect = yes
+			zeppelin_country_speed_record_effect = yes
+			captain_experience_gain_effect = { AMOUNT = 10 }
+		}
+		random_events = {
+			1 = zeppelin.301 #Zeppelin 301: Passenger Flight Selection
+			1 = zeppelin.311 #Zeppelin 311: Aluminium Piano
+			1 = zeppelin.312 #Zeppelin 312: Transcontinental Crossing
+			1 = zeppelin.313 #Zeppelin 313: Circumnavigation
+			1 = zeppelin.314 #Zeppelin 314: Airship Obsession
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			1190 = 0
+			10 = zeppelin.302 #Zeppelin 302: Zeppelin Desaster	
+		}
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			zeppelin_has_captain = no
+		}
+
+        effect = {
+			zeppelin_set_inactive_effect = yes
+        }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			zeppelin_set_inactive_effect = yes
+		}
+	}
+
+	weight = 25
+}
