@@ -4,3 +4,4 @@ Characters:
 - Johan Jakob Nervander (Finnish Physicist)
 - János Bolyai (Hungarian Physicist)
 - Ottaviano Fabrizio Mossotti (Italian Physicist and Astronomer)
+- Atanasije Nikolić (Serbian Physicist and Engineer)
