@@ -6,6 +6,7 @@ Characters:
 - Lino de Pombo O'Donnell (Colombian Physicist and Engineer)
 - Johan Jakob Nervander (Finnish Physicist)
 - János Bolyai (Hungarian Physicist)
+- Radhanath Sikdar (Indian Physicist)
 - Ottaviano Fabrizio Mossotti (Italian Physicist and Astronomer)
 - Joaquín Velázquez de León (Mexican Physicist and Astronmer)
 - Atanasije Nikolić (Serbian Physicist and Engineer)
