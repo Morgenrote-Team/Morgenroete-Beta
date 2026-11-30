@@ -1,0 +1,302 @@
+﻿#######################
+# AI ZEPPELIN EFFECTS #
+#######################
+
+#By Marco Dandolo
+
+# Only AI, not player - AI gets a special system. Very inefficient for player.
+
+############################################################################
+
+#Effect so the AI will build a new zeppelin if there is no one yet
+mr_zeppelin_ai_automation_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			zeppelin_has_captain = no
+			mr_zeppelin_ai_economically_eligible_trigger = yes
+		}
+		mr_zeppelin_ai_choose_zeppelin_effect = yes
+	}
+	else = {
+		if = {
+			limit = {
+				is_ai = yes
+				var:zeppelin_captain_var ?= { var:zeppelin_ai_type_var ?= flag:zeppelin_ai_type_expedition_flag }
+			}
+			zeppelin_arctic_expedition_button_effect = yes
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				var:zeppelin_captain_var ?= { var:zeppelin_ai_type_var ?= flag:zeppelin_ai_type_military_flag }
+			}
+			zeppelin_military_operation_button_effect = yes
+		}
+		if = {
+			limit = {
+				is_ai = yes
+				var:zeppelin_captain_var ?= { var:zeppelin_ai_type_var ?= flag:zeppelin_ai_type_passenger_flag }
+			}
+			zeppelin_passenger_flight_button_effect = yes
+		}
+	}
+}
+
+#AI "constructs" AI on point
+mr_zeppelin_ai_choose_zeppelin_effect = {
+	random_list = {
+		#United States: They really liked military zeppelins and dominated that are in the 1920s/1930s
+		200 = {
+			trigger = {
+				this = c:USA
+				mr_zeppelin_ai_military_profile_available_trigger = yes
+				mr_zeppelin_ai_military_profile_outdated_trigger = no
+			}
+			mr_zeppelin_ai_create_military_zeppelin_effect = yes
+		}
+
+		#Other countries only prioritize military Zeppelins during wartime.
+		35 = {
+			trigger = {
+				NOT = { this = c:USA }
+				NOT = {
+					this = c:GER
+					mr_zeppelin_ai_giant_passenger_available_trigger = yes
+				}
+				is_at_war = yes
+				mr_zeppelin_ai_military_profile_outdated_trigger = no
+				mr_zeppelin_ai_military_profile_available_trigger = yes
+			}
+			mr_zeppelin_ai_create_military_zeppelin_effect = yes
+		}
+
+		#Expeditions: More likely than military, less likely than passenger
+		50 = {
+			trigger = {
+				mr_zeppelin_ai_expedition_profile_available_trigger = yes
+				NOT = {
+					this = c:GER
+					mr_zeppelin_ai_giant_passenger_available_trigger = yes
+				}
+			}
+			mr_zeppelin_ai_create_expedition_zeppelin_effect = yes
+		}
+
+		#Ordinary Zeppelin
+		100 = {
+			trigger = {
+				NOT = {
+					this = c:GER
+					mr_zeppelin_ai_giant_passenger_available_trigger = yes
+				}
+			}
+			mr_zeppelin_ai_create_standard_passenger_zeppelin_effect = yes
+		}
+
+		#Germany-only Giant Passenger Zeppelin.
+		200 = {
+			trigger = {
+				this = c:GER
+				mr_zeppelin_ai_giant_passenger_available_trigger = yes
+			}
+			mr_zeppelin_ai_create_giant_passenger_zeppelin_effect = yes
+		}
+	}
+}
+
+#AI Captain - special variable
+mr_zeppelin_ai_create_captain_effect = {
+	create_new_character_base_effect = {
+		CHARACTER = captain
+		PROJECT = zeppelin
+	}
+	var:zeppelin_new_captain_var = {
+		set_character_busy_and_immortal = yes
+	}
+	zeppelin_set_new_captain_as_captain_effect = yes
+
+	#Should use Helium whenever possible
+	if = {
+		limit = {
+			NOT = { curtiss_has_hydrogen = yes }
+			curtiss_has_helium = yes
+		}
+		var:zeppelin_captain_var = {
+			set_variable = {
+				name = zeppelin_fuel_var
+				value = flag:zeppelin_fuel_helium_flag
+			}
+		}
+	}
+}
+
+#AI Finish effect - size is set directly, no event
+mr_zeppelin_ai_finish_zeppelin_creation_effect = {
+	zeppelin_constructed_by_engineer_effect = yes
+	zeppelin_set_name_effect = yes
+	zeppelin_set_inactive_effect = yes
+	zeppelin_set_maiden_voyage_effect = yes
+	remove_variable = zeppelin_construction_target_var
+	set_variable = {
+		name = mr_zeppelin_ai_ever_built_var
+		value = 1
+	}
+}
+
+#Standard Zeppelin
+mr_zeppelin_ai_create_standard_passenger_zeppelin_effect = {
+	mr_zeppelin_ai_create_captain_effect = yes
+	var:zeppelin_captain_var = {
+		set_variable = {
+			name = zeppelin_slot_1_var
+			value = flag:zeppelin_slot_1_cabins_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_2_var
+			value = flag:zeppelin_slot_2_deck_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_3_var
+			value = flag:zeppelin_slot_3_none_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_4_var
+			value = flag:zeppelin_slot_4_none_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_5_var
+			value = flag:zeppelin_slot_5_none_flag
+		}
+		set_variable = {
+			name = zeppelin_size_var
+			value = flag:zeppelin_size_medium_flag
+		}
+		set_variable = {
+			name = zeppelin_ai_type_var
+			value = flag:zeppelin_ai_type_passenger_flag
+		}
+	}
+	mr_zeppelin_ai_finish_zeppelin_creation_effect = yes
+}
+
+#German Hindenburg-like Zeppelin
+mr_zeppelin_ai_create_giant_passenger_zeppelin_effect = {
+	mr_zeppelin_ai_create_captain_effect = yes
+	var:zeppelin_captain_var = {
+		set_variable = {
+			name = zeppelin_slot_1_var
+			value = flag:zeppelin_slot_1_cabins_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_2_var
+			value = flag:zeppelin_slot_2_deck_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_3_var
+			value = flag:zeppelin_slot_3_none_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_4_var
+			value = flag:zeppelin_slot_4_none_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_5_var
+			value = flag:zeppelin_slot_5_lounge_flag
+		}
+		set_variable = {
+			name = zeppelin_size_var
+			value = flag:zeppelin_size_giant_flag
+		}
+		set_variable = {
+			name = zeppelin_ai_type_var
+			value = flag:zeppelin_ai_type_passenger_flag
+		}
+	}
+	mr_zeppelin_ai_finish_zeppelin_creation_effect = yes
+}
+
+#Military Zeppelin
+mr_zeppelin_ai_create_military_zeppelin_effect = {
+	mr_zeppelin_ai_create_captain_effect = yes
+	var:zeppelin_captain_var = {
+		set_variable = {
+			name = zeppelin_slot_1_var
+			value = flag:zeppelin_slot_1_climber_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_2_var
+			value = flag:zeppelin_slot_2_bomb_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_3_var
+			value = flag:zeppelin_slot_3_basket_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_4_var
+			value = flag:zeppelin_slot_4_none_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_5_var
+			value = flag:zeppelin_slot_5_none_flag
+		}
+		set_variable = {
+			name = zeppelin_size_var
+			value = flag:zeppelin_size_medium_flag
+		}
+		set_variable = {
+			name = zeppelin_ai_type_var
+			value = flag:zeppelin_ai_type_military_flag
+		}
+	}
+	mr_zeppelin_ai_finish_zeppelin_creation_effect = yes
+}
+
+#Expedition Zeppelin
+mr_zeppelin_ai_create_expedition_zeppelin_effect = {
+	mr_zeppelin_ai_create_captain_effect = yes
+	var:zeppelin_captain_var = {
+		set_variable = {
+			name = zeppelin_slot_1_var
+			value = flag:zeppelin_slot_1_station_flag
+		}
+		if = {
+			limit = {
+				owner = {
+					mr_gui_has_electric_arc_process_tech_trigger = yes
+				}
+			}
+			set_variable = {
+				name = zeppelin_slot_2_var
+				value = flag:zeppelin_slot_2_equipment_flag
+			}
+		}
+		else = {
+			set_variable = {
+				name = zeppelin_slot_2_var
+				value = flag:zeppelin_slot_2_insulation_flag
+			}
+		}
+		set_variable = {
+			name = zeppelin_slot_3_var
+			value = flag:zeppelin_slot_3_magnetometer_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_4_var
+			value = flag:zeppelin_slot_4_none_flag
+		}
+		set_variable = {
+			name = zeppelin_slot_5_var
+			value = flag:zeppelin_slot_5_none_flag
+		}
+		set_variable = {
+			name = zeppelin_size_var
+			value = flag:zeppelin_size_medium_flag
+		}
+		set_variable = {
+			name = zeppelin_ai_type_var
+			value = flag:zeppelin_ai_type_expedition_flag
+		}
+	}
+	mr_zeppelin_ai_finish_zeppelin_creation_effect = yes
+}
