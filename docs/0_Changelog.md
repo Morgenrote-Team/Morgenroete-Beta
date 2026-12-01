@@ -17,7 +17,7 @@ Zeppelin - General
 
 Zeppelin - Passenger Flight
 - Passenger flights are the simplest action a zeppelin can perform (low requirements).
-- Passenger flights yield diplomatic influence, prestige, and resource extraction. The modifier depends heavily on the reputation of your zeppelin voyages.
+- Passenger flights yield diplomatic influence, prestige, and infamy reduction. The modifier depends heavily on the reputation of your zeppelin voyages.
 - Zeppelin reputation is determined by the total number of passengers and the length of the flights (regional, national, international, intercontinental, global).
 - Passenger numbers can be increased primarily through modules.
 - The length of the voyage is determined by the zeppelin’s speed, range, and endurance.
