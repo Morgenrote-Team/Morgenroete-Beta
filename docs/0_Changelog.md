@@ -41,7 +41,7 @@ Zeppelin - Expedition
 - The four discoveries in the Arctic—geographical, zoological, paleontological, and physical—are highlighted in the Arctic GUI.
 
 Zeppelin - Military Operation
-- Zeppelins equipped with the “Altitude Climber” module can carry out a military operation.
+- Zeppelins equipped with the 'Altitude Climber' module can carry out a military operation.
 - Military modules provide modifiers for the army that remain active as long as the military zeppelin is performing an action.
 - In addition to the modules, it is possible to bomb an enemy capital during wartime with a Devastation effect. This can only be done once every three years. Capitals that already have a 'Zeppelin Terror' modifier cannot be bombed again. The level of Devastation depends on the size of the zeppelin.
 - Zeppelins are useful in the early days of aviation, but after the invention of modern aviation, they become easy prey for modern aircraft.
