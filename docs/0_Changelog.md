@@ -15,3 +15,4 @@ Characters:
 - Joaquín Velázquez de León (Mexican Physicist and Astronmer)
 - Atanasije Nikolić (Serbian Physicist and Engineer)
 - Adolph Theodor Kupffer (Baltic Physicist and Geologist)
+- Mariano Eduardo de Rivero y Ustáriz (Peruvian Geologist, Chemist, Archaeologist and Physicist)
