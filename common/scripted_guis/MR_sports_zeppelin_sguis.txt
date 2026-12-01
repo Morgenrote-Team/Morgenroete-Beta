@@ -1,0 +1,1117 @@
+﻿### ZEPPELIN HANGAR BUTTONS ###
+
+#by Marco Dandolo
+
+###################################################################################
+
+###### ZEPPELIN GUI ######
+
+#Access to the Zeppelin Hangar
+mr_zeppelin_hangar_button_sgui = {
+	scope = country
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		zeppelin_has_captain = yes
+		zeppelin_no_active_zeppelin_construction_trigger = yes
+        hidden_trigger = {
+            NOT = {
+				has_variable = zeppelin_construction_selection_var
+			}
+        }
+	}
+
+	effect = {
+
+	}
+}
+
+#Change to Hydrogen
+mr_zeppelin_hydrogen_button = {
+	scope = country
+
+	is_shown = {
+		var:zeppelin_captain_var ?= {
+			var:zeppelin_fuel_var ?= flag:zeppelin_fuel_helium_flag
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = MR_ZEPPELIN_MODIFICATION_POSSIBLE_TRIGGER_TT
+			NOT = {
+				has_modifier = zeppelin_modification_modifier
+			}
+		}
+		custom_tooltip = {
+			text = MR_BALLOONIST_HYDROGEN_FACTORY_TRIGGER_TT
+			curtiss_has_hydrogen = yes
+		}
+	}
+
+	effect = {
+		zeppelin_set_zeppelin_fuel_hydrogen_effect = yes
+	}
+}
+
+#Change to Helium
+mr_zeppelin_helium_button = {
+	scope = country
+
+	is_shown = {
+		var:zeppelin_captain_var ?= {
+			var:zeppelin_fuel_var ?= flag:zeppelin_fuel_hydrogen_flag
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = MR_ZEPPELIN_MODIFICATION_POSSIBLE_TRIGGER_TT
+			NOT = {
+				has_modifier = zeppelin_modification_modifier
+			}
+		}
+		custom_tooltip = {
+			text = MR_BALLOONIST_HELIUM_FACTORY_TRIGGER_TT
+			curtiss_has_helium = yes
+		}
+	}
+
+	effect = {
+		zeppelin_set_zeppelin_fuel_helium_effect = yes
+	}
+
+	#AI will change to Helium and will not change back again
+	ai_is_valid = { always = yes }	# Whether this SGUI is available to the AI or not (default false)
+	ai_chance = {
+		base = 100 # The chance that the AI will activate this SGUI (script value between 1 and 100)
+	}
+	ai_frequency = 6 # Named value determining how frequently the AI will evaluate this SGUI (in months)
+}
+
+#Hydrogen Fuel Bar Active
+mr_zeppelin_hydrogen_active_sgui = {
+	scope = country
+	is_shown = {
+		var:zeppelin_captain_var ?= {
+			var:zeppelin_fuel_var ?= flag:zeppelin_fuel_hydrogen_flag
+		}
+	}
+}
+
+#Helium Fuel Bar Active
+mr_zeppelin_helium_active_sgui = {
+	scope = country
+	is_shown = {
+		var:zeppelin_captain_var ?= {
+			var:zeppelin_fuel_var ?= flag:zeppelin_fuel_helium_flag
+		}
+	}
+}
+
+###################################################################################
+
+#Passenger Zeppelin Active
+mr_zeppelin_passenger_active_sgui = {
+	scope = country
+	is_shown = {
+		zeppelin_passenger_specialization_trigger = yes
+	}
+}
+
+#Expedition Zeppelin Active
+mr_zeppelin_expedition_active_sgui = {
+	scope = country
+	is_shown = {
+		zeppelin_expedition_specialization_trigger = yes
+	}
+}
+
+#Military Zeppelin Active
+mr_zeppelin_military_active_sgui = {
+	scope = country
+	is_shown = {
+		zeppelin_military_specialization_trigger = yes
+	}
+}
+
+#Generic Zeppelin Active
+mr_zeppelin_generic_active_sgui = {
+	scope = country
+	is_shown = {
+		NAND = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_cabins_flag }
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_deck_flag }
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_lounge_flag }
+		}
+		NAND = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_station_flag }
+			OR = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_insulation_flag }
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_equipment_flag }
+			}
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+		}
+		NAND = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_climber_flag }
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_bomb_flag }
+			OR = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_basket_flag }
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_carrier_flag }
+			}
+		}
+	}
+}
+
+###################################################################################
+
+###### SLOT 1 ######
+
+### Passenger Cabins ### (Free)
+
+zeppelin_slot_1_cabins_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+		custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_cabins_flag }
+			}
+		}
+        zeppelin_is_inactive_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_1_var
+                value = flag:zeppelin_slot_1_cabins_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_1_cabins_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_cabins_flag }
+    }
+}
+
+############################################################
+
+### Research Station ### 
+
+zeppelin_slot_1_station_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+		custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_station_flag }
+			}
+		}
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_high_altitude_balloon_tech_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_1_var
+                value = flag:zeppelin_slot_1_station_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_1_station_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_station_flag }
+    }
+}
+
+############################################################
+
+### Altitude Climber ###
+
+zeppelin_slot_1_climber_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_climber_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_compression_ignition_tech_trigger = yes
+		custom_tooltip = {
+			text = MR_ZEPPELIN_FOR_CLIMBER_TRIGGER
+			NOR = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_cargo_flag } #No Cargo
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_lounge_flag } #No Lounge
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag } #No Cage
+			}
+        }
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_1_var
+                value = flag:zeppelin_slot_1_climber_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_1_climber_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_climber_flag }
+    }
+}
+
+############################################################
+
+### Additional Tanks ###
+
+zeppelin_slot_1_tanks_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_tanks_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_1_var
+                value = flag:zeppelin_slot_1_tanks_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_1_tanks_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_tanks_flag }
+    }
+}
+
+###################################################################################
+
+###### SLOT 2 ######
+
+### Promenade Deck ###
+
+zeppelin_slot_2_deck_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_deck_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_2_var
+                value = flag:zeppelin_slot_2_deck_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_2_deck_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_deck_flag }
+    }
+}
+
+############################################################
+
+### Arctic Insulation ###
+
+zeppelin_slot_2_insulation_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_insulation_flag }
+			}
+        }
+        mr_gui_has_electric_arc_process_tech_trigger = yes
+        zeppelin_is_inactive_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_2_var
+                value = flag:zeppelin_slot_2_insulation_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_2_insulation_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_insulation_flag }
+    }
+}
+
+############################################################
+
+### Arctic Equipment ###
+
+zeppelin_slot_2_equipment_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+            text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_equipment_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_arc_welding_tech_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_2_var
+                value = flag:zeppelin_slot_2_equipment_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_2_equipment_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_equipment_flag }
+    }
+}
+
+############################################################
+
+### Internal Bomb Bay ###
+
+zeppelin_slot_2_bomb_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_bomb_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_air_war_doctrin_tech_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_2_var
+                value = flag:zeppelin_slot_2_bomb_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_2_bomb_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_bomb_flag }
+    }
+}
+
+###################################################################################
+
+###### SLOT 3 ######
+
+### Radio Room ###
+
+zeppelin_slot_3_radio_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_radio_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_radio_tech_trigger = yes
+        zeppelin_size_medium_trigger = yes
+		tesla_has_engineer = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_3_var
+                value = flag:zeppelin_slot_3_radio_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_3_radio_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_radio_flag }
+    }
+}
+
+############################################################
+
+### Magnetometer ###
+
+zeppelin_slot_3_magnetometer_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_high_altitude_balloon_tech_trigger = yes
+        zeppelin_size_medium_trigger = yes
+		curie_has_physicist_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_3_var
+                value = flag:zeppelin_slot_3_magnetometer_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_3_magnetometer_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+    }
+}
+
+############################################################
+
+### Observation Basket ###
+
+zeppelin_slot_3_basket_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_basket_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_military_aviation_tech_trigger = yes
+        zeppelin_size_medium_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_3_var
+                value = flag:zeppelin_slot_3_basket_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_3_basket_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_basket_flag }
+    }
+}
+
+############################################################
+
+### None ###
+
+zeppelin_slot_3_none_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_none_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+    }
+
+    effect = {
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_3_var
+                value = flag:zeppelin_slot_3_none_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_3_none_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_none_flag }
+    }
+}
+
+
+###################################################################################
+
+###### SLOT 4 ######
+
+### Airmail ###
+
+zeppelin_slot_4_airmail_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_airmail_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_conveyors_tech_trigger = yes
+        zeppelin_size_large_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_4_var
+                value = flag:zeppelin_slot_4_airmail_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_4_airmail_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_airmail_flag }
+    }
+}
+
+############################################################
+
+### Water Landing Floats ###
+
+zeppelin_slot_4_floats_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_floats_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_seaplanes_tech_trigger = yes
+        zeppelin_size_large_trigger = yes
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_4_var
+                value = flag:zeppelin_slot_4_floats_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_4_floats_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_floats_flag }
+    }
+}
+
+############################################################
+
+### Cargo Hold ###
+
+zeppelin_slot_4_cargo_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_cargo_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_international_exchange_standards_tech_trigger = yes
+        zeppelin_size_large_trigger = yes
+		custom_tooltip = {
+			text = MR_ZEPPELIN_NO_CLIMBER_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_climber_flag } #No Climber
+			}
+        }
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_4_var
+                value = flag:zeppelin_slot_4_cargo_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_4_cargo_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_cargo_flag }
+    }
+}
+
+############################################################
+
+### None ###
+
+zeppelin_slot_4_none_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_none_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+    }
+
+    effect = {
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_4_var
+                value = flag:zeppelin_slot_4_none_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_4_none_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_none_flag }
+    }
+}
+
+###################################################################################
+
+###### SLOT 5 ######
+
+### Lounge ###
+
+zeppelin_slot_5_lounge_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_lounge_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_mass_culture_tech_trigger = yes
+        zeppelin_size_giant_trigger = yes
+		custom_tooltip = {
+			text = MR_ZEPPELIN_NO_CLIMBER_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_climber_flag } #No Climber
+			}
+        }
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_5_var
+                value = flag:zeppelin_slot_5_lounge_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_5_lounge_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_lounge_flag }
+    }
+}
+
+############################################################
+
+### Polar Bear Cage ###
+
+zeppelin_slot_5_cage_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+			}
+		}
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_genetics_tech_trigger = yes
+        zeppelin_size_giant_trigger = yes
+		dubois_has_naturalist = yes
+		custom_tooltip = {
+			text = MR_ZEPPELIN_NO_CLIMBER_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_climber_flag } #No Climber
+			}
+        }
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_5_var
+                value = flag:zeppelin_slot_5_cage_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_5_cage_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+    }
+}
+
+############################################################
+
+### Airship Carrier ###
+
+zeppelin_slot_5_carrier_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+			text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_carrier_flag }
+			}
+        }
+        zeppelin_is_inactive_trigger = yes
+		mr_gui_has_carrier_tech_trigger = yes
+        zeppelin_size_giant_trigger = yes
+		curtiss_has_pilot = yes
+		custom_tooltip = {
+			text = MR_ZEPPELIN_NO_CLIMBER_TRIGGER
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_climber_flag } #No Climber
+			}
+        }
+    }
+
+    effect = {
+        zeppelin_modification_effect = yes
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_5_var
+                value = flag:zeppelin_slot_5_carrier_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_5_carrier_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_carrier_flag }
+    }
+}
+
+############################################################
+
+### None ###
+
+zeppelin_slot_5_none_button_sgui = {
+    scope = country
+
+    is_shown = {
+        has_variable = zeppelin_captain_var
+    }
+
+    is_valid = {
+        custom_tooltip = {
+            	text = MR_ZEPPELIN_SAME_MODULE_TRIGGER
+            	NOT = {
+            		var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_none_flag }
+            	}
+        }
+    }
+
+    effect = {
+        var:zeppelin_captain_var = {
+            set_variable = {
+                name = zeppelin_slot_5_var
+                value = flag:zeppelin_slot_5_none_flag
+            }
+        }
+    }
+}
+
+zeppelin_slot_5_none_active_sgui = {
+    scope = country
+
+    is_shown = {
+        var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_none_flag }
+    }
+}
+
+#######################################################################################################
+
+### Arctic Expedition ###
+
+mr_zeppelin_arctic_region_nw_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_nw_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_arctic_region_nn_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_nn_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_arctic_region_ne_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_ne_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_arctic_region_ww_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_ww_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_arctic_region_pole_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_pole_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_arctic_region_ee_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_ee_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_arctic_region_sw_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_sw_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_arctic_region_ss_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_ss_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_arctic_region_se_active_sgui = {
+    scope = country
+
+    is_shown = {
+        zeppelin_arctic_region_se_mapped_trigger = yes
+    }
+}
+
+mr_zeppelin_north_pole_crossed_active_sgui = {
+    scope = country
+
+    is_shown = {
+        has_global_variable = zeppelin_north_pole_year_global_var
+    }
+}

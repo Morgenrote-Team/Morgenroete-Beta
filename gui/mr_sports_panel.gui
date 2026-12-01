@@ -190,6 +190,11 @@ types mr_main_sports_panel_types {
                             expand = {}
                             mr_sports_pilot = {}
                         }
+                        hbox = {
+                            layoutpolicy_horizontal = expanding
+                            spacing = 10
+                            mr_sports_captain = {}
+                        }
                     }
                 }
             }
@@ -757,6 +762,13 @@ types mr_main_sports_panel_types {
                 text = "MR_PILOT_INFORMATION"
             }
         }
+        #blockoverride "visit_button" {
+        #    text = "VISIT_HANGAR_BUTTON"
+        #    datacontext = "[GetScriptedGui('mr_hangar_button_sgui')]"
+        #    onclick = "[GetVariableSystem.Set('com_open_window', 'mr_sports_hangar')]"
+        #    enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+        #    tooltip = "VISIT_HANGAR_BUTTON_TT"
+        #}
         blockoverride "big_box_content" {
             mr_shared_interactions_simple = {
                 blockoverride "content" {
@@ -796,6 +808,348 @@ types mr_main_sports_panel_types {
                         blockoverride "button_content" {
                             text = "MR_CURTISS_FOUND_PILOT_SCHOOL_BUTTON"
                             tooltip = "MR_CURTISS_FOUND_PILOT_SCHOOL_BUTTON_TT"
+                        }
+                    }
+
+                    expand = {}
+                }
+                blockoverride "stop_context" {
+                    datacontext = "[GetScriptedGui('mr_stop_pilot_project_button_sgui')]"
+                }
+            }
+        }
+    }
+
+    type mr_sports_captain = mr_shared_occupation {
+        blockoverride "occupation_character_context" {
+            datacontext = "[Country.MakeScope.Var('zeppelin_captain_var')]"
+        }
+        blockoverride "occupation_role_icon" {
+            texture = "gfx/interface/icons/character_role_icons/zeppelin_captain_role.dds"
+        }
+        blockoverride "occupation_role_tooltip" {
+            tooltip = "[concept_zeppelin_captain_desc]"
+        }
+        blockoverride "occupation_role_name" {
+            text = "CAPTAIN_HEADER_TEXT"
+        }
+        blockoverride "occupation_character_name" {
+            text = "[Country.GetCustom('zeppelin_has_captain_gui_type')]"
+        }
+        blockoverride "occupation_achievements_icon_visibility" {
+            visible = no
+        }
+        blockoverride "occupation_experience_value" {
+            value = "[Scope.Var('zeppelin_captain_experience').GetValue]"
+        }
+        blockoverride "occupation_experience_tooltip" {
+            tooltip = "[Country.GetCustom('GUI_zeppelin_captain_experience_type')]"
+        }
+        blockoverride "occupation_experience_bar_text" {
+            text = "[Country.GetCustom('GUI_zeppelin_captain_experience_text_type')]"
+        }
+        blockoverride "occupation_ranking_visible" {
+            visible = yes
+        }
+        blockoverride "occupation_ranking" {
+        #    tooltipwidget = {
+        #        MR_TooltipRankingType = {
+        #            blockoverride "ranking_on_finish" {
+        #                on_finish = "[GetScriptedGui('mr_schneider_tophy_victories_ranking_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )]" #Resets the Ranking
+        #            }
+        #            blockoverride "text_1" {
+        #                raw_text = "CAPTAIN_SCHNEIDER_TROPHY_VICTORIES_RANKING_HEADER"
+        #            }
+        #            blockoverride "ranking_1_visible" {
+        #                visible = yes
+        #            }
+        #            blockoverride "ranking_1_datamodel" {
+        #                datamodel = "[GetGlobalList('curtiss_schneider_trophy_ranking_global_list')]"
+        #            }
+        #            blockoverride "ranking_variable_used_1" {
+        #                raw_text = "[Country.MakeScope.GetVariable('curtiss_schneider_trophy_victories_var').GetValue|*V0]"
+        #            }
+        #        }
+        #    }
+        }
+        blockoverride "occupation_data_header_text" {
+            text = mr_sports_captain_data_header
+        }
+        blockoverride "occupation_data_content" {
+            margin_top = 5
+            margin_left = 0
+            margin_right = 0
+
+            hbox = {
+                layoutpolicy_horizontal = expanding
+                margin_left = 15
+                margin_right = 15
+
+                expand = {}
+
+                mr_shared_data_text = {
+                    align = center
+                    text = "MR_ZEPPELIN_STATUS"
+                }
+            }
+
+            default_header_clean_faded = {
+                blockoverride "size" {
+                    size = { @panel_text_width 40 }
+                }
+                blockoverride "text" {
+                    text = "MR_ZEPPELIN_ACHIEVEMENTS"
+                }
+            }
+
+            #Passengers
+            hbox = {
+                layoutpolicy_horizontal = expanding
+                margin_left = 15
+                margin_right = 15
+
+                mr_shared_data_text = {
+                    text = "MR_ZEPPELIN_PASSENGERS"
+                }
+
+                expand = {}
+
+                mr_shared_data_text = {
+                    align = right
+                    text = "ZEPPELIN_PASSENGERS_VAR"
+                    tooltip = "ZEPPELIN_PASSENGERS_VAR_TT"
+                    blockoverride "font_size" {
+                        using = fontsize_large
+                    }
+                }
+            }
+
+            #Arctic Regions
+            hbox = {
+                layoutpolicy_horizontal = expanding
+                margin_left = 15
+                margin_right = 15
+
+                mr_shared_data_text = {
+                    text = "MR_ZEPPELIN_ARCTIC_REGIONS"
+                }
+
+                expand = {}
+
+                mr_shared_data_text = {
+                    align = right
+                    text = "ARCTIC_REGIONS_VAR"
+                    tooltip = "ARCTIC_REGIONS_VAR_TT"
+                    blockoverride "font_size" {
+                        using = fontsize_large
+                    }
+                }
+            }
+
+            default_header_clean_faded = {
+                blockoverride "size" {
+                    size = { @panel_text_width 40 }
+                }
+                blockoverride "text" {
+                    text = "MR_ZEPPELIN_RIBBON"
+                }
+            }
+
+            hbox = {
+                margin_left = 15
+                margin_right = 15
+
+                layoutpolicy_horizontal = expanding
+                layoutpolicy_vertical = expanding
+
+                # Left Side
+                hbox = {
+                    spacing = 5
+                    layoutpolicy_horizontal = expanding
+                    layoutpolicy_vertical = expanding
+
+                    # Flag
+                    vbox = {
+                        spacing = 5
+                        layoutpolicy_vertical = expanding
+
+                        mr_shared_data_text = {
+                            minimumsize = { -1 30 }
+                            raw_text = "[GetGlobalVariable('zeppelin_speed_record_holder_global_var').GetCountry.GetFlagTextIcon]"
+                            block "font_size" {
+                                using = fontsize_large
+                            }
+                        }
+
+                        expand = {}
+                    }
+
+                    # Type
+                    vbox = {
+                        spacing = 5
+                        layoutpolicy_vertical = expanding
+
+                        mr_shared_data_text = {
+                            minimumsize = { -1 30 }
+                            text = "mr_sports_zeppelin_records_speed"
+                            block "font_size" {
+                                using = fontsize_large
+                            }
+                        }
+
+                        expand = {}
+                    }
+
+                    expand = {}
+                }
+
+                expand = {}
+
+                # Right Side
+                hbox = {
+                    spacing = 5
+                    layoutpolicy_vertical = expanding
+
+                    # Record
+                    vbox = {
+                        spacing = 5
+                        layoutpolicy_vertical = expanding
+
+                        mr_shared_data_text = {
+                            minimumsize = { -1 30 }
+                            raw_text = "[GetGlobalVariable('zeppelin_speed_record_global_var').GetValue|V0]"
+                            align = right
+                            block "font_size" {
+                                using = fontsize_large
+                            }
+                        }
+
+                        expand = {}
+                    }
+
+                    # Units
+                    vbox = {
+                        spacing = 5
+                        layoutpolicy_vertical = expanding
+
+                        mr_shared_data_text = {
+                            minimumsize = { -1 30 }
+                            text = "mr_sports_zeppelin_unit_kilometers_per_hour"
+                            block "font_size" {
+                                using = fontsize_small
+                            }
+                        }
+
+                        expand = {}
+                    }
+
+                    expand = {}
+                }
+            }
+        }
+        blockoverride "visit_button" {
+            text = "VISIT_ZEPPELIN_HANGAR_BUTTON"
+            datacontext = "[GetScriptedGui('mr_zeppelin_hangar_button_sgui')]"
+            onclick = "[GetVariableSystem.Set('com_open_window', 'mr_sports_zeppelin')]"
+            enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+            tooltip = "VISIT_ZEPPELIN_HANGAR_BUTTON_TT"
+        }
+        blockoverride "big_box_content" {
+            mr_shared_interactions_simple = {
+                blockoverride "content" {
+                    # Construct Zeppelin
+                    mr_shared_project_button = {
+                        datacontext = "[GetScriptedGui('mr_zeppelin_construction_button_sgui')]"
+                        blockoverride "button_content" {
+                            text = "MR_ZEPPELIN_CONSTRUCTION_BUTTON"
+                            tooltip = "MR_ZEPPELIN_CONSTRUCTION_BUTTON_TT"
+                        }
+                    }
+
+                    # Construct New Zeppelin
+                    mr_shared_project_button = {
+                        datacontext = "[GetScriptedGui('mr_zeppelin_construction_new_button_sgui')]"
+                        blockoverride "button_content" {
+                            text = "MR_ZEPPELIN_CONSTRUCTION_NEW_BUTTON"
+                            tooltip = "MR_ZEPPELIN_CONSTRUCTION_NEW_BUTTON_TT"
+                        }
+                    }
+
+                    # Mooring the Zeppelin
+                    mr_shared_activity_button = {
+                        datacontext = "[GetScriptedGui('mr_zeppelin_mooring_button_sgui')]"
+                        blockoverride "button_content" {
+                            text = "MR_ZEPPELIN_MOORING_BUTTON"
+                            tooltip = "MR_ZEPPELIN_MOORING_BUTTON_TT"
+                        }
+                        blockoverride "button_highlight_visible" {
+                            visible = "[GetScriptedGui('mr_zeppelin_mooring_active').IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+                        }
+                        blockoverride "button_icon" {
+                            texture = "gfx/interface/icons/GUI_icons/athletes_captain/GUI_zeppelin_mooring_button.dds"
+                        }
+                    }
+
+                    # Passenger Flight
+                    mr_shared_activity_button = {
+                        datacontext = "[GetScriptedGui('mr_zeppelin_passenger_flight_button_sgui')]"
+                        blockoverride "button_content" {
+                            text = "MR_ZEPPELIN_PASSENGER_FLIGHT_BUTTON"
+                            tooltip = "MR_ZEPPELIN_PASSENGER_FLIGHT_BUTTON_TT"
+                        }
+                        blockoverride "button_highlight_visible" {
+                            visible = "[GetScriptedGui('mr_zeppelin_passenger_flight_active').IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+                        }
+                        blockoverride "button_icon" {
+                            texture = "gfx/interface/icons/GUI_icons/athletes_captain/GUI_zeppelin_passenger_travel_button.dds"
+                        }
+                    }
+
+                    # Military Operation
+                    mr_shared_activity_button = {
+                        datacontext = "[GetScriptedGui('mr_zeppelin_military_operation_button_sgui')]"
+                        blockoverride "button_content" {
+                            text = "MR_ZEPPELIN_MILITARY_OPERATION_BUTTON"
+                            tooltip = "MR_ZEPPELIN_MILITARY_OPERATION_BUTTON_TT"
+                        }
+                        blockoverride "button_highlight_visible" {
+                            visible = "[GetScriptedGui('mr_zeppelin_military_operation_active').IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+                        }
+                        blockoverride "button_icon" {
+                            texture = "gfx/interface/icons/GUI_icons/athletes_captain/GUI_zeppelin_military_operation_button.dds"
+                        }
+                    }
+
+                    # Zeppelin Expedition
+                    mr_shared_activity_button = {
+                        datacontext = "[GetScriptedGui('mr_zeppelin_arctic_expedition_button_sgui')]"
+                        blockoverride "button_content" {
+                            text = "MR_ZEPPELIN_ARCTIC_EXPEDITION_BUTTON"
+                            tooltip = "MR_ZEPPELIN_ARCTIC_EXPEDITION_BUTTON_TT"
+                        }
+                        blockoverride "button_highlight_visible" {
+                            visible = "[GetScriptedGui('mr_zeppelin_arctic_expedition_active').IsShown(GuiScope.SetRoot(Country.MakeScope).End)]"
+                        }
+                        blockoverride "button_icon" {
+                            texture = "gfx/interface/icons/GUI_icons/athletes_captain/GUI_zeppelin_expedition_button.dds"
+                        }
+                    }
+
+                    # Blau Gas
+                    mr_shared_project_button = {
+                        datacontext = "[GetScriptedGui('mr_zeppelin_propellant_invention_button_sgui')]"
+                        blockoverride "button_content" {
+                            text = "MR_ZEPPELIN_PROPELLANT_INVENTION_BUTTON"
+                            tooltip = "MR_ZEPPELIN_PROPELLANT_INVENTION_BUTTON_TT"
+                        }
+                    }
+
+                    # Water Ballast
+                    mr_shared_project_button = {
+                        datacontext = "[GetScriptedGui('mr_zeppelin_ballast_invention_button_sgui')]"
+                        blockoverride "button_content" {
+                            text = "MR_ZEPPELIN_BALLAST_INVENTION_BUTTON"
+                            tooltip = "MR_ZEPPELIN_BALLAST_INVENTION_BUTTON_TT"
                         }
                     }
 

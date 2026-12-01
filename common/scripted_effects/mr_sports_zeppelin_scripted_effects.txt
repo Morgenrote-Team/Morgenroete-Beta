@@ -1,0 +1,742 @@
+﻿#####################################
+# CURTISS ZEPPELIN SCRIPTED EFFECTS #
+#####################################
+
+#by Marco Dandolo
+
+##########################
+
+##############################################################################
+
+### Zeppelin Buttons ###
+
+zeppelin_construction_button_effect = {
+	trigger_event = {
+		id = zeppelin.121
+		popup = yes
+	}
+}
+
+zeppelin_construction_new_button_effect = {
+	trigger_event = {
+		id = zeppelin.122
+		popup = yes
+	}
+}
+
+zeppelin_mooring_button_effect = {
+	if = {
+		limit = { has_journal_entry = je_zeppelin_military_operation }
+		mr_close_journal_entry_effect = { TYPE = je_zeppelin_military_operation }
+	}
+	if = {
+		limit = { has_journal_entry = je_zeppelin_passenger_flight }
+		mr_close_journal_entry_effect = { TYPE = je_zeppelin_passenger_flight }
+	}
+	zeppelin_set_inactive_effect = yes
+}
+
+zeppelin_passenger_flight_button_effect = {
+	zeppelin_set_active_effect = yes
+	add_journal_entry = {
+		type = je_zeppelin_passenger_flight
+	}
+	trigger_event = {
+		id = zeppelin.301
+		popup = yes
+	}
+}
+
+zeppelin_arctic_expedition_button_effect = {
+	zeppelin_set_active_effect = yes
+	trigger_event = {
+		id = zeppelin.201
+		popup = yes
+	}
+}
+
+zeppelin_military_operation_button_effect = {
+	zeppelin_set_active_effect = yes
+	add_journal_entry = {
+		type = je_zeppelin_military_operation
+	}
+}
+
+zeppelin_propellant_invention_button_effect = {
+	add_journal_entry = {
+		type = je_zeppelin_propellant_invention
+	}
+	var:mendelejew_chemist_var ?= {
+		set_character_busy_and_immortal = yes
+	}
+}
+
+zeppelin_ballast_invention_button_effect = {
+	add_journal_entry = {
+		type = je_zeppelin_ballast_invention
+	}
+	var:tesla_engineer_var ?= {
+		set_character_busy_and_immortal = yes
+	}
+}
+
+#############################################################################
+
+### Zeppelin Construction ###
+
+zeppelin_construction_finished_effect = {
+	zeppelin_constructed_by_engineer_effect = yes
+	zeppelin_set_name_effect = yes
+	zeppelin_set_size_effect = yes
+	zeppelin_set_inactive_effect = yes
+	zeppelin_set_maiden_voyage_effect = yes
+	trigger_event = {
+		id = zeppelin.131
+	}
+}
+
+zeppelin_modification_effect = {
+	custom_tooltip = {
+		text = zeppelin_modification_effect_tt
+		add_modifier = {
+			name = zeppelin_modification_modifier
+			days = 180
+		}
+		set_variable = {
+			name = zeppelin_fuel_var
+			value = 0
+		}
+	}
+}
+
+zeppelin_set_zeppelin_fuel_hydrogen_effect = {
+	custom_tooltip = {
+		text = zeppelin_set_zeppelin_fuel_hydrogen_effect_tt
+		zeppelin_modification_effect = yes
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_fuel_var
+				value = flag:zeppelin_fuel_hydrogen_flag
+			}
+		}
+	}
+}
+
+zeppelin_set_zeppelin_fuel_helium_effect = {
+	custom_tooltip = {
+		text = zeppelin_set_zeppelin_fuel_helium_effect_tt
+		zeppelin_modification_effect = yes
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_fuel_var
+				value = flag:zeppelin_fuel_helium_flag
+			}
+		}
+	}
+}
+
+zeppelin_constructed_by_engineer_effect = {
+	if = {
+		limit = {
+			tesla_has_aeronautical_engineer_no_tooltip_trigger = yes
+		}
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_constructed_by_engineer_var
+				value = flag:zeppelin_constructed_by_engineer_flag
+			}	
+		}
+	}
+	if = {
+		limit = {
+			tesla_has_aeronautical_engineer_no_tooltip_trigger = no
+			var:zeppelin_captain_var ?= { 
+				has_variable = zeppelin_constructed_by_engineer_var
+			}
+		}
+		var:zeppelin_captain_var ?= {
+			remove_variable = zeppelin_constructed_by_engineer_var
+		}
+	}
+}
+
+zeppelin_set_name_effect = {
+	random_list = {
+		99 = {
+			set_variable = {
+				name = zeppelin_name_randomizer_var
+				value = { 1 20 }
+			}
+			round_variable = {
+				name = zeppelin_name_randomizer_var
+				nearest = 1
+			}
+		}
+		1 = {
+			trigger = {
+				zeppelin_size_giant_trigger = yes
+			}
+			set_variable = {
+				name = zeppelin_hindentanic_name
+				value = 1317
+			}
+		}
+	}
+}
+
+zeppelin_set_size_effect = {
+	#Small Zeppelin
+	if = {
+		limit = {
+			var:zeppelin_construction_target_var ?= flag:zeppelin_small_flag
+		}
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_size_var
+				value = flag:zeppelin_size_small_flag
+			}	
+		}
+	}
+	#Medium-sized Zeppelin
+	else_if = {
+		limit = {
+			var:zeppelin_construction_target_var ?= flag:zeppelin_medium_flag
+		}
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_size_var
+				value = flag:zeppelin_size_medium_flag
+			}	
+		}
+	}
+	#Large Zeppelin
+	else_if = {
+		limit = {
+			var:zeppelin_construction_target_var ?= flag:zeppelin_large_flag
+		}
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_size_var
+				value = flag:zeppelin_size_large_flag
+			}	
+		}
+	}
+	#Giant Zeppelin
+	else_if = {
+		limit = {
+			var:zeppelin_construction_target_var ?= flag:zeppelin_giant_flag
+		}
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_size_var
+				value = flag:zeppelin_size_giant_flag
+			}
+		}
+	}
+}
+
+zeppelin_set_active_effect = {
+	custom_tooltip = {
+		text = zeppelin_set_active_effect_tt
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_status_var
+				value = flag:zeppelin_status_active_flag
+			}
+		}
+	}
+}
+
+zeppelin_set_inactive_effect = {
+	custom_tooltip = {
+		text = zeppelin_set_inactive_effect_tt
+		var:zeppelin_captain_var ?= {
+			set_variable = {
+				name = zeppelin_status_var
+				value = flag:zeppelin_status_inactive_flag
+			}
+		}
+	}
+}
+
+zeppelin_set_maiden_voyage_effect = {
+	var:zeppelin_captain_var ?= {
+		set_variable = { 
+			name = zeppelin_year_var
+			value = year
+		}
+	}
+}
+
+#############################################################################
+
+### Zeppelin Expedition ###
+
+#Effect to add an Arctic Region
+zeppelin_map_arctic_region_effect = {
+
+	#save_temporary_scope_value_as = { #This is used to display the amount in the tooltip
+	#	name = value
+	#	value = $REGION$
+	#}
+
+	if = {
+		limit = {
+			NOT = {
+				has_variable = zeppelin_arctic_region_num_var
+			}
+		}
+		set_variable = {
+			name = zeppelin_arctic_region_num_var
+			value = 0
+		}
+	}
+	
+	change_variable = {
+		name = zeppelin_arctic_region_num_var
+		add = 1
+	}
+
+	set_variable = zeppelin_arctic_region_$REGION$_var
+}
+
+zeppelin_random_arctic_region_effect = {
+	if = {
+		limit = {
+			NAND = {
+				has_variable = zeppelin_arctic_region_num_var
+				var:zeppelin_arctic_region_num_var > 9
+			}
+		}
+		custom_tooltip = {
+			text = zeppelin_random_arctic_region_effect_tt
+				random_list = {
+				1 = { trigger = { zeppelin_arctic_region_nw_mapped_trigger = no } zeppelin_map_arctic_region_effect = { REGION = nw } }
+				1 = { trigger = { zeppelin_arctic_region_nn_mapped_trigger = no } zeppelin_map_arctic_region_effect = { REGION = nn } }
+				1 = { trigger = { zeppelin_arctic_region_ne_mapped_trigger = no } zeppelin_map_arctic_region_effect = { REGION = ne } }
+				1 = { trigger = { zeppelin_arctic_region_ww_mapped_trigger = no } zeppelin_map_arctic_region_effect = { REGION = ww } }
+				1 = { trigger = { zeppelin_arctic_region_ee_mapped_trigger = no } zeppelin_map_arctic_region_effect = { REGION = ee } }
+				1 = { trigger = { zeppelin_arctic_region_sw_mapped_trigger = no } zeppelin_map_arctic_region_effect = { REGION = sw } }
+				1 = { trigger = { zeppelin_arctic_region_ss_mapped_trigger = no } zeppelin_map_arctic_region_effect = { REGION = ss } }
+				1 = { trigger = { zeppelin_arctic_region_se_mapped_trigger = no } zeppelin_map_arctic_region_effect = { REGION = se } }
+			}
+		}
+	}
+}
+
+zeppelin_finish_expedition_effect = {
+	hidden_effect = {
+		zeppelin_set_inactive_effect = yes
+	}
+	zeppelin_remove_expedition_variables_effect = yes
+}
+
+zeppelin_remove_expedition_variables_effect = {
+	remove_variable = zeppelin_first_event_expedition_var
+	remove_variable = zeppelin_second_event_expedition_var
+	remove_variable = zeppelin_first_arctic_region_event_var
+	remove_variable = zeppelin_second_arctic_region_event_var
+	remove_variable = zeppelin_expedition_physics_var
+	remove_variable = zeppelin_expedition_nature_var
+}
+
+zeppelin_first_arctic_zeppelin_pole_effect = {
+	zeppelin_map_arctic_region_effect = { REGION = pole }
+	if = {
+		limit = {
+			NOT = {
+				has_global_variable = zeppelin_north_pole_year_global_var
+			}
+		}
+		custom_tooltip = zeppelin_first_arctic_zeppelin_pole_effect_tt
+		set_global_variable = {
+			name = zeppelin_north_pole_year_global_var
+			value = year
+		}
+		country_definition = {
+			set_global_variable = {
+				name = zeppelin_north_pole_discoverer_country_global_var
+				value = this
+			}
+		}
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= {
+					has_variable = com_name_full_no_formatting
+				}
+			}
+			set_global_variable = {
+				name = zeppelin_north_pole_discoverer_character_global_var
+				value = var:zeppelin_captain_var.var:com_name_full_no_formatting
+			}
+		}
+		add_modifier = {
+			name = zeppelin_north_pole_modifier
+		}
+	}
+}
+
+### Event Log ###
+
+#Clears all Event log containers
+zeppelin_expedition_clear_event_log_containers_je_scope_effect = {
+	every_container = {
+		limit = {
+			has_tag = zeppelin_expedition_event
+		}
+		destroy_container = yes
+	}
+	clear_variable_list = zeppelin_expedition_events_list
+}
+
+#Creates a new container which is used in the JE to display recent events.
+# Execute in the Journal Entry scope.
+# An event in this case is a short text which will be displayed in a list.
+zeppelin_expedition_event_list_add_container_entry_effect = {
+	# ICON = Icon reference, in our case a flag which references a loc key
+	# TITLE_LOCALIZATION_KEY = Title localization
+	# TOOLTIP_KEY = Localization key for the event description
+	# PRIMARY_COUNTRY = Country to reference in event description
+	# ADDITIONAL_EFFECTS_CONTAINER = Additional effects in the container scope
+	create_container = {
+		tags = { mr_mod zeppelin_expedition_event }
+		parent = this
+		save_scope_as = zeppelin_event_container_scope
+	}
+
+	scope:zeppelin_event_container_scope ?= {
+		set_variable = {
+			name = event_container_icon
+			value = $ICON$
+		}
+		set_variable = {
+			name = event_container_primary_country
+			value = $PRIMARY_COUNTRY$
+		}
+		set_variable = {
+			name = event_container_title_loc
+			value = $TITLE_LOCALIZATION_KEY$
+		}
+		set_variable = {
+			name = event_container_tt
+			value = $TOOLTIP_KEY$
+		}
+		set_variable = {
+			name = event_container_date
+			value = game_date
+		}
+		$ADDITIONAL_EFFECTS_CONTAINER$
+	}
+	add_to_variable_list = {
+		name = zeppelin_expedition_events_list
+		target = scope:zeppelin_event_container_scope
+	}
+}
+
+### Positive Effects ###
+
+zeppelin_expedition_log_clear_weather_event_effect = {
+	je:je_zeppelin_expedition ?= {
+		zeppelin_expedition_event_list_add_container_entry_effect = {
+			ICON = flag:zeppelin_expedition_event_clear_weather_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:zeppelin_expedition_event_clear_weather_title_flag
+			TOOLTIP_KEY = flag:zeppelin_expedition_event_clear_weather_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+				set_variable = {
+					name = event_container_outcome_var
+					value = 1
+				}
+			"
+		}
+		add_progress = {
+			name = zeppelin_expedition_progress_bar
+			value = 1
+		}
+	}
+}
+
+zeppelin_expedition_log_zeppelin_anchorage_event_effect = {
+	je:je_zeppelin_expedition ?= {
+		zeppelin_expedition_event_list_add_container_entry_effect = {
+			ICON = flag:zeppelin_expedition_event_zeppelin_anchorage_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:zeppelin_expedition_event_zeppelin_anchorage_title_flag
+			TOOLTIP_KEY = flag:zeppelin_expedition_event_zeppelin_anchorage_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+				set_variable = {
+					name = event_container_danger_var
+					value = -1
+				}
+			"
+		}
+		add_progress = {
+			name = zeppelin_expedition_danger_bar
+			value = -1
+		}
+	}
+}
+
+### Negative Effects ###
+
+zeppelin_expedition_log_strong_winds_event_effect = {
+	je:je_zeppelin_expedition ?= {
+		zeppelin_expedition_event_list_add_container_entry_effect = {
+			ICON = flag:zeppelin_expedition_event_strong_winds_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:zeppelin_expedition_event_strong_winds_title_flag
+			TOOLTIP_KEY = flag:zeppelin_expedition_event_strong_winds_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+			"
+		}
+	}
+}
+
+zeppelin_expedition_log_icy_propellers_event_effect = {
+	je:je_zeppelin_expedition ?= {
+		zeppelin_expedition_event_list_add_container_entry_effect = {
+			ICON = flag:zeppelin_expedition_event_icy_propellers_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:zeppelin_expedition_event_icy_propellers_title_flag
+			TOOLTIP_KEY = flag:zeppelin_expedition_event_icy_propellers_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+				set_variable = {
+					name = event_container_danger_var
+					value = 1
+				}
+			"
+		}
+		add_progress = {
+			name = zeppelin_expedition_danger_bar
+			value = 1
+		}
+	}
+}
+
+zeppelin_expedition_log_superheat_event_effect = {
+	je:je_zeppelin_expedition ?= {
+		zeppelin_expedition_event_list_add_container_entry_effect = {
+			ICON = flag:zeppelin_expedition_event_superheat_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:zeppelin_expedition_event_superheat_title_flag
+			TOOLTIP_KEY = flag:zeppelin_expedition_event_superheat_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+				set_variable = {
+					name = event_container_danger_var
+					value = 1
+				}
+			"
+		}
+		add_progress = {
+			name = zeppelin_expedition_danger_bar
+			value = 1
+		}
+	}
+}
+
+zeppelin_expedition_log_engine_failure_event_effect = {
+	je:je_zeppelin_expedition ?= {
+		zeppelin_expedition_event_list_add_container_entry_effect = {
+			ICON = flag:zeppelin_expedition_event_engine_failure_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:zeppelin_expedition_event_engine_failure_title_flag
+			TOOLTIP_KEY = flag:zeppelin_expedition_event_engine_failure_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+				set_variable = {
+					name = event_container_danger_var
+					value = 1
+				}
+			"
+		}
+		add_progress = {
+			name = zeppelin_expedition_danger_bar
+			value = 1
+		}
+	}
+}
+
+zeppelin_expedition_log_hydrogen_fire_event_effect = {
+	je:je_zeppelin_expedition ?= {
+		zeppelin_expedition_event_list_add_container_entry_effect = {
+			ICON = flag:zeppelin_expedition_event_hydrogen_fire_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:zeppelin_expedition_event_hydrogen_fire_title_flag
+			TOOLTIP_KEY = flag:zeppelin_expedition_event_hydrogen_fire_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+				set_variable = {
+					name = event_container_danger_var
+					value = 3
+				}
+			"
+		}
+		add_progress = {
+			name = zeppelin_expedition_danger_bar
+			value = 3
+		}
+	}
+}
+
+#########################################################################
+
+### Zeppelin Passenger Flight ###
+
+zeppelin_new_speed_effect = {
+	if = {
+		limit = {
+			has_variable = zeppelin_captain_var
+		}
+		set_variable = {
+			name = new_zeppelin_speed_var
+			value = zeppelin_speed_value
+		}
+		#var:zeppelin_captain_var ?= {
+		#	set_variable = {
+		#		name = zeppelin_speed_record_personal_var
+		#		value = root.var:new_zeppelin_speed_var
+		#	}
+		#}
+	}
+}
+
+zeppelin_country_speed_record_effect = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable = zeppelin_speed_record_var
+			}
+		}
+		set_variable = {
+			name = zeppelin_speed_record_var
+			value = var:new_zeppelin_speed_var
+		}
+	}
+	
+	if = {
+		limit = {
+			var:new_zeppelin_speed_var > var:zeppelin_speed_record_var
+		}
+		set_variable = {
+			name = zeppelin_speed_record_var
+			value = var:new_zeppelin_speed_var
+		}
+		captain_experience_gain_effect = { AMOUNT = 10 } #if country record is broken, a total of 10 experience is added
+	}
+	if = {
+		limit = {
+			var:new_zeppelin_speed_var > global_var:zeppelin_speed_record_global_var
+		}
+		set_global_variable = {
+			name = zeppelin_speed_record_global_var
+			value = var:new_zeppelin_speed_var
+		}
+		set_global_variable = {
+			name = zeppelin_speed_record_holder_global_var
+			value = root
+		}
+		save_scope_as = zeppelin_record_breaking_country
+
+		if = {
+			limit = { NOT = { has_modifier = zeppelin_speed_record_modifier } }
+			every_country = { #removes modifier from old country
+				limit = {
+					has_modifier = zeppelin_speed_record_modifier
+				}
+				#post_notification = zeppelin_speed_record_broken_notification
+				remove_modifier = zeppelin_speed_record_modifier
+			}
+			add_modifier = { #adds modifier to new country
+				name = zeppelin_speed_record_modifier
+			}
+		}
+
+		captain_experience_gain_effect = { AMOUNT = 25 } #if world record is broken, a total of 25 experience is added
+	}
+}
+
+#########################################################################
+
+### Zeppelin Military Operation ###
+
+zeppelin_military_module_effect = {
+	if = { 
+		limit = { 
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_bomb_flag }
+		} 
+		add_modifier = { 
+			name = zeppelin_bomb_bay_modifier 
+		} 
+	} #Bomb Bay
+	if = { 
+		limit = { 
+			var:zeppelin_captain_var ?= { 
+				var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_basket_flag 
+			} 
+		} 
+		add_modifier = { 
+			name = zeppelin_observation_basket_modifier 
+		} 
+	} #Observation Basket
+	if = { 
+		limit = { 
+			var:zeppelin_captain_var ?= { 
+				var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_carrier_flag 
+			} 
+		} 
+		add_modifier = { 
+			name = zeppelin_airship_carrier_modifier 
+		}
+	} #Airship Carrier
+	if = { 
+		limit = { 
+			zeppelin_military_specialization_trigger = yes
+		} 
+		add_modifier = { 
+			name = zeppelin_military_specialization_modifier
+		}
+	} #Military Specialization
+}
+
+zeppelin_military_module_remove_efect = {
+	if = {
+		limit = {
+			has_modifier = zeppelin_bomb_bay_modifier
+		}
+		remove_modifier = zeppelin_bomb_bay_modifier
+	}
+	if = {
+		limit = {
+			has_modifier = zeppelin_observation_basket_modifier
+		}
+		remove_modifier = zeppelin_observation_basket_modifier 
+	}
+	if = {
+		limit = {
+			has_modifier = zeppelin_airship_carrier_modifier 
+		}
+		remove_modifier = zeppelin_airship_carrier_modifier 
+	}
+	if = {
+		limit = {
+			has_modifier = zeppelin_military_specialization_modifier 
+		}
+		remove_modifier = zeppelin_military_specialization_modifier
+	}
+}
+
+zeppelin_select_enemy_country_effect = {
+	ordered_country = {
+		limit = {
+			has_war_with = ROOT
+			NOT = {
+				any_scope_state = {
+					is_capital = yes
+					has_modifier = zeppelin_terror_modifier
+				}
+			}
+		}
+		order_by = total_urbanization
+		max = 1
+		check_range_bounds = no
+		save_scope_as = zeppelin_target_scope
+	}
+}
