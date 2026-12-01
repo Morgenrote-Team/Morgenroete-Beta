@@ -1,0 +1,2452 @@
+﻿####################
+# ZEPPELIN EVENTS  #
+####################
+
+#by Marco Dandolo
+
+###################
+
+namespace = zeppelin
+
+###################
+
+###################################
+
+### Zeppelins ###
+
+#Zeppelin 101: Introducing our air ship captain
+zeppelin.101 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.101.t
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				navy_size >= 1 #At least one ship for captain
+			}
+			desc = zeppelin.101.d
+		}
+		triggered_desc = {
+			trigger = {
+				navy_size = 0 #Landlocked nation
+			}
+			desc = zeppelin.101.d_no_ship
+		}
+	}
+
+	flavor = {
+		triggered_desc = {
+			trigger = {
+				navy_size >= 1 #At least one ship for captain
+			}
+			desc = zeppelin.101.f
+		}
+		triggered_desc = {
+			trigger = {
+				navy_size = 0 #Landlocked nation
+			}
+			desc = zeppelin.101.f_no_ship
+		}
+	}
+
+	duration = 2
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:zeppelin_new_captain_scope
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		#triggered by decision
+	}
+
+	immediate = {
+		create_new_character_base_effect = { CHARACTER = captain PROJECT = zeppelin }
+
+		var:zeppelin_new_captain_var = {
+			save_scope_as = zeppelin_new_captain_scope
+			set_character_busy_and_immortal = yes #The captain is always busy to prevent the possibility that the games kills him randomly (and therefore destroying the zeppelin as an unwanted consequence)
+		}
+		zeppelin_set_new_captain_as_captain_effect = yes
+	}
+
+	option = {	#Good Luck!
+		name = zeppelin.101.g
+		default_option = yes
+		show_as_tooltip = {
+			zeppelin_set_new_captain_as_captain_effect = yes
+		}
+	}
+
+	#after = {
+	#	if = {
+	#		limit = {
+	#			is_ai = yes
+	#		}
+	#		ai_start_ballooning_project_for_ai_effect = yes
+	#	}
+	#}
+}
+
+#Zeppelin 102: Zeppelin Captain becomes Admiral of the Skies
+zeppelin.102 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.102.t
+	desc = zeppelin.102.d
+	flavor = zeppelin.102.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_generic.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = {
+				has_role_of_type = ruler
+			}
+			save_scope_as = zeppelin_ruler_scope
+		}
+	}
+
+	option = { #A new national hero!
+		name = zeppelin.102.g
+		default_option = yes
+		var:zeppelin_captain_var ?= {
+			remove_trait = zeppelin_captain
+			add_trait = zeppelin_captain_admiral
+		}
+	}
+}
+
+#Zeppelin 111: Chemist invents Blau Gas
+zeppelin.111 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.111.t
+	desc = zeppelin.111.d
+	flavor = zeppelin.111.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:mendelejew_chemist_sope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		var:mendelejew_chemist_var ?= {
+			save_scope_as = mendelejew_chemist_sope
+		}
+	}
+
+	option = { #Blau Gas!
+		name = zeppelin.111.g
+		default_option = yes
+		mendelejew_add_blau_gas_effect = yes
+	}
+}
+
+#Zeppelin 112: Aeronautical Engineer invents Recovery System
+zeppelin.112 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.112.t
+	desc = zeppelin.112.d
+	flavor = zeppelin.112.f
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:tesla_engineer_sope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		var:tesla_engineer_var ?= {
+			save_scope_as = tesla_engineer_sope
+		}
+	}
+
+	option = { #Recovery System!
+		name = zeppelin.112.g
+		default_option = yes
+		tesla_add_ballast_water_effect = yes
+	}
+}
+
+#Zeppelin 121: Zeppelin Construction
+zeppelin.121 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.121.t
+	desc = zeppelin.121.d
+	flavor = zeppelin.121.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_construction.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = zeppelin_construction_selection_var
+	}
+
+	option = {	#Small Zeppelin
+		name = zeppelin_small_flag
+		highlighted_option = yes
+		custom_tooltip = zeppelin.121.zepelin_small_cost_tt
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			zeppelin_no_active_zeppelin_construction_trigger = yes
+		}
+
+		set_variable = {
+			name = zeppelin_construction_target_var
+			value = flag:zeppelin_small_flag
+		}
+		add_journal_entry = {
+			type = je_zeppelin_construction
+		}
+	}
+
+	option = {	#Medium-sized Zeppelin
+		name = zeppelin_medium_flag
+		highlighted_option = yes
+		custom_tooltip = zeppelin.121.zepelin_medium_cost_tt
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			zeppelin_construction_medium_possible_trigger = yes
+			zeppelin_no_active_zeppelin_construction_trigger = yes
+		}
+
+		set_variable = {
+			name = zeppelin_construction_target_var
+			value = flag:zeppelin_medium_flag
+		}
+		add_journal_entry = {
+			type = je_zeppelin_construction
+		}
+	}
+
+	option = {	#Large Zeppelin
+		name = zeppelin_large_flag
+		highlighted_option = yes
+		custom_tooltip = zeppelin.121.zepelin_large_cost_tt
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			zeppelin_construction_large_possible_trigger = yes
+			zeppelin_no_active_zeppelin_construction_trigger = yes
+		}
+
+		set_variable = {
+			name = zeppelin_construction_target_var
+			value = flag:zeppelin_large_flag
+		}
+		add_journal_entry = {
+			type = je_zeppelin_construction
+		}
+	}
+
+	option = {	#Giant Zeppelin
+		name = zeppelin_giant_flag
+		highlighted_option = yes
+		custom_tooltip = zeppelin.121.zepelin_giant_cost_tt
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			zeppelin_construction_giant_possible_trigger = yes
+			zeppelin_no_active_zeppelin_construction_trigger = yes
+		}
+
+		set_variable = {
+			name = zeppelin_construction_target_var
+			value = flag:zeppelin_giant_flag
+		}
+		add_journal_entry = {
+			type = je_zeppelin_construction
+		}
+	}
+
+	option = {	#Nevermind
+		name = dubois.201.g
+		default_option = yes
+
+		trigger = {
+			is_player = yes
+		}
+	}
+
+	after = {
+		remove_variable = zeppelin_construction_selection_var
+	}
+}
+
+#Zeppelin 122: Zeppelin Construction - New
+zeppelin.122 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.121.t
+	desc = zeppelin.121.d
+	flavor = zeppelin.121.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_construction.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = zeppelin_construction_selection_var
+	}
+
+	option = {	#Small Zeppelin
+		name = zeppelin_small_flag
+		highlighted_option = yes
+		custom_tooltip = zeppelin.121.zepelin_small_cost_tt
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			zeppelin_no_active_zeppelin_construction_trigger = yes
+		}
+
+		set_variable = {
+			name = zeppelin_construction_target_var
+			value = flag:zeppelin_small_flag
+		}
+		add_journal_entry = {
+			type = je_zeppelin_construction
+		}
+	}
+
+	option = {	#Medium-sized Zeppelin
+		name = zeppelin_medium_flag
+		highlighted_option = yes
+		custom_tooltip = zeppelin.121.zepelin_medium_cost_tt
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			zeppelin_construction_medium_possible_trigger = yes
+			zeppelin_no_active_zeppelin_construction_trigger = yes
+		}
+
+		set_variable = {
+			name = zeppelin_construction_target_var
+			value = flag:zeppelin_medium_flag
+		}
+		add_journal_entry = {
+			type = je_zeppelin_construction
+		}
+	}
+
+	option = {	#Large Zeppelin
+		name = zeppelin_large_flag
+		highlighted_option = yes
+		custom_tooltip = zeppelin.121.zepelin_large_cost_tt
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			zeppelin_construction_large_possible_trigger = yes
+			zeppelin_no_active_zeppelin_construction_trigger = yes
+		}
+
+		set_variable = {
+			name = zeppelin_construction_target_var
+			value = flag:zeppelin_large_flag
+		}
+		add_journal_entry = {
+			type = je_zeppelin_construction
+		}
+	}
+
+	option = {	#Giant Zeppelin
+		name = zeppelin_giant_flag
+		highlighted_option = yes
+		custom_tooltip = zeppelin.121.zepelin_giant_cost_tt
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			zeppelin_construction_giant_possible_trigger = yes
+			zeppelin_no_active_zeppelin_construction_trigger = yes
+		}
+
+		set_variable = {
+			name = zeppelin_construction_target_var
+			value = flag:zeppelin_giant_flag
+		}
+		add_journal_entry = {
+			type = je_zeppelin_construction
+		}
+	}
+
+	option = {	#Nevermind
+		name = dubois.201.g
+		default_option = yes
+
+		trigger = {
+			is_player = yes
+		}
+	}
+
+	after = {
+		remove_variable = zeppelin_construction_selection_var
+	}
+}
+
+#Zeppelin 131: Maiden Voyage
+zeppelin.131 = {
+	dlc = dlc_morgenrote
+
+	placement = scope:zeppelin_state_scope
+
+	type = country_event
+
+	title = zeppelin.131.t
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_small_flag }
+			}
+			desc = zeppelin.131.d_small
+		}
+		triggered_desc = {
+			trigger = {
+				var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_medium_flag }
+			}
+			desc = zeppelin.131.d_medium
+		}
+		triggered_desc = {
+			trigger = {
+				var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_large_flag }
+			}
+			desc = zeppelin.131.d_large
+		}
+		triggered_desc = {
+			trigger = {
+				var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_giant_flag }
+			}
+			desc = zeppelin.131.d_giant
+		}
+	}
+
+	flavor = zeppelin.131.f
+
+	event_image = { #Small
+		trigger = {
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_small_flag }
+		}
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_small.dds"
+	}
+
+	event_image = { #Medium
+		trigger = {
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_medium_flag }
+		}
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_medium.dds"
+	}
+
+	event_image = { #Large
+		trigger = {
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_large_flag }
+		}
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_large.dds"
+	}
+
+	event_image = { #Giant
+		trigger = {
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_giant_flag }
+		}
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_giant.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		random_scope_character = {
+			limit = {
+				has_role_of_type = ruler
+			}
+			save_scope_as = zeppelin_ruler_scope
+		}
+		if = {
+			limit = {
+				any_scope_state = {
+					any_scope_building = {
+						is_building_type = building_zeppelin_hangar
+					}
+				}
+			}
+			random_scope_state = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_zeppelin_hangar
+					}
+				}
+				save_scope_as = zeppelin_state_scope
+			}
+		}
+		else = {
+			random_scope_state = {
+				limit = {
+					is_capital = yes
+				}
+				save_scope_as = zeppelin_state_scope
+			}
+		}
+	}
+
+	option = {	#I salute you!
+		name = zeppelin.131.g
+		if = {
+			limit = {
+				zeppelin_size_giant_trigger = yes
+			}
+			captain_experience_gain_effect = { AMOUNT = 10 }
+			scope:zeppelin_state_scope = {
+				add_loyalists_in_state = {
+					value = 0.1
+				}
+			}
+			add_modifier = {
+				name = zeppelin_christening_modifier
+				days = 365
+			}
+		}
+		else_if = {
+			limit = {
+				zeppelin_size_large_trigger = yes
+			}
+			captain_experience_gain_effect = { AMOUNT = 5 }
+			scope:zeppelin_state_scope = {
+				add_loyalists_in_state = {
+					value = 0.05
+				}
+			}
+		}
+	}
+}
+
+###########################################################################################################
+
+### Zeppelin Expedition ###
+
+#Zeppelin 201: Expedition: Selection
+zeppelin.201 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.201.t
+	desc = zeppelin.201.d
+	flavor = zeppelin.201.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_expedition.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = { #Normal Expedition
+		name = zeppelin.201.g
+		default_option = yes
+		highlighted_option = yes
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			dubois_has_naturalist = no
+			curie_has_physicist_trigger = no
+		}
+
+		add_journal_entry = {
+			type = je_zeppelin_expedition
+		}
+	}
+
+	option = { #Nature Expedition
+		name = zeppelin.201.h
+		highlighted_option = yes
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			dubois_has_naturalist = yes
+		}
+
+		set_variable = zeppelin_expedition_nature_var
+		add_journal_entry = {
+			type = je_zeppelin_expedition
+		}
+	}
+
+	option = { #Physics Expedition
+		name = zeppelin.201.i
+		highlighted_option = yes
+		show_as_unavailable = {
+			always = yes
+		}
+
+		trigger = {
+			curie_has_physicist_trigger = yes
+		}
+
+		set_variable = zeppelin_expedition_physics_var
+		add_journal_entry = {
+			type = je_zeppelin_expedition
+		}
+	}
+}
+
+#Zeppelin 202: Expedition: Return
+zeppelin.202 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.202.t
+	desc = zeppelin.202.d
+	flavor = zeppelin.202.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_arctic.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = { #Glory
+		name = zeppelin.202.g
+		default_option = yes
+		#Captain Experience
+		captain_experience_gain_effect = { AMOUNT = 15 }
+		#Arctic Map Bonus
+		if = { 
+			limit = { 
+				var:zeppelin_captain_var ?= { 
+					var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_station_flag 
+				} 
+			} 
+			zeppelin_random_arctic_region_effect = yes
+		}
+		#Physics Bonus
+		if = {
+			limit = {
+				has_variable = zeppelin_expedition_physics_var
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 60 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 40 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_variable = zeppelin_expedition_physics_var
+					var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+				}
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 30 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 20 }
+		}
+		else = {
+			curie_add_x_physical_data_effect = { AMOUNT = 15 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 10 }
+		}
+		#Nature Bonus
+		if = {
+			limit = {
+				has_variable = zeppelin_expedition_nature_var
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+			}
+			dubois_add_x_specimen_effect = { AMOUNT = 6000 }
+			agassiz_add_x_generic_minerals_effect = { AMOUNT = 4000 }
+			dubois_add_x_fossils_effect = { AMOUNT = 4 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_variable = zeppelin_expedition_nature_var
+					var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+				}
+			}
+			dubois_add_x_specimen_effect = { AMOUNT = 3000 }
+			agassiz_add_x_generic_minerals_effect = { AMOUNT = 2000 }
+			dubois_add_x_fossils_effect = { AMOUNT = 2 }
+		}
+		else = {
+			dubois_add_x_specimen_effect = { AMOUNT = 1500 }
+			agassiz_add_x_generic_minerals_effect = { AMOUNT = 1000 }
+			dubois_add_x_fossils_effect = { AMOUNT = 1 }
+		}
+		add_modifier = {
+			name = zeppelin_recent_expedition_success_modifier
+			years = 1
+		}
+	}
+
+	after = {
+		zeppelin_finish_expedition_effect = yes
+	}
+}
+
+#Zeppelin 203: Expedition: Disaster
+zeppelin.203 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.203.t
+	desc = zeppelin.203.d
+	flavor = zeppelin.203.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_icebergs.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+	}
+
+	option = { #Tragedy!
+		name = zeppelin.203.g
+		default_option = yes
+		kill_captain_effect = yes
+		add_modifier = {
+			name = zeppelin_recent_expedition_disaster_modifier
+			years = 2
+		}
+	}
+
+	after = {
+		zeppelin_finish_expedition_effect = yes
+	}
+}
+
+### Log Events - Positive ###
+
+#Zeppelin 211: Expedition: Favorable Weather
+zeppelin.211 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 7
+	}
+
+	immediate = {
+		zeppelin_expedition_log_clear_weather_event_effect = yes
+	}
+}
+
+#Zeppelin 212: Expedition: Anchorage
+zeppelin.212 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 28
+	}
+
+	trigger = {
+		je:je_zeppelin_expedition ?= {
+			"scripted_bar_progress(zeppelin_expedition_danger_bar)" >= 1
+		}
+	}
+
+	immediate = {
+		zeppelin_expedition_log_zeppelin_anchorage_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:zeppelin_captain_var ?= {
+				has_trait = cautious
+			}
+		  	factor = 2 #Cautious Captain will try to fly more secure after risk has grown
+		}
+		modifier = {
+			var:zeppelin_captain_var ?= {
+				has_trait = zeppelin_captain_admiral
+			}
+		  	factor = 3 #Great Captain will find an anchorage
+		}
+		modifier = {
+			var:zeppelin_captain_var ?= { 
+				var:zeppelin_slot_4_var ?= flag:zeppelin_slot_4_floats_flag
+			}
+		  	factor = 4 #Floats will make it WAY easier to find an anchorage
+		}
+	}
+}
+
+### Log Events - Negative ###
+
+#Zeppelin 221: Expedition: Strong Winds
+zeppelin.221 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 14
+	}
+
+	trigger = {
+		zeppelin_speed_value < 100
+	}
+
+	immediate = {
+		zeppelin_expedition_log_strong_winds_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_radio_flag }
+		  	factor = 0.8 #Prevents catastrophe a bit
+		}
+	}
+}
+
+#Zeppelin 222: Expedition: Icy Propellers
+zeppelin.222 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 21
+	}
+
+	trigger = {
+		NOT = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_equipment_flag }
+		}
+	}
+
+	immediate = {
+		zeppelin_expedition_log_icy_propellers_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_radio_flag }
+		  	factor = 0.8 #Prevents catastrophe a bit
+		}
+	}
+}
+
+#Zeppelin 223: Expedition: Superheat
+zeppelin.223 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 21
+	}
+
+	trigger = {
+		NOT = {
+			has_technology_researched = art_silk
+		}
+	}
+
+	immediate = {
+		zeppelin_expedition_log_superheat_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_radio_flag }
+		  	factor = 0.8 #Prevents catastrophe a bit
+		}
+	}
+}
+
+#Zeppelin 224: Expedition: Engine Failure
+zeppelin.224 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 28
+	}
+
+	trigger = {
+		NOT = {
+			has_technology_researched = compression_ignition
+		}
+	}
+
+	immediate = {
+		zeppelin_expedition_log_engine_failure_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_radio_flag }
+		  	factor = 0.8 #Prevents catastrophe a bit
+		}
+	}
+}
+
+#Zeppelin 225: Expedition: Hydrogen Fire
+zeppelin.225 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 1000 #Won't happen for a while
+	}
+
+	trigger = {
+		var:zeppelin_captain_var ?= { var:zeppelin_fuel_var ?= flag:zeppelin_fuel_hydrogen_flag }
+	}
+
+	immediate = {
+		zeppelin_expedition_log_hydrogen_fire_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			has_technology_researched = art_silk
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = arc_welding
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_radio_flag }
+		  	factor = 0.8 #Prevents catastrophe a bit
+		}
+	}
+}
+
+### Nature and Physics ###
+
+#Zeppelin 231: Aurora Borealis/Icebears
+zeppelin.231 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = {
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_physics_var
+			}
+			desc = zeppelin.231.t_meo
+		}
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_nature_var
+			}
+			desc = zeppelin.231.t_bio
+		}
+	}
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_physics_var
+			}
+			desc = zeppelin.231.d_meo
+		}
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_nature_var
+			}
+			desc = zeppelin.231.d_bio
+		}
+	}
+
+	flavor = {
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_physics_var
+			}
+			desc = zeppelin.231.f_meo
+		}
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_nature_var
+			}
+			desc = zeppelin.231.f_bio
+		}
+	}
+
+	duration = 3
+
+	event_image = {
+		trigger = {
+			has_variable = zeppelin_expedition_physics_var
+		}
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_aurora.dds"
+	}
+
+	event_image = {
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+		}
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_icebear.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = {
+			has_variable = zeppelin_first_event_expedition_var
+		}
+		OR = {
+			has_variable = zeppelin_expedition_physics_var
+			AND = {
+				has_variable = zeppelin_expedition_nature_var
+				NAND = {
+					has_variable = dubois_zoo_animal_polar
+					has_variable = dubois_documented_animal_polar
+				}
+			}
+		}
+		je:je_zeppelin_expedition ?= {
+			"scripted_bar_progress(zeppelin_expedition_progress_bar)" = 2
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { has_journal_entry = je_zeppelin_expedition }
+	}
+
+	immediate = {
+		set_variable = zeppelin_arctic_event_active_var
+		set_variable = zeppelin_first_event_expedition_var
+	}
+
+	option = {	#Wonderful!
+		name = zeppelin.231.g
+		default_option = yes
+		trigger = {
+			has_variable = zeppelin_expedition_physics_var
+		}
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 30 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 20 }
+		}
+		else = {
+			curie_add_x_physical_data_effect = { AMOUNT = 15 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 10 }
+		}
+	}
+
+	option = {	#Catch this Bear
+		name = zeppelin.231.h
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+			NOT = {
+				has_variable = dubois_zoo_animal_polar
+			}
+			dubois_has_zoo = yes
+		}
+		custom_tooltip = dubois_zoo_animal_transport_tt
+		add_modifier = {
+			name = dubois_zoo_transport_modifier
+		}
+		hidden_effect = {
+			trigger_event = {
+				id = dubois.101
+				days = { 30 60 }
+			}
+		}
+	}
+
+	option = {	#Document this Bear
+		name = zeppelin.231.i
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+			NOT = {
+				has_variable = dubois_documented_animal_polar
+			}
+		}
+		dubois_document_polar_bear_effect = yes
+		dubois_small_add_technology = yes
+	}
+
+	option = {	#Just another Bear ...
+		name = zeppelin.231.j
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+			has_variable = dubois_documented_animal_polar
+			NOT = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+			}
+		}
+	}
+
+	after = {
+		remove_variable = zeppelin_arctic_event_active_var
+	}
+}
+
+#Zeppelin 232: Magnetic studies/Narwhal
+zeppelin.232 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = {
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_physics_var
+			}
+			desc = zeppelin.232.t_meo
+		}
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_nature_var
+			}
+			desc = zeppelin.232.t_bio
+		}
+	}
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_physics_var
+			}
+			desc = zeppelin.232.d_meo
+		}
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_nature_var
+			}
+			desc = zeppelin.232.d_bio
+		}
+	}
+
+	flavor = {
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_physics_var
+			}
+			desc = zeppelin.232.f_meo
+		}
+		triggered_desc = {
+			trigger = {
+				has_variable = zeppelin_expedition_nature_var
+			}
+			desc = zeppelin.232.f_bio
+		}
+	}
+
+	duration = 3
+
+	event_image = {
+		trigger = {
+			has_variable = zeppelin_expedition_physics_var
+		}
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_icebergs.dds"
+	}
+
+	event_image = {
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+		}
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_narwhal.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = {
+			has_variable = zeppelin_second_event_expedition_var
+		}
+		OR = {
+			has_variable = zeppelin_expedition_physics_var
+			has_variable = zeppelin_expedition_nature_var
+		}
+		je:je_zeppelin_expedition ?= {
+			"scripted_bar_progress(zeppelin_expedition_progress_bar)" = 8
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { has_journal_entry = je_zeppelin_expedition }
+	}
+
+	immediate = {
+		set_variable = zeppelin_arctic_event_active_var
+		set_variable = zeppelin_second_event_expedition_var
+	}
+
+	option = {	#More physical Data
+		name = zeppelin.232.g
+		default_option = yes
+		trigger = {
+			has_variable = zeppelin_expedition_physics_var
+		}
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 30 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 20 }
+		}
+		else = {
+			curie_add_x_physical_data_effect = { AMOUNT = 15 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 10 }
+		}
+	}
+
+	option = {	#More biological insight
+		name = zeppelin.232.h
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+		}
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+			}
+			dubois_add_x_specimen_effect = { AMOUNT = 10000 }
+		}
+		else = {
+			dubois_add_x_specimen_effect = { AMOUNT = 5000 }
+		}
+	}
+
+	after = {
+		remove_variable = zeppelin_arctic_event_active_var
+	}
+
+	option = {	#Document this Whale
+		name = zeppelin.232.i
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+			NOT = {
+				has_variable = dubois_documented_animal_narwhal
+			}
+		}
+		dubois_document_narwhal_effect = yes
+		dubois_small_add_technology = yes
+	}
+}
+
+#Zeppelin 233: Arctic Region
+zeppelin.233 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.233.t
+	desc = zeppelin.233.d
+	flavor = zeppelin.233.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_map.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = {
+			has_variable = zeppelin_first_arctic_region_event_var
+		}
+		zeppelin_arctic_region_pole_mapped_trigger = no
+		je:je_zeppelin_expedition ?= {
+			"scripted_bar_progress(zeppelin_expedition_progress_bar)" = 5
+		}
+	}
+
+	#cancellation_trigger = {
+	#	NOT = { has_journal_entry = je_zeppelin_expedition }
+	#}
+
+	immediate = {
+		set_variable = zeppelin_arctic_event_active_var
+		set_variable = zeppelin_first_arctic_region_event_var
+	}
+
+	option = {	#More physical Data
+		name = zeppelin.233.g
+		trigger = {
+			NOR = {
+				has_variable = zeppelin_expedition_physics_var
+				has_variable = zeppelin_expedition_nature_var
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_modifier = zeppelin_polar_station_modifier
+				}
+			}
+			add_modifier = {
+				name = zeppelin_polar_station_modifier
+			}
+		}
+		captain_experience_gain_effect = { AMOUNT = 10 }
+		zeppelin_random_arctic_region_effect = yes
+	}
+
+	option = {	#More physical Data
+		name = zeppelin.233.h
+		default_option = yes
+		trigger = {
+			has_variable = zeppelin_expedition_physics_var
+		}
+		captain_experience_gain_effect = { AMOUNT = 10 }
+		zeppelin_random_arctic_region_effect = yes
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 30 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 20 }
+		}
+		else = {
+			curie_add_x_physical_data_effect = { AMOUNT = 15 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 10 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					curie_has_physicist_trigger = yes
+					NOT = {
+						curie_cloud_x_is_discovered_country_no_tooltip_trigger = { NUMBER = 12 }
+					}
+				}
+				random_list = {
+					50 = {
+						trigger_event = {
+							id = curie.522 #Cloud
+							popup = yes
+						}
+					}
+					50 = {}
+				}
+			}
+		}
+	}
+
+	option = {	#More biological insight
+		name = zeppelin.233.i
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+		}
+		captain_experience_gain_effect = { AMOUNT = 10 }
+		zeppelin_random_arctic_region_effect = yes
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+			}
+			dubois_add_x_specimen_effect = { AMOUNT = 10000 }
+			agassiz_add_x_generic_minerals_effect = { AMOUNT = 5000 }
+			dubois_add_x_fossils_effect = { AMOUNT = 10 }
+		}
+		else = {
+			dubois_add_x_specimen_effect = { AMOUNT = 5000 }
+			agassiz_add_x_generic_minerals_effect = { AMOUNT = 2500 }
+			dubois_add_x_fossils_effect = { AMOUNT = 5 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					dubois_has_paleontologist = yes
+					NOT = {
+						has_variable = dubois_fossil_ichthyostega
+					}
+				}
+				random_list = {
+					50 = {
+						trigger_event = {
+							id = dubois.227 #Ichthyostega
+							popup = yes
+						}
+					}
+					50 = {}
+				}
+			}
+		}
+	}
+
+	after = {
+		remove_variable = zeppelin_arctic_event_active_var
+	}
+}
+
+#Zeppelin 234: Arctic Region (2)
+zeppelin.234 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.233.t
+	desc = zeppelin.233.d
+	flavor = zeppelin.233.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_map.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+		NOT = {
+			has_variable = zeppelin_second_arctic_region_event_var
+		}
+		zeppelin_arctic_region_pole_mapped_trigger = no
+		je:je_zeppelin_expedition ?= {
+			"scripted_bar_progress(zeppelin_expedition_progress_bar)" = 10
+		}
+	}
+
+	#cancellation_trigger = {
+	#	NOT = { has_journal_entry = je_zeppelin_expedition }
+	#}
+
+	immediate = {
+		set_variable = zeppelin_arctic_event_active_var
+		set_variable = zeppelin_second_arctic_region_event_var
+	}
+
+	option = {	#More physical Data
+		name = zeppelin.233.g
+		default_option = yes
+		trigger = {
+			NOR = {
+				has_variable = zeppelin_expedition_physics_var
+				has_variable = zeppelin_expedition_nature_var
+			}
+		}
+		captain_experience_gain_effect = { AMOUNT = 10 }
+		zeppelin_random_arctic_region_effect = yes
+	}
+
+	option = {	#More physical Data
+		name = zeppelin.233.h
+		trigger = {
+			has_variable = zeppelin_expedition_physics_var
+		}
+		captain_experience_gain_effect = { AMOUNT = 10 }
+		zeppelin_random_arctic_region_effect = yes
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 30 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 20 }
+		}
+		else = {
+			curie_add_x_physical_data_effect = { AMOUNT = 15 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 10 }
+		}
+	}
+
+	option = {	#More biological insight
+		name = zeppelin.233.i
+		trigger = {
+			has_variable = zeppelin_expedition_nature_var
+		}
+		captain_experience_gain_effect = { AMOUNT = 10 }
+		zeppelin_random_arctic_region_effect = yes
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_cage_flag }
+			}
+			dubois_add_x_specimen_effect = { AMOUNT = 10000 }
+			agassiz_add_x_generic_minerals_effect = { AMOUNT = 5000 }
+			dubois_add_x_fossils_effect = { AMOUNT = 10 }
+		}
+		else = {
+			dubois_add_x_specimen_effect = { AMOUNT = 5000 }
+			agassiz_add_x_generic_minerals_effect = { AMOUNT = 2500 }
+			dubois_add_x_fossils_effect = { AMOUNT = 5 }
+		}
+	}
+
+	after = {
+		remove_variable = zeppelin_arctic_event_active_var
+	}
+}
+
+#Zeppelin 235: North Pole Passage
+zeppelin.235 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.235.t
+
+	desc = zeppelin.235.d
+
+	flavor = zeppelin.235.f
+
+	duration = 2
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_arctic.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	fire_only_once = yes
+
+	trigger = {
+		zeppelin_arctic_region_pole_mapped_trigger = no
+		var:zeppelin_arctic_region_num_var >= 8  
+	}
+
+	immediate = {
+		set_variable = zeppelin_arctic_event_active_var
+	}
+
+	option = {	#Great!
+		name = zeppelin.235.g
+		zeppelin_first_arctic_zeppelin_pole_effect = yes
+		captain_experience_gain_effect = { AMOUNT = 50 }
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 50 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 30 }
+		}
+		else = {
+			curie_add_x_physical_data_effect = { AMOUNT = 25 }
+			curie_add_x_magnetic_data_effect = { AMOUNT = 15 }
+		}
+	}
+
+	after = {
+		remove_variable = zeppelin_arctic_event_active_var
+	}
+}
+
+###########################################################################################################
+
+### Passenger Flight ###
+
+#Zeppelin 301: Passenger Flight: Selection
+zeppelin.301 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.301.t
+	desc = zeppelin.301.d
+	flavor = zeppelin.301.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_ticket.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+		NOT = {
+			has_variable = zeppelin_special_passenger_flight_var
+		}
+	}
+
+	immediate = {
+		set_variable = {
+			name = zeppelin_special_passenger_flight_var
+			years = 5
+		}
+		if = {
+			limit = {
+				has_variable = elgar_composer_var
+				NOT = {
+					var:elgar_composer_var ?= {
+						var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+					}
+				}
+			}
+			var:elgar_composer_var = {
+				save_scope_as = zeppelin_guest_scope
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = klimt_painter_var
+				NOT = {
+					var:elgar_composer_var ?= {
+						var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+					}
+				}
+			}
+			var:klimt_painter_var = {
+				save_scope_as = zeppelin_guest_scope
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = manzoni_writer_var
+				NOT = {
+					var:manzoni_writer_var ?= {
+						var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+					}
+				}
+			}
+			var:manzoni_writer_var = {
+				save_scope_as = zeppelin_guest_scope
+			}
+		}
+	}
+
+	option = { #Invite Government IG
+		name = zeppelin.301.g
+		default_option = yes
+
+		random_interest_group = {
+			limit = {
+    			is_in_government = yes
+			}
+			add_modifier = {
+				name = zeppelin_ig_flight_modifier
+				years = 5
+			}
+		}
+	}
+
+	option = { #Invite Opposition IG
+		name = zeppelin.301.h
+
+		random_interest_group = {
+			limit = {
+    			is_in_government = no
+			}
+			add_modifier = {
+				name = zeppelin_ig_flight_modifier
+				years = 5
+			}
+		}
+	}
+
+	option = { #Invite locals
+		name = zeppelin.301.i
+		
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			add_loyalists_in_state = {
+				value = 0.03
+			}
+		}
+	}
+
+	option = { #Invite Artist
+		name = zeppelin.301.j
+
+		trigger = {
+			OR = {
+				AND = {
+					has_variable = elgar_composer_var
+					NOT = {
+						var:elgar_composer_var ?= {
+							var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+						}
+					}
+				}
+				AND = {
+					has_variable = klimt_painter_var
+					NOT = {
+						var:klimt_painter_var ?= {
+							var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+						}
+					}
+				}
+				AND = {
+					has_variable = manzoni_writer_var
+					NOT = {
+						var:manzoni_writer_var ?= {
+							var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+						}
+					}
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				has_variable = elgar_composer_var
+				NOT = {
+					var:elgar_composer_var ?= {
+						var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+					}
+				}
+			}
+			elgar_add_x_music_tradition_unscaled_effect = { AMOUNT = 15 }
+			var:elgar_composer_var = {
+				set_variable = {
+					name = zeppelin_artist_on_board_var
+					value = flag:zeppelin_flag
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = klimt_painter_var
+				NOT = {
+					var:klimt_painter_var ?= {
+						var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+					}
+				}
+			}
+			klimt_add_x_painting_tradition_unscaled_effect = { AMOUNT = 10 }
+			var:klimt_painter_var = {
+				set_variable = {
+					name = zeppelin_artist_on_board_var
+					value = flag:zeppelin_flag
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = manzoni_writer_var
+				NOT = {
+					var:manzoni_writer_var ?= {
+						var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+					}
+				}
+			}
+			manzoni_add_x_literary_tradition_unscaled_effect = { AMOUNT = 15 }
+			var:manzoni_writer_var = {
+				set_variable = {
+					name = zeppelin_artist_on_board_var
+					value = flag:zeppelin_flag
+				}
+			}
+		}
+	}
+}
+
+#Zeppelin 302: Passenger Flight: Disaster
+zeppelin.302 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.302.t
+	desc = zeppelin.302.d
+	flavor = zeppelin.302.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_disaster.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+		var:zeppelin_captain_var ?= { var:zeppelin_fuel_var ?= flag:zeppelin_fuel_hydrogen_flag }
+	}
+
+	immediate = {
+	}
+
+	option = { #Tragedy!
+		name = zeppelin.302.g
+		default_option = yes
+		kill_captain_effect = yes
+		add_modifier = {
+			name = zeppelin_catastrophe_modifier
+			years = 3
+		}
+		if = {
+			limit = {
+				has_variable = zeppelin_hindentanic_name
+			}
+			remove_variable = zeppelin_hindentanic_name
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			has_technology_researched = art_silk
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = arc_welding
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_radio_flag }
+		  	factor = 0.8 #Prevents catastrophe a bit
+		}
+		#######################################################
+		modifier = {
+			zeppelin_age_value >= 5
+		  	factor = 1.1
+		}
+		modifier = {
+			zeppelin_age_value >= 10
+		  	factor = 1.2
+		}
+		modifier = {
+			zeppelin_age_value >= 15
+		  	factor = 1.5
+		}
+		modifier = {
+			zeppelin_age_value >= 20
+		  	factor = 2
+		}
+		modifier = {
+			zeppelin_age_value >= 25
+		  	factor = 2.5
+		}
+		modifier = {
+			zeppelin_age_value >= 30
+		  	factor = 3
+		}
+		#######################################################
+		modifier = {
+			has_variable = zeppelin_hindentanic_name
+		  	factor = 10 #It's the unthinkable Hindentanic!
+		}
+	}
+}
+
+#Zeppelin 311: Aluminum Piano
+zeppelin.311 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.311.t
+	desc = zeppelin.311.d
+	flavor = zeppelin.311.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_piano.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+		NOT = {
+			var:zeppelin_captain_var ?= { has_modifier = zeppelin_aluminium_piano_modifier }
+		}
+		var:elgar_composer_var ?= {
+			var:zeppelin_artist_on_board_var ?= flag:zeppelin_flag
+		}
+		var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_lounge_flag }
+		any_scope_building = {
+			is_building_type = building_instrument_workshops
+			OR = {
+				has_active_production_method = pm_elgar_metal_instruments
+				has_active_production_method = pm_elgar_hybrid_instruments
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_instrument_workshops
+					OR = {
+						has_active_production_method = pm_elgar_metal_instruments
+						has_active_production_method = pm_elgar_hybrid_instruments
+					}
+				}
+			}
+			save_scope_as = zeppelin_piano_state_scope
+		}
+	}
+
+	option = { #Ah what?
+		name = zeppelin.311.g
+		default_option = yes
+		var:zeppelin_captain_var ?= {
+			add_modifier = {
+				name = zeppelin_aluminium_piano_modifier
+			}
+		}
+	}
+}
+
+#Zeppelin 312: Transcontinental Crossing
+zeppelin.312 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.312.t
+	desc = zeppelin.312.d
+	flavor = zeppelin.312.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_macon.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	fire_only_once = yes
+
+	trigger = {
+		zeppelin_intercontinental_flight_trigger = yes
+	}
+
+	immediate = {
+		set_variable = zeppelin_intercontinental_flight_var
+	}
+
+	option = { #Wonderful!
+		name = zeppelin.312.g
+		default_option = yes
+		captain_experience_gain_effect = { AMOUNT = 20 }
+		tesla_aeronautical_engineering_small_add_technology = yes
+		every_country = {
+			limit = {
+				is_adjacent_to_country = ROOT
+			}
+			change_relations = {
+				country = ROOT
+				value = 5
+			}
+		}
+	}
+}
+
+#Zeppelin 313: Circumnavigation
+zeppelin.313 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.313.t
+	desc = zeppelin.313.d
+	flavor = zeppelin.313.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_egypt.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	fire_only_once = yes
+
+	trigger = {
+		has_variable = zeppelin_intercontinental_flight_var
+		zeppelin_global_flight_trigger = yes
+	}
+
+	immediate = {
+	}
+
+	option = { #Wonderful!
+		name = zeppelin.313.g
+		default_option = yes
+		captain_experience_gain_effect = { AMOUNT = 40 }
+		tesla_aeronautical_engineering_medium_add_technology = yes
+		add_modifier = {
+			name = rapanui_circumnavigation_modifier
+			years = 10
+		}
+		var:zeppelin_captain_var = {
+			add_trait = rapanui_circumnavigator
+		}
+	}
+}
+
+#Zeppelin 314: Airship Obsession
+zeppelin.314 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.314.t
+	desc = zeppelin.314.d
+	flavor = zeppelin.314.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_city.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+		global_var:zeppelin_speed_record_holder_global_var = ROOT
+		zeppelin_size_giant_trigger = yes
+		OR = {
+			zeppelin_global_flight_trigger = yes
+			zeppelin_intercontinental_flight_trigger = yes
+			zeppelin_international_flight_trigger = yes
+		}
+		NOT = {
+			any_primary_culture = {
+				has_cultural_obsession = air_travel
+			}
+		}
+	}
+
+	immediate = {
+		random_primary_culture = {
+			limit = {
+				NOT = {
+					has_cultural_obsession = air_travel
+				}
+			}
+			save_scope_as = flight_addict_culture
+		}
+	}
+
+	option = { #Please save a few tickets for me!
+		name = zeppelin.314.g
+		default_option = yes
+		scope:flight_addict_culture = {
+			add_cultural_obsession = air_travel
+		}
+	}
+}
+
+###########################################################################################################
+
+### Military Operation ###
+
+#Zeppelin 402: Military Operation: Zeppelin Shot
+zeppelin.402 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.402.t
+	desc = zeppelin.402.d
+	flavor = zeppelin.402.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_shot.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+		is_at_war = yes
+		any_country = {
+			has_war_with = ROOT
+			has_technology_researched = curtiss_modern_aviation_tech
+			curtiss_has_pilot = yes
+		}
+	}
+
+	immediate = {
+		random_scope_war = {
+			random_scope_front = {
+				random_scope_state = {
+					save_scope_as = zeppelin_state_scope
+				}
+			}
+		}
+		random_country = {
+			limit = {
+				has_war_with = ROOT
+				has_technology_researched = curtiss_modern_aviation_tech
+				curtiss_has_pilot = yes
+			}
+			save_scope_as = zeppelin_country_scope
+		}
+	}
+
+	option = { #Tragedy!
+		name = zeppelin.402.g
+		default_option = yes
+		zeppelin_military_module_remove_efect = yes
+		kill_captain_effect = yes
+		scope:zeppelin_country_scope = {
+			trigger_event = {
+				id = zeppelin.403
+			}
+		}
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:zeppelin_captain_var.var:zeppelin_captain_experience >= 100
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			var:zeppelin_captain_var.var:zeppelin_captain_experience >= 200
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			var:zeppelin_captain_var.var:zeppelin_captain_experience >= 300
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = vikelas_streamliners_tech
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = compression_ignition
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = art_silk
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			has_technology_researched = arc_welding
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		modifier = {
+			var:zeppelin_captain_var ?= { var:zeppelin_fuel_var ?= flag:zeppelin_fuel_helium_flag }
+		  	factor = 0.9 #Prevents catastrophe a bit
+		}
+		#######################################################
+		modifier = {
+			any_country = {
+				has_war_with = ROOT
+				curtiss_has_pilot = yes
+			}
+		  	factor = 2 #An enemy pilot is more dangerous
+		}
+		#######################################################
+		modifier = {
+			zeppelin_age_value >= 10
+		  	factor = 1.5
+		}
+		modifier = {
+			zeppelin_age_value >= 20
+		  	factor = 2
+		}
+		modifier = {
+			zeppelin_age_value >= 30
+		  	factor = 3
+		}
+	}
+}
+
+#Zeppelin 403: Military Operation: Enemy Zeppelin Shot
+zeppelin.403 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.403.t
+	desc = zeppelin.403.d
+	flavor = zeppelin.403.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_shot.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	option = { #Tragedy!
+		name = zeppelin.402.g
+		default_option = yes
+		add_modifier = {
+			name = zeppelin_enemy_shot_modifier
+			days = 365
+		}
+	}
+}
+
+#Zeppelin 411: Military Operation: Zeppelin Raid
+zeppelin.411 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	placement = scope:zeppelin_capital_scope
+
+	title = zeppelin.411.t
+	desc = zeppelin.411.d
+	flavor = zeppelin.411.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_raid.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = {
+			name = zeppelin_raid_var
+			years = 3
+		}
+		zeppelin_select_enemy_country_effect = yes
+		scope:zeppelin_target_scope = {
+			random_scope_state = {
+				limit = {
+					is_capital = yes
+				}
+				save_scope_as = zeppelin_capital_scope
+			}
+		}
+	}
+
+	option = { #Do it!
+		name = zeppelin.411.g
+		default_option = yes
+		change_infamy = 5
+		scope:zeppelin_capital_scope.state_region = {
+			if = {
+				limit = {
+					root.var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_giant_flag }
+				}
+				add_devastation = 25
+			}
+			else_if = {
+				limit = {
+					root.var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_large_flag }
+				}
+				add_devastation = 20
+			}
+			else_if = {
+				limit = {
+					root.var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_medium_flag }
+				}
+				add_devastation = 20
+			}
+			else = {
+				add_devastation = 15
+			}
+		}
+		scope:zeppelin_target_scope = {
+			trigger_event = {
+				id = zeppelin.412
+			}
+		}
+	}
+
+	option = { #Such cowardly acts are a disgrace to $COUNTRY$.
+		name = zeppelin.411.h
+		if = {
+			limit = {
+				var:zeppelin_captain_var ?= {
+					NOT = {
+						has_trait = honorable
+					}
+				}
+			}
+			var:zeppelin_captain_var ?= {
+				add_trait = honorable
+			}
+		}
+	}
+}
+
+#Zeppelin 412: Military Operation: Capital bombed!
+zeppelin.412 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = zeppelin.412.t
+	desc = zeppelin.412.d
+	flavor = zeppelin.412.f
+
+	event_image = {
+		texture = "gfx/event_pictures/zeppelin_pictures/zeppelin_raid.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	duration = 3
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				is_capital = yes
+			}
+			save_scope_as = zeppelin_capital_scope
+		}
+	}
+
+	option = { #Tragedy!
+		name = zeppelin.412.g
+		default_option = yes
+		scope:zeppelin_capital_scope = {
+			add_modifier = {
+				name = zeppelin_terror_modifier
+				years = 5
+			}
+		}
+	}
+}
