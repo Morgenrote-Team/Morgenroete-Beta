@@ -1,7 +1,19 @@
 Changelog fot 2.9.2 "Zeppelin"
 
 Zeppelin - General
--
+- Added Zeppelin Captain as a new character
+- A completely new, comprehensive Zeppelin Hangar GUI
+- Once zeppelins are discovered, you can build a custom zeppelin.
+- Zeppelins come in four different sizes: Small, Medium, Large, and Gigantic
+- Zeppelin construction time and cost depend on the size
+- Zeppelins have numerous characteristics; the most important are speed, range, endurance, and passenger capacity
+- Technologies unlock better equipment; for example, the internal combustion engine upgrades the engine, and artificial silk upgrades the gas cells
+- Additionally, a zeppelin has five different module slots to customize your zeppelin and equip it for expeditions, military missions, or passenger flights
+- The number of slots depends on the size: A small zeppelin has 2 slots, while a gigantic zeppelin has 5 slots
+- A total of 17 different modules, ranging from passenger cabins and promenade decks to bomb bays and observation baskets, as well as research labs and polar bear cages
+- Zeppelins can be modified, but they must first be deactivated and secured to an anchor mast
+- A new building—the Zeppelin Hangar—speeds up the construction of zeppelins and is essential for building a gigantic zeppelin.
+- If you have an aeronautical engineer and build a zeppelin, the zeppelin receives a 15% bonus to its key stats
 
 Zeppelin - Expedition
 - Arctic Expedition is now an Action in the Zeppelin Captain GUI. The old Zeppelin Expedition under Scientific Expeditions has been replaced with the Deep Sea Expedition (Coming soon).
