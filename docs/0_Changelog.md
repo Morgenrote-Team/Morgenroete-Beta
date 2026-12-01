@@ -1,19 +1,29 @@
 Changelog fot 2.9.2 "Zeppelin"
 
 Zeppelin - General
-- Added Zeppelin Captain as a new character
-- A completely new, comprehensive Zeppelin Hangar GUI
+- Added Zeppelin Captain as a new character.
+- A completely new, comprehensive Zeppelin Hangar GUI.
 - Once zeppelins are discovered, you can build a custom zeppelin.
-- Zeppelins come in four different sizes: Small, Medium, Large, and Gigantic
-- Zeppelin construction time and cost depend on the size
-- Zeppelins have numerous characteristics; the most important are speed, range, endurance, and passenger capacity
-- Technologies unlock better equipment; for example, the internal combustion engine upgrades the engine, and artificial silk upgrades the gas cells
-- Additionally, a zeppelin has five different module slots to customize your zeppelin and equip it for expeditions, military missions, or passenger flights
-- The number of slots depends on the size: A small zeppelin has 2 slots, while a gigantic zeppelin has 5 slots
-- A total of 17 different modules, ranging from passenger cabins and promenade decks to bomb bays and observation baskets, as well as research labs and polar bear cages
-- Zeppelins can be modified, but they must first be deactivated and secured to an anchor mast
+- Zeppelins come in four different sizes: Small, Medium, Large, and Gigantic.
+- Zeppelin construction time and cost depend on the size.
+- Zeppelins have numerous characteristics; the most important are speed, range, endurance, and passenger capacity.
+- Technologies unlock better equipment; for example, the internal combustion engine upgrades the engine, and artificial silk upgrades the gas cells.
+- Additionally, a zeppelin has five different module slots to customize your zeppelin and equip it for expeditions, military missions, or passenger flights.
+- The number of slots depends on the size: A small zeppelin has 2 slots, while a gigantic zeppelin has 5 slots.
+- A total of 17 different modules, ranging from passenger cabins and promenade decks to bomb bays and observation baskets, as well as research labs and polar bear cages.
+- Zeppelins can be modified, but they must first be deactivated and secured to an anchor mast.
 - A new building—the Zeppelin Hangar—speeds up the construction of zeppelins and is essential for building a gigantic zeppelin.
-- If you have an aeronautical engineer and build a zeppelin, the zeppelin receives a 15% bonus to its key stats
+- If you have an aeronautical engineer and build a zeppelin, the zeppelin receives a 15% bonus to its key stats.
+
+Zeppelin - Passenger Flight
+- Passenger flights are the simplest action a zeppelin can perform (low requirements).
+- Passenger flights yield diplomatic influence, prestige, and resource extraction. The modifier depends heavily on the reputation of your zeppelin voyages.
+- Zeppelin reputation is determined by the total number of passengers and the length of the flights (regional, national, international, intercontinental, global).
+- Passenger numbers can be increased primarily through modules.
+- The length of the voyage is determined by the zeppelin’s speed, range, and endurance.
+- The attributes and experience of a zeppelin captain also play a role.
+- The fastest existing zeppelin receives the blue ribbon (not historically accurate, but since we don’t have ocean liners, I’ve included it here).
+- Older zeppelins without helium and with less advanced technology may be at risk of crashing.
 
 Zeppelin - Expedition
 - Arctic Expedition is now an Action in the Zeppelin Captain GUI. The old Zeppelin Expedition under Scientific Expeditions has been replaced with the Deep Sea Expedition (Coming soon).
@@ -29,6 +39,12 @@ Zeppelin - Expedition
 - Depending on modules and range, a zeppelin can get 1-3 arctic regions per trip.
 - The Zeppelin GUI includes a map of the Arctic that shows which regions you have already explored and which you haven't.
 - The four discoveries in the Arctic—geographical, zoological, paleontological, and physical—are highlighted in the Arctic GUI.
+
+Zeppelin - Military Operation
+- Zeppelins equipped with the “Altitude Climber” module can carry out a military operation.
+- Military modules provide modifiers for the army that remain active as long as the military zeppelin is performing an action.
+- In addition to the modules, it is possible to bomb an enemy capital during wartime with a Devastation effect. This can only be done once every three years. Capitals that already have a 'Zeppelin Terror' modifier cannot be bombed again. The level of Devastation depends on the size of the zeppelin.
+- Zeppelins are useful in the early days of aviation, but after the invention of modern aviation, they become easy prey for modern aircraft.
 
 Quality of Life:
 - The Geomagnetic Research Alert will you send directly to the Geomagnetic Observatory options.
