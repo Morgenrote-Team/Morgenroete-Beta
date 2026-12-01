@@ -48,3 +48,6 @@ Zeppelin - Military Operation
 
 Quality of Life:
 - The Geomagnetic Research Alert will you send directly to the Geomagnetic Observatory options.
+
+Other
+- Added some copper for Alaska.
