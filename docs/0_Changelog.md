@@ -1,6 +1,7 @@
 Changelog fot 2.9.1e "Piccard"
 
 Characters:
+- James Dunlop (Australian Astronomer and Physicist)
 - Felipe Senillosa (Argentinian Physicist and Engineer)
 - Cândido Batista de Oliveira (Brazilian Physicist and Engineer)
 - John Caldecott (East India Company Physicist and Astronomer)
