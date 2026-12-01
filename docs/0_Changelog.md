@@ -3,6 +3,7 @@ Changelog fot 2.9.1e "Piccard"
 Characters:
 - Felipe Senillosa (Argentinian Physicist and Engineer)
 - Cândido Batista de Oliveira (Brazilian Physicist and Engineer)
+- Thomas Glanville Taylor (East India Company Physicist and Astronomer)
 - Lino de Pombo O'Donnell (Colombian Physicist and Engineer)
 - Johan Jakob Nervander (Finnish Physicist)
 - János Bolyai (Hungarian Physicist)
