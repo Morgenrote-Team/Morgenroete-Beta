@@ -46,6 +46,9 @@ Zeppelin - Military Operation
 - In addition to the modules, it is possible to bomb an enemy capital during wartime with a Devastation effect. This can only be done once every three years. Capitals that already have a 'Zeppelin Terror' modifier cannot be bombed again. The level of Devastation depends on the size of the zeppelin.
 - Zeppelins are useful in the early days of aviation, but after the invention of modern aviation, they become easy prey for modern aircraft.
 
+Characters:
+- Umberto Nobile (Italian Zeppelin Captain)
+
 Quality of Life:
 - The Geomagnetic Research Alert will you send directly to the Geomagnetic Observatory options.
 
