@@ -47,6 +47,7 @@ Zeppelin - Military Operation
 - Zeppelins are useful in the early days of aviation, but after the invention of modern aviation, they become easy prey for modern aircraft.
 
 Characters:
+- Hugo Eckener (German Zeppelin Captain)
 - Umberto Nobile (Italian Zeppelin Captain)
 
 Quality of Life:
