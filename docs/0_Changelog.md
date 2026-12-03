@@ -46,9 +46,19 @@ Zeppelin - Military Operation
 - In addition to the modules, it is possible to bomb an enemy capital during wartime with a Devastation effect. This can only be done once every three years. Capitals that already have a 'Zeppelin Terror' modifier cannot be bombed again. The level of Devastation depends on the size of the zeppelin.
 - Zeppelins are useful in the early days of aviation, but after the invention of modern aviation, they become easy prey for modern aircraft.
 
+Characters:
+- Hugo Eckener (German Zeppelin Captain)
+- Umberto Nobile (Italian Zeppelin Captain)
+
 Quality of Life:
 - The Geomagnetic Research Alert will you send directly to the Geomagnetic Observatory options.
 
-Other
-- Removed Event for Zeppelin and Airplane Focus; both aren't needed anymore. Giant Airplane can be build without it.
+Other:
 - Added some copper for Alaska.
+- Reworked the Murano Lux company. (Thanks to Cipherparadox)
+- Removed Event for Zeppelin and Airplane Focus; both aren't needed anymore. Giant Airplane can be build without it.
+
+Fixes:
+- Volcano Expeditions are no longer possible before the observatory has finished construction.
+- Luxury Flights should now be possible to accquire through the Journal entry again (please let me know if it doesn't work).
+- The Prime Meridian Button should now work even if there are less than 3 Great Powers.

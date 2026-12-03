@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Благодарим: rifa-456 и koyomim
 
 [b] Французский: [/b]
-Готово на 61%
+Готово на 81%
 https://paratranz.cn/projects/15098
-Благодарим: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) и bneuder
+Благодарим: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) и bneuder
 
 [b] Немецкий: [/b]
 Готово на 100%

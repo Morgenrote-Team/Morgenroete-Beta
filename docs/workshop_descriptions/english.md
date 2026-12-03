@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Thanks to: rifa-456 and koyomim
 
 [b] French: [/b]
-61% complete
+81% complete
 https://paratranz.cn/projects/15098
-Thanks to: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) and bneuder
+Thanks to: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) and bneuder
 
 [b] German: [/b]
 100% complete

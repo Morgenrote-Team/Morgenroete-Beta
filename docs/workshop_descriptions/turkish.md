@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Teşekkürler: rifa-456 ve koyomim
 
 [b] Fransızca: [/b]
-61% tamamlandı
+81% tamamlandı
 https://paratranz.cn/projects/15098
-Teşekkürler: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) ve bneuder
+Teşekkürler: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) ve bneuder
 
 [b] Almanca: [/b]
 100% tamamlandı

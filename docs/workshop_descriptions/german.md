@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Danke: rifa-456 und koyomim
 
 [b] Französisch: [/b]
-61% vollständig
+81% vollständig
 https://paratranz.cn/projects/15098
-Danke: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) und bneuder
+Danke: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) und bneuder
 
 [b] Deutsch: [/b]
 100% vollständig
