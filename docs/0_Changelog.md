@@ -55,6 +55,7 @@ Quality of Life:
 
 Other:
 - Added some copper for Alaska.
+- Reworked the Murano Lux company. (Thanks to Cipherparadox)
 
 Fixes:
 - Volcano Expeditions are no longer possible before the observatory has finished construction.
