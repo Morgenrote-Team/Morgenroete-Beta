@@ -50,4 +50,5 @@ Quality of Life:
 - The Geomagnetic Research Alert will you send directly to the Geomagnetic Observatory options.
 
 Other
+- Removed Event for Zeppelin and Airplane Focus; both aren't needed anymore. Giant Airplane can be build without it.
 - Added some copper for Alaska.
