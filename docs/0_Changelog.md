@@ -58,3 +58,4 @@ Other:
 
 Fixes:
 - Volcano Expeditions are no longer possible before the observatory has finished construction.
+- Luxury Flights should now be possible to accquire through the Journal entry again (please let me know if it doesn't work).
