@@ -53,5 +53,8 @@ Characters:
 Quality of Life:
 - The Geomagnetic Research Alert will you send directly to the Geomagnetic Observatory options.
 
-Other
+Other:
 - Added some copper for Alaska.
+
+Fixes:
+- Volcano Expeditions are no longer possible before the observatory has finished construction.
