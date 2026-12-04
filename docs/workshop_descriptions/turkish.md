@@ -19,6 +19,7 @@ Morgenröte – Dawn of Flavor, Victoria 3 dünyasını kültür, güzellik ve y
     [*]Mühendislik
     [*]Kimya
     [*]Astronomi
+    [*]Fizik
     [*]Jeoloji
     [*]Paleontoloji
     [*]Doğa Tarihi
@@ -42,7 +43,7 @@ Vanilla dosyalarına mümkün olduğunca az müdahale etmeye çalışsak da baz�
 
 [img]https://i.imgur.com/TfiKms3.png[/img]
 [h1] Sürüm [/h1]
-Mevcut sürüm 2.8.3 "Mitsopoulos". Morgenröte, 1.13 sürümüyle uyumludur ve 1.7'ye kadar bağlantılı sürümleri bulunmaktadır.
+Mevcut sürüm 2.9.1 "Piccard". Morgenröte, 1.15 sürümüyle uyumludur ve 1.7'ye kadar bağlantılı sürümleri bulunmaktadır.
 
 [img]https://i.imgur.com/Js8q5gp.png[/img]
 [h1] İçerik Üreticileri İçin Bilgiler [/h1]
@@ -53,14 +54,14 @@ Morgenröte'nin eklediği müzikler Avrupa'da kamu malıdır. Ne yazık ki bazı
 Bu çeviriler zaten modun içinde yer alıyor. Bunları ayrıca indirmenize gerek yok. Ancak çevirilere yardımcı olmak isteyen herkese her zaman açığız.
 
 [b] Brezilya Portekizcesi: [/b]
-73% tamamlandı
+64% tamamlandı
 https://paratranz.cn/projects/15095
 Teşekkürler: rifa-456 ve koyomim
 
 [b] Fransızca: [/b]
-70% tamamlandı
+81% tamamlandı
 https://paratranz.cn/projects/15098
-Teşekkürler: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) ve bneuder
+Teşekkürler: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) ve bneuder
 
 [b] Almanca: [/b]
 100% tamamlandı
@@ -68,17 +69,17 @@ https://paratranz.cn/projects/15094
 Teşekkürler: kindum553, Speckschicht, Cr41gy, Temp3r-79 ve OttovonBismarckderErste
 
 [b] Japonca: [/b]
-17% tamamlandı
+20% tamamlandı
 https://paratranz.cn/projects/15115
 Teşekkürler: Nostromo, henriot (Henriot), flowlanss, yukinon-o7 (さとうささら(yukinon)), sonobe5963 ve dokusai226
 
 [b] Korece: [/b]
-91% tamamlandı
+95% tamamlandı
 https://paratranz.cn/projects/15116
 Teşekkürler: hangukhistory3-lgtm (Hansto), MOLRAYO (이슬람 [Islamic]), sanguisetcinis (Sujo) ve U1ster (Yuster)
 
 [b] Lehçe: [/b]
-64% tamamlandı
+100% tamamlandı
 https://paratranz.cn/projects/15118
 Teşekkürler: Edfit99 (Edfit), ArmagedonYT, Anscylla, W0lsZcZ4n (W0lsZcZ@n), GeneralPaczek, PiotrPilip, maisik177 ve saperstoer
 
@@ -93,12 +94,12 @@ https://paratranz.cn/projects/15113
 Teşekkürler: this team: https://paratranz.cn/projects/5488, nicocorey (Ford), 9Milk (牛奶大魔王), nyr102498 (伊恩) ve zjm200410 (MOJUN)
 
 [b] İspanyolca: [/b]
-65% tamamlandı
+50% tamamlandı
 https://paratranz.cn/projects/15114
 Teşekkürler: tremblejj, melufacharlo-cmyk, D4nn3rion (Dannerion), VWM26, Drascend ve Nickbonham22
 
 [b] Türkçe: [/b]
-100% tamamlandı
+85% tamamlandı
 https://paratranz.cn/projects/15153
 Teşekkürler: aek.aykut1 ve t2lha
 

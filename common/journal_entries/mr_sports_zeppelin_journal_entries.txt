@@ -1,0 +1,482 @@
+﻿#############################
+# ZEPPELIN JOURNAL ENTRIES  #
+#############################
+
+#by Marco Dandolo
+
+############################
+
+#######################################################################################
+
+######ZEPPELINS######
+
+### Zeppelin Construction ###
+je_zeppelin_construction = {
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	group = je_group_curtiss_aviation
+
+	scripted_button = zeppelin_stop_zeppelin_construction_button
+
+	scripted_progress_bar = zeppelin_construction_progress_bar
+
+	scaling_modifiers_while_active = {
+		modifier = zeppelin_construction_cost_modifier
+		value = zeppelin_construction_cost_value #Depends on size
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				zeppelin_captain_creation_trigger = yes
+			}
+			trigger_event = {
+				id = zeppelin.101
+			}
+		}
+	}
+
+	#Completion
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_standard_completion_conclusion_desc
+		color = "gold_positive"
+
+		trigger = {
+			custom_tooltip = {
+				text = je_zeppelin_construction_complete_tt
+				zeppelin_construction_goal_trigger = yes
+			}
+		}
+
+		effect = {
+			zeppelin_construction_finished_effect = yes
+			remove_variable = zeppelin_construction_target_var
+		}
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			remove_variable = zeppelin_construction_target_var
+			if = {
+				limit = {
+					zeppelin_has_captain = yes
+				}
+				retire_captain_effect = yes
+			}
+		}
+	}
+
+	weight = 100
+}
+
+### Blau Gas ###
+
+je_zeppelin_propellant_invention = {
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	group = je_group_curtiss_aviation
+
+	scripted_progress_bar = zeppelin_propellant_invention_project_progress_bar
+
+	#Completion
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_standard_completion_conclusion_desc
+		color = "gold_positive"
+
+		trigger = {
+			mendelejew_has_chemist = yes
+			custom_tooltip = {
+				text = zeppelin_propellant_invention_project_progress_bar_at_full_tt
+				je:je_zeppelin_propellant_invention = {
+					"scripted_bar_progress(zeppelin_propellant_invention_project_progress_bar)" >= 24
+				}
+			}
+		}
+
+		effect = {
+			trigger_event = {
+				id = zeppelin.111
+			}
+			mendelejew_set_chemist_unbusy_effect = yes
+			var:mendelejew_chemist_var ?= {
+				set_variable = {
+					name = mendelejew_chemist_achievement_blau_gas_var
+					value = flag:mendelejew_chemist_achievement_blau_gas_loc
+				}
+			}
+		}
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = je_chemist_dies_tt
+				NOT = {
+					has_variable = mendelejew_chemist_var
+				}
+			}
+		}
+	}
+
+	weight = 10
+}
+
+### Ballast Water ###
+
+je_zeppelin_ballast_invention = {
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	group = je_group_curtiss_aviation
+
+	scripted_progress_bar = zeppelin_ballast_invention_project_progress_bar
+
+	#Completion
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_standard_completion_conclusion_desc
+		color = "gold_positive"
+
+		trigger = {
+			mendelejew_has_chemist = yes
+			custom_tooltip = {
+				text = zeppelin_ballast_invention_project_progress_bar_at_full_tt
+				je:je_zeppelin_ballast_invention = {
+					"scripted_bar_progress(zeppelin_ballast_invention_project_progress_bar)" >= 24
+				}
+			}
+		}
+
+		effect = {
+			trigger_event = {
+				id = zeppelin.112
+			}
+			tesla_set_engineer_unbusy_effect = yes
+			var:tesla_engineer_var ?= {
+				set_variable = {
+					name = tesla_engineer_achievement_ballast_water_var
+					value = flag:tesla_engineer_achievement_ballast_water_loc
+				}
+			}
+		}
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			tesla_has_aeronautical_engineer_no_tooltip_trigger = no
+		}
+	}
+
+	weight = 10
+}
+
+
+### Arctic Zeppelin Expedition ###
+
+je_zeppelin_expedition = {
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	group = je_group_curtiss_aviation
+
+	scripted_progress_bar = zeppelin_expedition_progress_bar
+	scripted_progress_bar = zeppelin_expedition_danger_bar
+
+	widget = {
+		gui = "gui/journal_entry_widgets/mr_character_je_widgets.gui"
+		name = "zeppelin_expedition_header"
+		container = "custom_widget_container_je_icon"
+	}
+
+	widget = {
+		gui = "gui/journal_entry_widgets/zeppelin_je_widgets.gui"
+		name = "widget_zeppelin_expedition_event_list_widget"
+		container = "custom_widget_container_7"
+	}
+
+	modifiers_while_active = {
+		zeppelin_expedition_cost_modifier
+	}
+
+	#Expedition Logs: Clear Weather (+1 Progress), Strong Winds (0 progress, +100 km/h), Icy Propellers (+1 Danger, Arctic Equipment), Superheat (+1 Danger, Synthetic-Latex), Engine failure (+1 Danger, High Performance Engine), Zeppelin Anchorage (-1 Danger)
+	#Progress 2: Aurora Borealis/Ice Bear
+	#Progress 5: First Arctic Region. Posibility to explore: Search Fossiles and Specimen (Ichthyostega/Meteorite/Storm), Build Meteorological Station (Nacreous Cloud)
+	#Progress 8: Magnetic Studies/Narwhal
+	#Progress 10: Second Arctic Region. No Possibility to explore.
+	on_weekly_pulse = {
+		events = {
+			zeppelin.231 #Zeppelin 231 Aurora Borealis/Icebears
+			zeppelin.232 #Zeppelin 232 Magnetic Studies/Narwhal
+			zeppelin.233 #Zeppelin 233 Arctic Region
+			zeppelin.234 #Zeppelin 234 Arctic Region
+			zeppelin.235 #Zeppelin 235 North Pole Passage
+		}
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_variable = zeppelin_arctic_event_active_var
+					}
+				}
+				trigger_event = {
+					days = { 0 30 }
+					on_action = zeppelin_expedition_on_action
+				}
+			}
+		}
+	}
+
+	#Completion
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_standard_completion_conclusion_desc
+		color = "gold_positive"
+
+		trigger = {
+			custom_tooltip = {
+				text = zeppelin_expedition_progress_bar_at_full_tt
+				je:je_zeppelin_expedition = {
+					"scripted_bar_progress(zeppelin_expedition_progress_bar)" >= zeppelin_expedition_goal_value
+				}
+			}
+		}
+
+		effect = {
+			trigger_event = {
+				id = zeppelin.202
+			}
+		}
+	}
+
+	#Failure
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		conclusion_desc = je_standard_failure_conclusion_desc
+		color = "blue_negative"
+
+		trigger = {
+			custom_tooltip = {
+				text = zeppelin_expedition_danger_bar_at_full_tt
+				je:je_zeppelin_expedition = {
+					"scripted_bar_progress(zeppelin_expedition_danger_bar)" >= zeppelin_expedition_danger_goal_value
+				}
+			}
+		}
+
+        effect = {
+			trigger_event = {
+				id = zeppelin.203
+			}
+        }
+	}
+
+	weight = 25
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+### Passenger Flight ###
+
+je_zeppelin_passenger_flight = {
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = zeppelin_raid_button
+	scripted_button = zeppelin_stop_passenger_flight_button
+
+	group = je_group_curtiss_aviation
+
+	modifiers_while_active = {
+		zeppelin_passenger_transport_cost_modifier
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = zeppelin_reputation_modifier
+		value = zeppelin_reputation_value 
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = zeppelin_cargo_modifier
+		value = zeppelin_cargo_value
+	}
+
+	on_yearly_pulse = {
+		effect = {
+			zeppelin_new_speed_effect = yes
+			zeppelin_country_speed_record_effect = yes
+			captain_experience_gain_effect = { AMOUNT = 10 }
+		}
+		random_events = {
+			1 = zeppelin.301 #Zeppelin 301: Passenger Flight Selection
+			1 = zeppelin.311 #Zeppelin 311: Aluminium Piano
+			1 = zeppelin.312 #Zeppelin 312: Transcontinental Crossing
+			1 = zeppelin.313 #Zeppelin 313: Circumnavigation
+			1 = zeppelin.314 #Zeppelin 314: Airship Obsession
+		}
+	}
+
+	on_monthly_pulse = {
+		random_events = {
+			1190 = 0
+			10 = zeppelin.302 #Zeppelin 302: Zeppelin Desaster	
+		}
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			zeppelin_has_captain = no
+		}
+
+        effect = {
+			zeppelin_set_inactive_effect = yes
+        }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			zeppelin_set_inactive_effect = yes
+		}
+	}
+
+	weight = 25
+}
+
+### Military Operation ###
+
+je_zeppelin_military_operation = {
+	icon = "gfx/interface/icons/event_icons/event_zeppelin.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = zeppelin_raid_button
+	scripted_button = zeppelin_stop_military_operation_button
+
+	group = je_group_curtiss_aviation
+
+	modifiers_while_active = {
+		zeppelin_military_operation_cost_modifier
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = zeppelin_menace_modifier
+		value = zeppelin_military_value 
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = zeppelin_cargo_modifier
+		value = zeppelin_cargo_value
+	}
+
+	immediate = {
+		zeppelin_military_module_effect = yes
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					is_at_war = yes
+				}
+				captain_experience_gain_effect = { AMOUNT = 5 }
+			}
+			else = {
+				captain_experience_gain_effect = { AMOUNT = 1 }
+			}
+		}
+		random_events = {
+			9 = 0
+			1 = zeppelin.402 #Zeppelin 402: Zeppelin shot	
+		}
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			zeppelin_has_captain = no
+		}
+
+        effect = {
+			zeppelin_set_inactive_effect = yes
+			zeppelin_military_module_remove_efect = yes
+        }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			zeppelin_set_inactive_effect = yes
+			zeppelin_military_module_remove_efect = yes
+		}
+	}
+
+	weight = 25
+}

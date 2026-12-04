@@ -98,7 +98,7 @@ curie_change_to_mathematical_physicist_button_sgui = {
 	is_valid = {
 		custom_tooltip = {
 			text = MR_HAS_PHYSICIST_TT
-			curie_has_physicist = yes
+			curie_has_physicist_trigger = yes
 		}
 		custom_tooltip = {
 			text = MR_CHANGE_TO_MATHEMATICAL_PHYSICIST_BUTTON_HAS_NO_MATHEMATICAL_PHYSICIST_TT
@@ -134,7 +134,7 @@ curie_change_to_meteorological_physicist_button_sgui = {
 	is_valid = {
 		custom_tooltip = {
 			text = MR_HAS_PHYSICIST_TT
-			curie_has_physicist = yes
+			curie_has_physicist_trigger = yes
 		}
 		mr_gui_has_meteorology_tech_trigger = yes
 		custom_tooltip = {
@@ -170,7 +170,7 @@ curie_change_to_rocket_physicist_button_sgui = {
 	is_valid = {
 		custom_tooltip = {
 			text = MR_HAS_PHYSICIST_TT
-			curie_has_physicist = yes
+			curie_has_physicist_trigger = yes
 		}
 		mr_gui_has_rocket_science_tech_trigger = yes
 		custom_tooltip = {
@@ -207,7 +207,7 @@ curie_change_to_nuclear_physicist_button_sgui = {
 	is_valid = {
 		custom_tooltip = {
 			text = MR_HAS_PHYSICIST_TT
-			curie_has_physicist = yes
+			curie_has_physicist_trigger = yes
 		}
 		mr_gui_has_nuclear_physics_tech_trigger = yes
 		custom_tooltip = {
@@ -245,12 +245,51 @@ mr_stop_physics_project_button_sgui = {
 	is_valid = {
 		custom_tooltip = {
 			text = MR_STOP_PHYSICS_PROJECT_POSSIBLE
-			#has_variable = curie_can_stop_active_physics_project_var
+			OR = {
+				has_journal_entry = je_curie_physics_experiment
+				has_journal_entry = je_curie_improve_mathematics_project
+				has_journal_entry = je_curie_decision_problem
+				has_journal_entry = je_curie_weather_station_expansion
+				has_journal_entry = je_curie_improve_meteorology_project
+				has_journal_entry = je_curie_agricultural_weather_service
+				has_journal_entry = je_curie_marine_weather_service
+				has_journal_entry = je_curie_radiosonde
+			}
 		}
-		NOT = { has_variable = curie_stop_physics_project_var }
 	}
 	effect = {
-		set_variable = curie_stop_physics_project_var
+		if = {
+			limit = { has_journal_entry = je_curie_physics_experiment }
+			mr_close_journal_entry_effect = { TYPE = je_curie_physics_experiment }
+		}
+		if = {
+			limit = { has_journal_entry = je_curie_improve_mathematics_project }
+			mr_close_journal_entry_effect = { TYPE = je_curie_improve_mathematics_project }
+		}
+		if = {
+			limit = { has_journal_entry = je_curie_decision_problem }
+			mr_close_journal_entry_effect = { TYPE = je_curie_decision_problem }
+		}
+		if = {
+			limit = { has_journal_entry = je_curie_weather_station_expansion }
+			mr_close_journal_entry_effect = { TYPE = je_curie_weather_station_expansion }
+		}
+		if = {
+			limit = { has_journal_entry = je_curie_improve_meteorology_project }
+			mr_close_journal_entry_effect = { TYPE = je_curie_improve_meteorology_project }
+		}
+		if = {
+			limit = { has_journal_entry = je_curie_agricultural_weather_service }
+			mr_close_journal_entry_effect = { TYPE = je_curie_agricultural_weather_service }
+		}
+		if = {
+			limit = { has_journal_entry = je_curie_marine_weather_service }
+			mr_close_journal_entry_effect = { TYPE = je_curie_marine_weather_service }
+		}
+		if = {
+			limit = { has_journal_entry = je_curie_radiosonde }
+			mr_close_journal_entry_effect = { TYPE = je_curie_radiosonde }
+		}
 	}
 }
 
@@ -333,7 +372,7 @@ mr_physicist_mathematical_innovation_button = {
 	scope = country
 	is_valid = {
 		curie_has_mathematical_physicist_trigger = yes
-		curie_has_physicist = yes
+		curie_has_physicist_trigger = yes
 		NOT = {
 			has_journal_entry = je_curie_mathematical_innovation
 		}
@@ -419,6 +458,34 @@ mr_physicist_improve_mathematics_window_active_sgui = {
 	}
 }
 
+#MR_PHYSICIST_DECISION_PROBLEM_BUTTON
+mr_physicist_decision_problem_button = {
+	scope = country
+
+	is_shown = {
+		NOT = {
+			has_global_variable = curie_turing_machine_global_var
+		}
+	}
+
+	is_valid = {
+		curie_has_active_mathematical_physicist_trigger = yes
+		mr_gui_has_modern_physics_tech_trigger = yes
+		mr_gui_has_analytical_philosophy_tech_trigger = yes
+		custom_tooltip = {
+			text = MR_PHYSICIST_100_PHYSICAL_DATA_TRIGGER_TT
+			var:curie_physical_data_var >= 100
+		}
+		custom_tooltip = {
+			text = MR_ALL_FORMULAS_DISCOVERED_TRIGGER_TT
+			global_var:curie_discovered_formulas_global_number_var >= 25
+		}
+	}
+	effect = {
+		curie_physicist_decision_problem_button_effect = yes
+	}
+}
+
 ###########################################################
 
 ### Meteorologist ###
@@ -428,7 +495,7 @@ mr_physicist_meteorological_observation_button = {
 	scope = country
 	is_valid = {
 		curie_has_meteorological_physicist_trigger = yes
-		curie_has_physicist = yes
+		curie_has_physicist_trigger = yes
 		NOT = {
 			has_journal_entry = je_curie_meteorological_observation
 		}
@@ -450,49 +517,41 @@ mr_physicist_meteorological_observation_active = {
 mr_physicist_weather_station_expansion_button = {
 	scope = country
 	is_shown = {
-		trigger_if = {
-			NOT = {
-				any_scope_building = {
-					is_building_type = building_verrier_observatory
-					has_active_production_method = pm_curtiss_modern_weather_station
-				}
+		NOT = {
+			any_scope_building = {
+				is_building_type = building_verrier_observatory
+				has_active_production_method = pm_curtiss_modern_weather_station
 			}
 		}
 	}
 	is_valid = {
 		curie_has_active_meteorological_physicist_trigger = yes
-		#Upgrade to Early Weather Station
 		trigger_if = {
-			mr_gui_has_meteorology_tech_trigger = yes
-			custom_tooltip = {
-				text = PHYSICIST_HAS_NO_WEATHER_STATION_PM_TT
+			limit = {
 				any_scope_building = {
 					is_building_type = building_verrier_observatory
 					has_active_production_method = pm_curtiss_no_weather_station
 				}
 			}
+			mr_gui_has_meteorology_tech_trigger = yes
 		}
-		#Upgrade to Weather Station
-		trigger_if = {
-			mr_gui_has_reconnaissance_balloon_tech_trigger = yes
-			custom_tooltip = {
-				text = PHYSICIST_HAS_EARLY_WEATHER_STATION_PM_TT
+		trigger_else_if = {
+			limit = {
 				any_scope_building = {
 					is_building_type = building_verrier_observatory
 					has_active_production_method = pm_curtiss_early_weather_station
 				}
 			}
+			mr_gui_has_reconnaissance_balloon_tech_trigger = yes
 		}
-		#Upgrade to Modern Weather Station
-		trigger_if = {
-			mr_gui_has_high_altitude_balloon_tech_trigger = yes
-			custom_tooltip = {
-				text = PHYSICIST_HAS_WEATHER_STATION_PM_TT
+		trigger_else_if = {
+			limit = {
 				any_scope_building = {
 					is_building_type = building_verrier_observatory
 					has_active_production_method = pm_curtiss_weather_station
 				}
 			}
+			mr_gui_has_high_altitude_balloon_tech_trigger = yes
 		}
 	}
 	effect = {
@@ -620,5 +679,72 @@ mr_physicist_marine_weather_service_active = {
 	scope = country
 	is_shown = {
 		has_journal_entry = je_curie_marine_weather_service
+	}
+}
+
+#MR_PHYSICIST_RADIOSONDE_BUTTON
+mr_physicist_radiosonde_button = {
+	scope = country
+
+	is_shown = {
+		NOR = {
+			has_modifier = curie_radiosonde_modifier
+			has_modifier = curie_first_radiosonde_modifier
+		}
+	}
+
+	is_valid = {
+		curie_has_active_meteorological_physicist_trigger = yes
+		mr_gui_has_high_altitude_balloon_tech_trigger = yes
+		mr_gui_has_radio_tech_trigger = yes
+		custom_tooltip = {
+			text = MR_PHYSICIST_100_PHYSICAL_DATA_TRIGGER_TT
+			var:curie_physical_data_var >= 100
+		}
+		custom_tooltip = {
+			text = MR_HAS_MODERN_WEATHER_STATION_TRIGGER_TT
+			any_scope_building = {
+				is_building_type = building_verrier_observatory
+				has_active_production_method = pm_curtiss_modern_weather_station
+			}
+		}
+	}
+	effect = {
+		curie_physicist_radiosonde_button_effect = yes
+	}
+}
+
+###########################################################
+
+### Rocket Physicist ###
+
+#MR_PHYSICIST_ROCKET_LAUNCH_BUTTON
+curie_physicist_rocket_launch_button = {
+    scope = country
+
+    is_valid = {
+        curie_has_rocket_physicist_trigger = yes
+        mr_gui_has_rocket_science_tech_trigger = yes
+
+        custom_tooltip = {
+            text = CURIE_ROCKET_TECH_REQUIRES_LIQUID_FUEL_ROCKET_TT
+            has_variable = curie_rocket_tech_liquid_fuel_rocket_var
+        }
+
+		NOT = {
+			has_journal_entry = je_curie_rocket_launch
+		}
+    }
+
+    effect = {
+        curie_rocket_launch_button_effect = yes
+    }
+}
+
+#Active
+curie_physicist_rocket_launch_active = {
+	scope = country
+	is_shown = {
+		has_journal_entry = je_curie_rocket_launch
 	}
 }

@@ -11,30 +11,36 @@
 #Altitude country record broken?
 
 santos_altitude_record_country_broken_trigger = {
+	has_variable = new_balloon_altitude_var
 	var:new_balloon_altitude_var > var:santos_balloon_altitude_record_var
 }
 
 santos_altitude_record_global_broken_trigger = {
+	has_variable = new_balloon_altitude_var
 	var:new_balloon_altitude_var > global_var:santos_balloon_altitude_record_global_var
 }
 
 #Distance country record broken?
 
 santos_distance_record_country_broken_trigger = {
+	has_variable = new_balloon_distance_var
 	var:new_balloon_distance_var > var:santos_balloon_distance_record_var
 }
 
 santos_distance_record_global_broken_trigger = {
+	has_variable = new_balloon_distance_var
 	var:new_balloon_distance_var > global_var:santos_balloon_distance_record_global_var
 }
 
 #Time country record broken?
 
 santos_time_record_country_broken_trigger = {
+	has_variable = new_balloon_time_var
 	var:new_balloon_time_var > var:santos_balloon_time_record_var
 }
 
 santos_time_record_global_broken_trigger = {
+	has_variable = new_balloon_time_var
 	var:new_balloon_time_var > global_var:santos_balloon_time_record_global_var
 }
 
@@ -69,7 +75,7 @@ santos_has_active_balloonist_trigger = {
 santos_has_active_balloonist_no_tooltip_trigger = {
 	has_variable = santos_balloonist_var
 	var:santos_balloonist_var ?= {
-		is_busy = no
+		mr_is_character_alive_and_not_busy_trigger = yes
 	}
 }
 
@@ -206,37 +212,34 @@ santos_balloon_crossing_bab_possible_no_tooltip_trigger = {
 
 santos_balloon_crossing_goal_trigger = {
 	OR = {
-		custom_tooltip = {
-			text = je_santos_balloon_crossing_small_complete_tt
-			AND = {
-				OR = {
-					var:santos_balloon_crossing_target_var ?= flag:santos_channel_flag
-					var:santos_balloon_crossing_target_var ?= flag:santos_rio_flag
-					var:santos_balloon_crossing_target_var ?= flag:santos_korea_flag
-				}
-				var:santos_balloon_crossing_progress_var >= 8
+		AND = {
+			OR = {
+				var:santos_balloon_crossing_target_var ?= flag:santos_channel_flag
+				var:santos_balloon_crossing_target_var ?= flag:santos_rio_flag
+				var:santos_balloon_crossing_target_var ?= flag:santos_korea_flag
+			}
+			je:je_santos_balloon_crossing = {
+				"scripted_bar_progress(santos_ballooning_progress_progress_bar)" >= 8
 			}
 		}
-		custom_tooltip = {
-			text = je_santos_balloon_crossing_medium_complete_tt
-			AND = {
-				OR = {
-					var:santos_balloon_crossing_target_var ?= flag:santos_skagerrak_flag
-					var:santos_balloon_crossing_target_var ?= flag:santos_pyrenees_flag
-					var:santos_balloon_crossing_target_var ?= flag:santos_bab_flag
-				}
-				var:santos_balloon_crossing_progress_var >= 12
+		AND = {
+			OR = {
+				var:santos_balloon_crossing_target_var ?= flag:santos_skagerrak_flag
+				var:santos_balloon_crossing_target_var ?= flag:santos_pyrenees_flag
+				var:santos_balloon_crossing_target_var ?= flag:santos_bab_flag
+			}
+			je:je_santos_balloon_crossing = {
+				"scripted_bar_progress(santos_ballooning_progress_progress_bar)" >= 12
 			}
 		}
-		custom_tooltip = {
-			text = je_santos_balloon_crossing_large_complete_tt
-			AND = {
-				OR = {
-					var:santos_balloon_crossing_target_var ?= flag:santos_alps_flag
-					var:santos_balloon_crossing_target_var ?= flag:santos_mediterranean_flag
-					var:santos_balloon_crossing_target_var ?= flag:santos_andes_flag
-				}
-				var:santos_balloon_crossing_progress_var >= 16
+		AND = {
+			OR = {
+				var:santos_balloon_crossing_target_var ?= flag:santos_alps_flag
+				var:santos_balloon_crossing_target_var ?= flag:santos_mediterranean_flag
+				var:santos_balloon_crossing_target_var ?= flag:santos_andes_flag
+			}
+			je:je_santos_balloon_crossing = {
+				"scripted_bar_progress(santos_ballooning_progress_progress_bar)" >= 16
 			}
 		}
 	}
@@ -353,5 +356,17 @@ santos_world_first_balloon_crossing_available_no_tooltip_trigger = {
 		santos_world_first_balloon_crossing_possible_no_tooltip_trigger = { NUMBER = 7 NAME = andes }
 		santos_world_first_balloon_crossing_possible_no_tooltip_trigger = { NUMBER = 8 NAME = korea }
 		santos_world_first_balloon_crossing_possible_no_tooltip_trigger = { NUMBER = 9 NAME = bab }
+	}
+}
+
+### Business ###
+
+#Checks for active projects of the Ballonist
+santos_balloonist_project_active_trigger = {
+	OR = {
+		has_journal_entry = je_santos_balloon_adventure
+		has_journal_entry = je_santos_balloon_record
+		has_journal_entry = je_santos_stratospheric_flight
+		has_journal_entry = je_santos_balloon_crossing
 	}
 }

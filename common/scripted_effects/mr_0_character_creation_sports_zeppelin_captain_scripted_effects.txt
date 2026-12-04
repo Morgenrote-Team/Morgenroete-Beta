@@ -1,0 +1,162 @@
+﻿###################################################
+# CURTISS NEW CHARACTER CREATION SCRPITED EFFECTS #
+###################################################
+
+############################################################################
+
+# Creates a new Zeppelin Captain without losing the old one
+#This one was a little harder as the scope was only valid in the random_list
+#Therefore a Variable is set to save the scope again. then gets deleted
+mr_create_historical_captain_for_character_creation_effect = {
+	random_list = {
+		300 = { #Hugo Eckener, Germany
+			trigger = {
+				NOT = { has_global_variable = mr_eckener_hugo_created_global_var }
+				year >= 1893 #Age 25
+				year <= 1923 #Age 55
+				OR = {
+					has_state_in_state_region = STATE_SCHLESWIG_HOLSTEIN #Born in Flensburg
+					has_state_in_state_region = STATE_WURTTEMBERG #Worked at Ludwigshafen for a long time
+				}
+				country_average_cultural_acceptance = {
+					target = cu:north_german
+					value >= acceptance_status_4
+				}
+			}
+			create_character = {
+				template = mr_ger_eckener_hugo_character_template
+				save_scope_as = zeppelin_new_captain_scope
+			}
+			set_variable = {
+				name = zeppelin_new_captain_var
+				value = scope:zeppelin_new_captain_scope
+			}
+
+			modifier = {
+				add = {
+					value = year
+					subtract = 1868
+					subtract = 25
+					min = 0
+					multiply = 2
+					multiply = -3
+				}
+			}
+		}
+		300 = { #Umberto Nobile, Italy
+			trigger = {
+				NOT = { has_global_variable = mr_nobile_umberto_created_global_var }
+				year >= 1910 #Age 25
+				year <= 1945 #Age 55
+				has_state_in_state_region = STATE_CAMPANIA #Born in Lauro
+				country_average_cultural_acceptance = {
+					target = cu:south_italian
+					value >= acceptance_status_4
+				}
+			}
+			create_character = {
+				template = mr_ita_nobile_umberto_character_template
+				save_scope_as = zeppelin_new_captain_scope
+			}
+			set_variable = {
+				name = zeppelin_new_captain_var
+				value = scope:zeppelin_new_captain_scope
+			}
+
+			modifier = {
+				add = {
+					value = year
+					subtract = 1885
+					subtract = 25
+					min = 0
+					multiply = 2
+					multiply = -3
+				}
+			}
+		}
+	}
+}
+
+mr_create_random_captain_for_character_creation_effect = {
+	random_list = {
+		1 = {
+			create_character = {
+				female = yes
+				trait_generation = {}
+				save_scope_as = zeppelin_new_captain_scope
+				role = character_role_zeppelin_captain
+			}
+			scope:zeppelin_new_captain_scope = {
+				add_trait = zeppelin_captain
+				mr_trait_generation_captain_effect = yes
+				mr_make_character_captain_effect = yes
+			}
+			set_variable = {
+				name = zeppelin_new_captain_var
+				value = scope:zeppelin_new_captain_scope
+			}
+
+			modifier = {
+				if = {
+					limit = { has_law = law_type:law_women_own_property }
+					add = 4
+				}
+				if = {
+					limit = { has_law = law_type:law_women_in_the_workplace }
+					add = 9
+				}
+				if = {
+					limit = { has_law = law_type:law_womens_suffrage }
+					add = 19
+				}
+			}
+		}
+		99 = {
+			create_character = {
+				age = { 20 25 }
+				trait_generation = {}
+				save_scope_as = zeppelin_new_captain_scope
+				role = character_role_zeppelin_captain
+			}
+			scope:zeppelin_new_captain_scope = {
+				add_trait = zeppelin_captain
+				mr_trait_generation_captain_effect = yes
+				mr_make_character_captain_effect = yes
+			}
+			set_variable = {
+				name = zeppelin_new_captain_var
+				value = scope:zeppelin_new_captain_scope
+			}
+
+			modifier = {
+				if = {
+					limit = { has_law = law_type:law_women_own_property }
+					add = -4
+				}
+				if = {
+					limit = { has_law = law_type:law_women_in_the_workplace }
+					add = -9
+				}
+				if = {
+					limit = { has_law = law_type:law_womens_suffrage }
+					add = -19
+				}
+			}
+		}
+	}
+}
+
+mr_make_character_captain_effect = {
+	captain_experience_set_up_effect = yes
+	set_variable = mr_is_mr_character
+	academics_character_set_role_retirement_effect = {
+		ROLE = character_role_zeppelin_captain
+		AGE_LEVEL = 3
+	}
+	#Extracts the name as a variable
+	add_to_global_variable_list = {
+		name = com_character_name_extract
+		target = this
+	}
+}
+

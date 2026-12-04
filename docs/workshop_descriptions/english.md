@@ -19,6 +19,7 @@ Morgenröte – Dawn of Flavor is a Mod to enrich the world of Victoria 3 with c
     [*]Engineering
     [*]Chemistry
     [*]Astronomy
+    [*]Physics
     [*]Geology
     [*]Paleontology
     [*]Natural History
@@ -36,13 +37,13 @@ Morgenröte – Dawn of Flavor is a Mod to enrich the world of Victoria 3 with c
 
 [img]https://i.imgur.com/kmsIvg5.png[/img]
 [h1] Compatibility [/h1]
-Although we try to touch as few vanilla files as necessary, we still need to overwrite or inject into some of the files. This applies particularily to various technologies, buildings, pop needs and buy packages. Mods that also modify those files might need a compatch.
+Although we try touch as few vanilla files as necessary, we still need to overwrite or inject into some of the files. This applies particularily to various technologies, buildings, pop needs and buy packages. Mods that also modify those files might need a compatch.
 
 [b] Morgenröte can not be added to a already existing game. You need to start a new game with it. [/b]
 
 [img]https://i.imgur.com/BjjffNY.png[/img]
 [h1] Version [/h1]
-The current version is 2.8.3 "Mitsopoulos". Morgenröte is compatible with 1.13 and has linked versions up to 1.7
+The current version is 2.9.1 "Piccard". Morgenröte is compatible with 1.15 and has linked versions up to 1.7
 
 [img]https://i.imgur.com/FhcWzov.png[/img]
 [h1] Information for Creators [/h1]
@@ -53,14 +54,14 @@ The music Morgenröte adds is in the public domain in Europe. Sadly some other c
 These translations are already implemented in the mod. You don't need to download them. Additional help with translating is always welcome though.
 
 [b] Brazilian-Portuguese: [/b]
-73% complete
+64% complete
 https://paratranz.cn/projects/15095
 Thanks to: rifa-456 and koyomim
 
 [b] French: [/b]
-70% complete
+81% complete
 https://paratranz.cn/projects/15098
-Thanks to: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) and bneuder
+Thanks to: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) and bneuder
 
 [b] German: [/b]
 100% complete
@@ -68,17 +69,17 @@ https://paratranz.cn/projects/15094
 Thanks to: kindum553, Speckschicht, Cr41gy, Temp3r-79 and OttovonBismarckderErste
 
 [b] Japanese: [/b]
-17% complete
+20% complete
 https://paratranz.cn/projects/15115
 Thanks to: Nostromo, henriot (Henriot), flowlanss, yukinon-o7 (さとうささら(yukinon)), sonobe5963 and dokusai226
 
 [b] Korean: [/b]
-91% complete
+95% complete
 https://paratranz.cn/projects/15116
 Thanks to: hangukhistory3-lgtm (Hansto), MOLRAYO (이슬람 [Islamic]), sanguisetcinis (Sujo) and U1ster (Yuster)
 
 [b] Polish: [/b]
-64% complete
+100% complete
 https://paratranz.cn/projects/15118
 Thanks to: Edfit99 (Edfit), ArmagedonYT, Anscylla, W0lsZcZ4n (W0lsZcZ@n), GeneralPaczek, PiotrPilip, maisik177 and saperstoer
 
@@ -93,12 +94,12 @@ https://paratranz.cn/projects/15113
 Thanks to: this team: https://paratranz.cn/projects/5488, nicocorey (Ford), 9Milk (牛奶大魔王), nyr102498 (伊恩) and zjm200410 (MOJUN)
 
 [b] Spanish: [/b]
-65% complete
+50% complete
 https://paratranz.cn/projects/15114
 Thanks to: tremblejj, melufacharlo-cmyk, D4nn3rion (Dannerion), VWM26, Drascend and Nickbonham22
 
 [b] Turkish: [/b]
-100% complete
+85% complete
 https://paratranz.cn/projects/15153
 Thanks to: aek.aykut1 and t2lha
 

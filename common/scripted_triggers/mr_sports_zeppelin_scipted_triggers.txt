@@ -1,0 +1,324 @@
+﻿########################################
+# CURTISS ZEPPELINS SCRIPTED TRIGGERS  #
+########################################
+
+#by Marco Dandolo
+
+############################
+
+######ZEPPELIN CAPTAIN######
+
+zeppelin_has_captain = {
+	custom_tooltip = {
+		text = zeppelin_has_captain_tt
+		zeppelin_has_captain_no_tooltip_trigger = yes
+	}
+}
+zeppelin_has_captain_no_tooltip_trigger = {
+	has_variable = zeppelin_captain_var
+}
+
+curtiss_has_active_captain = {
+	custom_tooltip = {
+		text = zeppelin_has_active_captain_tt
+		curtiss_has_active_captain_no_tooltip_trigger = yes
+	}
+}
+curtiss_has_active_captain_no_tooltip_trigger = {
+	has_variable = zeppelin_captain_var
+	var:zeppelin_captain_var ?= {
+		mr_is_character_alive_and_not_busy_trigger = yes
+	}
+}
+
+######ZEPPELIN######
+
+zeppelin_is_active_trigger = {
+	custom_tooltip = {
+		text = zeppelin_is_active_trigger_tt
+		var:zeppelin_captain_var ?= { var:zeppelin_status_var ?= flag:zeppelin_status_active_flag }
+	}
+}
+
+zeppelin_is_inactive_trigger = {
+	custom_tooltip = {
+		text = zeppelin_is_inactive_trigger_tt
+		var:zeppelin_captain_var ?= { var:zeppelin_status_var ?= flag:zeppelin_status_inactive_flag }
+	}
+}
+
+zeppelin_has_hangar_trigger = {
+	custom_tooltip = {
+		text = zeppelin_has_hangar_trigger_tt
+		any_scope_building = {
+			is_building_type = building_zeppelin_hangar
+		}
+	}
+}
+
+zeppelin_no_active_zeppelin_construction_trigger = {
+	custom_tooltip = {
+		text = zeppelin_no_active_zeppelin_construction_trigger_tt
+		NOT = {
+			has_journal_entry = je_zeppelin_construction
+		}
+	}
+}
+
+zeppelin_construction_medium_possible_trigger = {
+	mr_gui_has_art_silk_tech_trigger = yes
+}
+
+zeppelin_construction_large_possible_trigger = {
+	mr_gui_has_art_silk_tech_trigger = yes
+	zeppelin_has_hangar_trigger = yes
+}
+
+zeppelin_construction_giant_possible_trigger = {
+	mr_gui_has_art_silk_tech_trigger = yes
+	zeppelin_has_hangar_trigger = yes
+	mr_gui_has_modern_aviation_tech_trigger = yes
+	tesla_has_aeronautical_engineer_trigger = yes
+}
+
+zeppelin_size_medium_trigger = {
+	custom_tooltip = {
+		text = zeppelin_size_medium_trigger_tt
+		OR = {
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_medium_flag }
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_large_flag }
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_giant_flag }
+		}
+	}
+}
+
+zeppelin_size_large_trigger = {
+	custom_tooltip = {
+		text = zeppelin_size_large_trigger_tt
+		OR = {
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_large_flag }
+			var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_giant_flag }
+		}
+	}
+}
+
+zeppelin_size_giant_trigger = {
+	custom_tooltip = {
+		text = zeppelin_size_giant_trigger_tt
+		var:zeppelin_captain_var ?= { var:zeppelin_size_var ?= flag:zeppelin_size_giant_flag }
+	}
+}
+
+zeppelin_construction_goal_trigger = {
+	OR = {
+		AND = {
+			var:zeppelin_construction_target_var ?= flag:zeppelin_small_flag
+			je:je_zeppelin_construction = {
+				"scripted_bar_progress(zeppelin_construction_progress_bar)" >= 6
+			}
+		}
+		AND = {
+			var:zeppelin_construction_target_var ?= flag:zeppelin_medium_flag
+			je:je_zeppelin_construction = {
+				"scripted_bar_progress(zeppelin_construction_progress_bar)" >= 12
+			}
+		}
+		AND = {
+			var:zeppelin_construction_target_var ?= flag:zeppelin_large_flag
+			je:je_zeppelin_construction = {
+				"scripted_bar_progress(zeppelin_construction_progress_bar)" >= 30
+			}
+		}
+		AND = {
+			var:zeppelin_construction_target_var ?= flag:zeppelin_giant_flag
+			je:je_zeppelin_construction = {
+				"scripted_bar_progress(zeppelin_construction_progress_bar)" >= 60
+			}
+		}
+	}
+}
+
+zeppelin_captain_creation_trigger = {
+	NOR = {
+		has_variable = zeppelin_new_captain_var
+		has_variable = zeppelin_captain_var
+	}
+}
+
+#########################################################################
+
+### Specialization ###
+
+zeppelin_passenger_specialization_trigger = {
+	var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_cabins_flag }
+	var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_deck_flag }
+	var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_lounge_flag }
+}
+
+zeppelin_expedition_specialization_trigger = {
+	var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_station_flag }
+	OR = {
+		var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_insulation_flag }
+		var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_equipment_flag }
+	}
+	var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_magnetometer_flag }
+}
+
+zeppelin_military_specialization_trigger = {
+	var:zeppelin_captain_var ?= { var:zeppelin_slot_1_var ?= flag:zeppelin_slot_1_climber_flag }
+	var:zeppelin_captain_var ?= { var:zeppelin_slot_2_var ?= flag:zeppelin_slot_2_bomb_flag }
+	OR = {
+		var:zeppelin_captain_var ?= { var:zeppelin_slot_3_var ?= flag:zeppelin_slot_3_basket_flag }
+		var:zeppelin_captain_var ?= { var:zeppelin_slot_5_var ?= flag:zeppelin_slot_5_carrier_flag }
+	}
+}
+
+#########################################################################
+
+### Buttons ###
+
+#Zeppelin Expedition
+zeppelin_expedition_values_trigger = {
+	zeppelin_speed_value >= 70
+	zeppelin_range_value >= 6000
+	zeppelin_endurance_value >= 60
+}
+
+#Zeppelin Passenger
+zeppelin_passenger_values_trigger = {
+	zeppelin_speed_value >= 45
+	zeppelin_range_value >= 500
+	zeppelin_endurance_value >= 20
+}
+
+#Zeppelin Military
+zeppelin_military_values_trigger = {
+	zeppelin_speed_value >= 60
+	zeppelin_range_value >= 4000
+	zeppelin_endurance_value >= 40
+}
+
+#########################################################################
+
+### Expedition ###
+
+zeppelin_arctic_region_nw_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_nw_var
+}
+
+zeppelin_arctic_region_ww_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_ww_var
+}
+
+zeppelin_arctic_region_sw_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_sw_var
+}
+
+zeppelin_arctic_region_ss_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_ss_var
+}
+
+zeppelin_arctic_region_se_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_se_var
+}
+
+zeppelin_arctic_region_ee_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_ee_var
+}
+
+zeppelin_arctic_region_ne_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_ne_var
+}
+
+zeppelin_arctic_region_nn_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_nn_var
+}
+
+zeppelin_arctic_region_pole_mapped_trigger = {
+	has_variable = zeppelin_arctic_region_pole_var
+}
+
+#########################################################################
+
+### Passenger Flight ###
+
+zeppelin_global_flight_trigger = {
+	zeppelin_speed_value >= 130
+	zeppelin_range_value >= 15000
+	zeppelin_endurance_value >= 130
+}
+
+zeppelin_intercontinental_flight_trigger = {
+	zeppelin_speed_value >= 120
+	zeppelin_range_value >= 12000
+	zeppelin_endurance_value >= 120
+}
+
+zeppelin_international_flight_trigger = {
+	zeppelin_speed_value >= 100
+	zeppelin_range_value >= 10000
+	zeppelin_endurance_value >= 100
+}
+
+zeppelin_national_flight_trigger = {
+	zeppelin_speed_value >= 80
+	zeppelin_range_value >= 8000
+	zeppelin_endurance_value >= 80
+}
+
+zeppelin_regional_flight_trigger = {
+	zeppelin_speed_value >= 50
+	zeppelin_range_value >= 5000
+	zeppelin_endurance_value >= 50
+}
+
+#############################################################################
+
+### AI ###
+
+#AI should not kill itself for a zeppelin (even if some may argue the Zeppelin factory was kind of unprofitable until the donations)
+mr_zeppelin_ai_economically_eligible_trigger = {
+	mr_gui_has_zeppelins_tech_trigger = yes
+	OR = {
+		curtiss_has_hydrogen = yes
+		curtiss_has_helium = yes
+	}
+	net_fixed_income > mr_project_cost_small_value
+	gold_reserves > mr_project_cost_small_value
+}
+
+#AI Germany may build the Giant Zeppelin (they don't need an engineer)
+mr_zeppelin_ai_giant_passenger_available_trigger = {
+	zeppelin_has_hangar_trigger = yes
+	mr_gui_has_mass_culture_tech_trigger = yes
+	mr_gui_has_modern_aviation_tech_trigger = yes
+}
+
+#AI Military Zeppelin only with best modules
+mr_zeppelin_ai_military_profile_available_trigger = {
+	mr_gui_has_compression_ignition_tech_trigger = yes
+	mr_gui_has_air_war_doctrin_tech_trigger = yes
+	mr_gui_has_military_aviation_tech_trigger = yes
+}
+
+#AI will not build any military zeppelins after three big nations have invented modern aviation
+mr_zeppelin_ai_military_profile_outdated_trigger = {
+	any_country = {
+		country_rank >= rank_value:major_power
+		has_technology_researched = curtiss_modern_aviation_tech
+		count >= 3
+	}
+}
+
+#AI Expedition Zeppelin only with best modules
+mr_zeppelin_ai_expedition_profile_available_trigger = {
+	mr_gui_has_high_altitude_balloon_tech_trigger = yes
+	OR = {
+		mr_gui_has_electric_arc_process_tech_trigger = yes
+		mr_gui_has_arc_welding_tech_trigger = yes
+	}
+	OR = {
+		curie_has_physicist_trigger = yes
+		dubois_has_naturalist = yes
+	}
+}

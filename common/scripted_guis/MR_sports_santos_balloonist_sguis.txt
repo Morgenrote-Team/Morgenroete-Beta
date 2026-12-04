@@ -15,7 +15,7 @@ mr_has_balloonist_sgui = {
 ######SPONSOR BALLOONIST######
 mr_sponsor_balloonist_button_sgui = {
     scope = country
-	
+
 	is_shown = {
 		santos_no_balloonist_no_tooltip_trigger = yes
 	}
@@ -25,7 +25,6 @@ mr_sponsor_balloonist_button_sgui = {
     }
 
     effect = {
-		custom_tooltip = MR_BALLOONIST_COST_TT
 		trigger_event = {
 			id = santos.650
 			popup = yes
@@ -40,7 +39,7 @@ mr_sponsor_balloonist_button_sgui = {
 ######FIRE BALLOONIST######
 mr_fire_balloonist_button_sgui = {
     scope = country
-	
+
 	is_shown = {
 		santos_has_balloonist_trigger = yes
 	}
@@ -65,50 +64,6 @@ mr_fire_balloonist_button_sgui = {
     }
 }
 
-######NO MORE FLIGHT INFORMATION######
-mr_ballooning_no_more_flight_information_sgui = {
-    scope = country
-	
-	is_shown = {
-		santos_has_balloonist_trigger = yes
-		NOT = {
-			has_variable = santos_no_balloonist_flight_events
-		}
-	}
-
-    is_valid = {
-		always = yes
-    }
-
-    effect = {
-		custom_tooltip = {
-			text = santos_ballooning_no_more_flight_information_tt
-			set_variable = santos_no_balloonist_flight_events
-		}
-    }
-}
-
-######SHOW FLIGHT INFORMATION######
-mr_ballooning_flight_information_sgui = {
-    scope = country
-	
-	is_shown = {
-		santos_has_balloonist_trigger = yes
-		has_variable = santos_no_balloonist_flight_events
-	}
-
-    is_valid = {
-		always = yes
-    }
-
-    effect = {
-		custom_tooltip = {
-			text = santos_ballooning_return_flight_information_tt
-			remove_variable = santos_no_balloonist_flight_events
-		}
-    }
-}
-
 ##############################################################################################
 
 #MR_BALLOONIST_BALLOON_RIDE_BUTTON
@@ -124,9 +79,15 @@ mr_balloonist_balloon_ride_button = {
 		NOT = {
 			has_journal_entry = je_santos_balloon_ride
 		}
+		custom_tooltip = {
+			text = MR_BALLOONIST_MODIFICATION_POSSIBLE_TRIGGER_TT
+			NOT = {
+				has_modifier = santos_balloon_modification_modifier
+			}
+		}
 	}
 	effect = {
-		add_journal_entry = { type = je_santos_balloon_ride }
+		santos_balloon_ride_button_effect = yes
 	}
 }
 #Active
@@ -147,14 +108,20 @@ mr_balloonist_balloon_adventure_button = {
 	}
 
 	is_valid = {
-		santos_has_balloonist_trigger = yes
+		santos_has_active_balloonist_trigger = yes
 		mr_gui_has_research_charter_tech_trigger = yes
 		NOT = {
 			has_journal_entry = je_santos_balloon_adventure
 		}
+		custom_tooltip = {
+			text = MR_BALLOONIST_MODIFICATION_POSSIBLE_TRIGGER_TT
+			NOT = {
+				has_modifier = santos_balloon_modification_modifier
+			}
+		}
 	}
 	effect = {
-		add_journal_entry = { type = je_santos_balloon_adventure }
+		santos_balloon_adventure_button_effect = yes
 	}
 }
 #Active
@@ -174,14 +141,20 @@ mr_balloonist_balloon_record_button = {
 	}
 
 	is_valid = {
-		santos_has_balloonist_trigger = yes
+		santos_has_active_balloonist_trigger = yes
 		mr_gui_has_sports_clubs_tech_trigger = yes
 		NOT = {
 			has_journal_entry = je_santos_balloon_record
 		}
+		custom_tooltip = {
+			text = MR_BALLOONIST_MODIFICATION_POSSIBLE_TRIGGER_TT
+			NOT = {
+				has_modifier = santos_balloon_modification_modifier
+			}
+		}
 	}
 	effect = {
-		add_journal_entry = { type = je_santos_balloon_record }
+		santos_balloon_record_button_effect = yes
 	}
 }
 #Active
@@ -192,7 +165,7 @@ mr_balloonist_balloon_record_active = {
 	}
 }
 
-#MR_BALLOONIST_CROSSING_CROSSING_BUTTON
+#MR_BALLOONIST_CROSSING_BUTTON
 mr_balloonist_balloon_crossing_button = {
 	scope = country
 
@@ -201,13 +174,19 @@ mr_balloonist_balloon_crossing_button = {
 	}
 
 	is_valid = {
-		santos_has_balloonist_trigger = yes
+		santos_has_active_balloonist_trigger = yes
 		custom_tooltip = {
 			text = MR_BALLOONIST_CROSSING_TRIGGER_TT
 			NOT = {
 				var:santos_balloonist_var ?= {
 					has_modifier = santos_balloon_demoralized_modifier
 				}
+			}
+		}
+		custom_tooltip = {
+			text = MR_BALLOONIST_MODIFICATION_POSSIBLE_TRIGGER_TT
+			NOT = {
+				has_modifier = santos_balloon_modification_modifier
 			}
 		}
 		hidden_trigger = {
@@ -222,6 +201,9 @@ mr_balloonist_balloon_crossing_button = {
 			id = santos.401
 			popup = yes
 		}
+		var:santos_balloonist_var ?= {
+			set_character_busy_and_immortal = no
+		}
 	}
 }
 #Active
@@ -232,10 +214,69 @@ mr_balloonist_balloon_crossing_active = {
 	}
 }
 
+#MR_BALLOONIST_STRATOSPHERIC_FLIGHT_BUTTON
+mr_balloonist_stratospheric_flight_button = {
+	scope = country
+
+	is_shown = {
+		has_variable = santos_balloonist_var
+	}
+
+	is_valid = {
+		santos_has_active_balloonist_trigger = yes
+		trigger_if = {
+			NOT = {
+				has_variable = santos_stratospheric_flight_successful_var
+			}
+			curie_has_active_meteorological_physicist_trigger = yes
+		}
+		mr_gui_has_high_altitude_balloon_tech_trigger = yes
+		mr_gui_has_electric_arc_process_tech_trigger = yes
+		custom_tooltip = {
+			text = MR_BALLOONIST_HAS_HYDROGEN_OR_HELIUM_BALLOON_TRIGGER_TT
+			var:santos_balloonist_var ?= {
+				OR = {
+					var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_hydrogen_flag
+					var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_helium_flag
+				}
+			}
+		}
+		custom_tooltip = {
+			text = MR_BALLOONIST_NO_RECENT_STRATOSPHERIC_FLIGHT_TRIGGER_TT
+			NOR = {
+				has_modifier = santos_stratospheric_flight_success_modifier
+				has_modifier = santos_stratospheric_flight_failure_modifier
+			}
+		}
+		NOT = {
+			has_journal_entry = je_santos_stratospheric_flight
+		}
+		custom_tooltip = {
+			text = MR_BALLOONIST_MODIFICATION_POSSIBLE_TRIGGER_TT
+			NOT = {
+				has_modifier = santos_balloon_modification_modifier
+			}
+		}
+	}
+	effect = {
+		santos_stratospheric_flight_button_effect = yes
+		var:santos_balloonist_var ?= {
+			set_character_busy_and_immortal = no
+		}
+	}
+}
+#Active
+mr_balloonist_stratospheric_flight_active = {
+	scope = country
+	is_shown = {
+		has_journal_entry = je_santos_stratospheric_flight
+	}
+}
+
 ######Gordon Bennett Cup######
 mr_gordon_bennett_cup_button_sgui = {
     scope = country
-	
+
 	is_shown = {
 		NOT = {
 			has_global_variable = santos_gordon_bennett_cup_found_global_var
@@ -248,7 +289,7 @@ mr_gordon_bennett_cup_button_sgui = {
 		mr_gui_has_early_aviation_tech_trigger = yes
 		custom_tooltip = {
 			text = MR_GORDON_BENNETT_PUBLISHER_BUILDING_TRIGGER_TT
-			country_has_building_type_levels = {  
+			country_has_building_type_levels = {
 				target = bt:building_manzoni_publishing_industry
 				value  >= 10
 			}

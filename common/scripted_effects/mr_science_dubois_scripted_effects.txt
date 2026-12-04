@@ -1161,26 +1161,21 @@ dubois_add_all_animals_effect = {
 
 #Effect to keep track of the number of Zoo animals a Naturalist collected
 dubois_add_total_animals_naturalist = {
-	if = {
-		limit = {
-			has_variable = ito_naturalist_var
-		}
-		var:ito_naturalist_var = {
-			if = {
-				limit = {
-					NOT = {
-						has_variable = ito_naturalist_total_zoo_animals_var
-					}
-				}
-				set_variable = {
-					name = ito_naturalist_total_zoo_animals_var
-					value = 0
+	var:ito_naturalist_var ?= {
+		if = {
+			limit = {
+				NOT = {
+					has_variable = ito_naturalist_total_zoo_animals_var
 				}
 			}
-			change_variable = {
+			set_variable = {
 				name = ito_naturalist_total_zoo_animals_var
-				add = 1
+				value = 0
 			}
+		}
+		change_variable = {
+			name = ito_naturalist_total_zoo_animals_var
+			add = 1
 		}
 	}
 }
@@ -6870,6 +6865,60 @@ dubois_add_animal_documentation_effect = {
 			name = dubois_character_num_animal_documentation_var
 			add = 1
 		}
+	}
+}
+
+### Polar Bear ###
+dubois_document_polar_bear_effect = {
+	custom_tooltip = dubois_document_polar_bear_tt
+	if = { #Fallback if the variable does not exist yet (country)
+		limit = {
+			NOT = {
+				has_variable = dubois_country_num_animal_documentation_var
+			}
+		}
+		set_variable = {
+			name = dubois_country_num_animal_documentation_var
+			value = 0
+		}
+	}
+	change_variable = {
+		name = dubois_country_num_animal_documentation_var
+		add = 1
+	}
+	###Polar Bear###
+	if = {
+		limit = {
+			NOT = { has_variable = dubois_documented_animal_polar }
+		}
+		set_variable = dubois_documented_animal_polar
+	}
+}
+
+### Narwhal ###
+dubois_document_narwhal_effect = {
+	custom_tooltip = dubois_document_narwhal_tt
+	if = { #Fallback if the variable does not exist yet (country)
+		limit = {
+			NOT = {
+				has_variable = dubois_country_num_animal_documentation_var
+			}
+		}
+		set_variable = {
+			name = dubois_country_num_animal_documentation_var
+			value = 0
+		}
+	}
+	change_variable = {
+		name = dubois_country_num_animal_documentation_var
+		add = 1
+	}
+	###narwhal###
+	if = {
+		limit = {
+			NOT = { has_variable = dubois_documented_animal_narwhal }
+		}
+		set_variable = dubois_documented_animal_narwhal
 	}
 }
 
@@ -13354,12 +13403,6 @@ dubois_start_x_paleontological_excavation_effect = {
 	add_journal_entry = {
 		type = je_dubois_dinosaur_excavation_$LOCATION$
 	}
-	je:je_dubois_dinosaur_excavation_$LOCATION$ ?= {
-		add_modifier = {
-			name = dubois_paleontological_excavation_cost_modifier
-			multiplier = root.mr_project_cost_tiny_value
-		}
-	}
 	show_as_tooltip = {
 		add_modifier = {
 			name = dubois_paleontological_excavation_cost_modifier
@@ -13386,7 +13429,22 @@ dubois_paleontological_excavation_yearly_effect ={
 dubois_recall_paleontological_excavation_in_effect = {
 	custom_tooltip = {
 		text = dubois_recall_paleontological_excavation_tt
-		set_variable = dubois_recall_$LOCATION$_excavation_var
+		mr_close_journal_entry_effect = { TYPE = je_dubois_dinosaur_excavation_$LOCATION$ }
+	}
+}
+
+#Effect to remove Paleontologist from Excavation
+dubois_remove_paelontologist_from_excavation_effect = {
+	var:dubois_paleontologist_var ?= {
+		#Sets the character as not busy
+		set_character_busy_and_immortal = no
+		#Removes variable to keep track of the current task
+		remove_variable = dubois_paleontologist_on_excavation_var
+		#Adds the Cooldown modifier to the Paleontologist
+		add_modifier = {
+			name = dubois_paleontologist_had_recent_excavation
+			months = 12
+		}
 	}
 }
 

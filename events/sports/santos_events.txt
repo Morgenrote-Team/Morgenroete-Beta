@@ -10,6 +10,481 @@ namespace = santos
 
 ###################
 
+### Stratospheric Flight ###
+
+#Santos 301: Succesful Return
+santos.301 = {
+	dlc = dlc_morgenrote
+
+	placement = scope:santos_balloon_state
+
+	type = country_event
+
+	title = santos.301.t
+
+	desc = santos.301.d
+
+	flavor = santos.301.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/santos_pictures/santos_piccard_balloon.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_high_altitude.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			save_scope_as = santos_balloon_state
+		}
+		santos_new_stratospheric_flight_altitude_effect = yes
+		if = {
+			limit = {
+				santos_altitude_record_global_broken_trigger = yes
+			}
+			medium_santos_ballooning_research_effect = yes
+			santos_balloon_country_altitude_record_effect = yes
+			post_notification = santos_balloon_altitude_record_notification
+		}
+		else_if = {
+			limit = {
+				santos_altitude_record_country_broken_trigger = yes
+				santos_altitude_record_global_broken_trigger = no
+			}
+			small_santos_ballooning_research_effect = yes
+			santos_balloon_country_altitude_record_effect = yes
+		}
+		else = {
+			santos_balloon_country_altitude_record_effect = yes
+		}
+
+		balloonist_level_up_effect = yes
+	}
+
+	option = {	#
+		name = santos.301.g
+		default_option = yes
+
+		if = {
+			limit = {
+				NOT = {
+					has_variable = santos_stratospheric_flight_successful_var
+				}
+			}
+			verrier_medium_add_technology = yes
+			if = {
+				limit = { has_variable = curie_physicist_var }
+				var:curie_physicist_var = {
+					set_variable = {
+						name = curie_physicist_achievement_stratospheric_flight_var
+						value = flag:curie_physicist_achievement_stratospheric_flight_loc
+					}
+				}
+				physicist_experience_gain_effect = { AMOUNT = 25 }
+			}
+			set_variable = santos_stratospheric_flight_successful_var
+		}
+		santos_balloon_country_altitude_experience_only_world_record_effect = yes
+		curie_add_x_physical_data_effect = { AMOUNT = santos_stratospheric_bonus_value }
+		add_modifier = {
+			name = santos_stratospheric_flight_success_modifier
+			years = 1
+		}
+	}
+}
+
+#Santos 302: Failure
+santos.302 = {
+	dlc = dlc_morgenrote
+
+	placement = scope:santos_balloon_state
+
+	type = country_event
+
+	title = santos.302.t
+
+	desc = santos.302.d
+
+	flavor = santos.302.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/santos_pictures/santos_stratospheric_flight.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_high_altitude.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			save_scope_as = santos_balloon_state
+		}
+		var:santos_balloonist_var = {
+			save_scope_as = santos_balloonist_scope
+		}
+		random_scope_character = {
+			limit = {
+				is_ruler_of_own_country = yes
+			}
+			save_scope_as = santos_ruler_scope
+		}
+	}
+
+	option = {	#
+		name = santos.302.g
+		default_option = yes
+		if = {
+			limit = {
+				NOT = {
+					has_variable = santos_stratospheric_flight_successful_var
+				}
+			}
+			kill_physicist_effect = yes
+		}
+		set_variable = {
+			name = mr_no_death_event_var
+			days = 1
+		}
+		kill_balloonist_effect = yes
+		remove_variable = mr_no_death_event_var
+		add_modifier = {
+			name = santos_stratospheric_flight_failure_modifier
+			years = 2
+		}
+	}
+}
+
+### Positive Events ###
+
+#Santos 311: Stratospheric Flight: Normal Ascent
+santos.311 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 7
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_normal_ascent_event_effect = yes
+	}
+}
+
+#Santos 312: Stratospheric Flight: Boost Ascent
+santos.312 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 14
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_boost_ascent_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:santos_balloonist_var ?= {
+				has_trait = ambitious
+			}
+		  	factor = 3 #Ambitious Balloonist the best to do this
+		}
+		modifier = {
+			var:santos_balloonist_var ?= {
+				has_trait = innovative
+			}
+		  	factor = 2 #Also quite good
+		}
+		modifier = {
+			var:santos_balloonist_var ?= {
+				var:santos_balloonist_experience_var >= 200
+			}
+		  	factor = 1.5 #Experienced Balloonist will try
+		}
+	}
+}
+
+#Santos 313: Stratospheric Flight: Altitude Improvisation
+santos.313 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 14
+	}
+
+	trigger = {
+		je:je_santos_stratospheric_flight = {
+			"scripted_bar_progress(santos_ballooning_danger_progress_bar)" >= 1
+		}
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_altitude_improvisation_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:santos_balloonist_var ?= {
+				OR = {
+					has_trait = cautious
+					has_trait = innovative
+					has_trait = engineer
+				}
+			}
+		  	factor = 3 #Cautious Balloonist will try to fly more secure after risk has grown
+		}
+		modifier = {
+			curie_has_meteorological_physicist_no_tooltip_trigger = yes
+			var:curie_physicist_var ?= {
+				OR = {
+					has_trait = innovative
+					has_trait = erudite
+					has_trait = meticulous
+				}
+			}
+		  	factor = 3 #Heureka!
+		}
+	}
+}
+
+### Negative Events ###
+
+#Santos 321: Stratospheric Flight: Slow Ascent
+santos.321 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 28
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_slow_ascent_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:santos_balloonist_var ?= {
+				OR = {
+					var:santos_balloonist_var ?= { has_trait = reckless }
+					var:santos_balloonist_var ?= { has_trait = arrogant }
+					var:santos_balloonist_var ?= { has_trait = wrathful }
+					mr_character_has_negative_trait_trigger = yes
+				}
+			}
+			factor = 1.5 #Negative traits
+		}
+		modifier = {
+			has_technology_researched = logistics #Rip Panel
+		  	factor = 0.9
+		}
+		modifier = {
+			has_technology_researched = military_statistics #Bags of Fine Sand
+		  	factor = 0.9
+		}
+		modifier = {
+			has_technology_researched = mechanical_tools #Trail Rope
+		  	factor = 0.9
+		}
+	}
+}
+
+#Santos 322: Stratospheric Flight: Broken Rope
+santos.322 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 14
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_broken_rope_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:santos_balloonist_var ?= {
+				OR = {
+					var:santos_balloonist_var ?= { has_trait = reckless }
+					var:santos_balloonist_var ?= { has_trait = arrogant }
+					var:santos_balloonist_var ?= { has_trait = wrathful }
+					mr_character_has_negative_trait_trigger = yes
+				}
+			}
+			factor = 2 #Negative traits
+		}
+		modifier = {
+			OR = {
+                curie_has_meteorological_physicist_no_tooltip_trigger = yes
+                var:santos_balloonist_var ?= {
+					OR = {
+						has_trait = curie_meteorological_physicist
+						has_trait = engineer
+					}
+                }
+            }
+		  	factor = 0.1 #Meteorologist or balloonist with meteorological/engineer skills will notice problems before flight (not in all cases)
+		}
+	}
+}
+
+#Santos 323: Stratospheric Flight: Defective Valve
+santos.323 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 14
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_defective_valve_event_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			var:santos_balloonist_var ?= {
+				OR = {
+					var:santos_balloonist_var ?= { has_trait = reckless }
+					var:santos_balloonist_var ?= { has_trait = arrogant }
+					var:santos_balloonist_var ?= { has_trait = wrathful }
+					mr_character_has_negative_trait_trigger = yes
+				}
+			}
+			factor = 2 #Negative traits
+		}
+		modifier = {
+			OR = {
+                curie_has_meteorological_physicist_no_tooltip_trigger = yes
+                var:santos_balloonist_var ?= {
+					OR = {
+						has_trait = curie_meteorological_physicist
+						has_trait = engineer
+					}
+                }
+            }
+		  	factor = 0.1 #Meteorologist or balloonist with meteorological/engineer skills will notice problems before flight (not in all cases)
+		}
+	}
+}
+
+#Santos 324: Stratospheric Flight: Heat Buildup
+santos.324 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 14
+	}
+
+	trigger = {
+		NAND = {
+			has_technology_researched = zeppelins
+			has_technology_researched = curie_rocket_science_tech
+		}
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_heat_buildup_event_effect = yes
+	}
+}
+
+#Santos 325: Stratospheric Flight: Material Fatigue
+santos.325 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 14
+	}
+
+	trigger = {
+		NAND = {
+			has_technology_researched = vulcanization #Vulcanized Cotton Fabric
+			has_technology_researched = art_silk #Vulcanized Silk Fabric
+		}
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_material_fatigue_event_effect = yes
+	}
+}
+
+#Santos 326: Stratospheric Flight: Hydrogen Fire
+santos.326 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = 14
+	}
+
+	trigger = {
+		NOT = {
+			var:santos_balloonist_var ?= {
+                var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_helium_flag
+            }
+		}
+	}
+
+	immediate = {
+		santos_stratospheric_flight_log_hydrogen_fire_effect = yes
+	}
+
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			OR = {
+                curie_has_meteorological_physicist_no_tooltip_trigger = yes
+                var:santos_balloonist_var ?= {
+					OR = {
+						has_trait = curie_meteorological_physicist
+						has_trait = engineer
+					}
+                }
+            }
+		  	factor = 0.33 #Meteorologist or balloonist with meteorological/engineer skills will notice problems before flight (not in all cases)
+		}
+	}
+}
+
 #################################################################################
 
 ### Ballooon Crossing ###
@@ -323,6 +798,10 @@ santos.401 = {
 		trigger = {
 			is_player = yes
 		}
+
+		var:santos_balloonist_var ?= {
+			set_character_busy_and_immortal = no
+		}
 	}
 
 	after = {
@@ -443,7 +922,7 @@ santos.414 = {
 	}
 
 	trigger = {
-		je:je_santos_balloon_crossing = {
+		je:je_santos_balloon_crossing ?= {
 			"scripted_bar_progress(santos_ballooning_danger_progress_bar)" >= 1
 		}
 	}
@@ -1402,7 +1881,7 @@ santos.505 = {
 	}
 }
 
-#Santos 506: Balloonist returns with animal (Naked Mole-Rat)
+#Santos 506: Balloonist returns with animal (Koala)
 santos.506 = {
 	dlc = dlc_morgenrote
 
@@ -1440,6 +1919,208 @@ santos.506 = {
 	}
 }
 
+#Santos 511: Balloonist enslaved in Africa!
+santos.511 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = santos.511.t
+
+	desc = santos.511.d
+
+	flavor = santos.511.f
+
+	duration = 2
+
+	event_image = {
+		texture = "gfx/event_pictures/santos_pictures/santos_arban_slave.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_ballooning.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	cooldown = {
+		years = 25
+	}
+
+	trigger = {
+		any_country = {
+			AND = {
+				OR = {
+					has_law = law_type:law_debt_slavery
+					has_law = law_type:law_slave_trade
+					has_law = law_type:law_legacy_slavery
+				}
+				OR = {
+					has_state_in_state_region = STATE_ALGIERS
+					has_state_in_state_region = STATE_CONSTANTINE
+					has_state_in_state_region = STATE_EAST_SAHARA
+					has_state_in_state_region = STATE_FEZ
+					has_state_in_state_region = STATE_INNER_MOROCCO
+					has_state_in_state_region = STATE_LIBYA
+					has_state_in_state_region = STATE_LIBYAN_DESERT
+					has_state_in_state_region = STATE_MARRAKECH
+					has_state_in_state_region = STATE_SAHARA
+					mr_country_owns_oran_trigger = yes
+					has_state_in_state_region = STATE_TRIPOLI
+					has_state_in_state_region = STATE_TUNISIA
+					has_state_in_state_region = STATE_WEST_SAHARA
+					has_state_in_state_region = STATE_AL_RIF
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random_country = {
+			limit = {
+				AND = {
+					OR = {
+						has_law = law_type:law_debt_slavery
+						has_law = law_type:law_slave_trade
+						has_law = law_type:law_legacy_slavery
+					}
+					OR = {
+						has_state_in_state_region = STATE_ALGIERS
+						has_state_in_state_region = STATE_CONSTANTINE
+						has_state_in_state_region = STATE_EAST_SAHARA
+						has_state_in_state_region = STATE_FEZ
+						has_state_in_state_region = STATE_INNER_MOROCCO
+						has_state_in_state_region = STATE_LIBYA
+						has_state_in_state_region = STATE_LIBYAN_DESERT
+						has_state_in_state_region = STATE_MARRAKECH
+						has_state_in_state_region = STATE_SAHARA
+						mr_country_owns_oran_trigger = yes
+						has_state_in_state_region = STATE_TRIPOLI
+						has_state_in_state_region = STATE_TUNISIA
+						has_state_in_state_region = STATE_WEST_SAHARA
+						has_state_in_state_region = STATE_AL_RIF
+					}
+				}
+			}
+			save_scope_as = santos_balloonist_slaver_scope
+		}
+	}
+
+	option = {	#We will free him from his captors!
+		name = santos.511.g
+		default_option = yes
+
+		scope:santos_balloonist_slaver_scope = {
+			change_relations = {
+				country = root
+				value = -20
+			}
+		}
+
+		set_variable = santos_force_freed_balloonist_var
+		hidden_effect = {
+			trigger_event = {
+				id = santos.512
+				days = 7
+			}
+		}
+	}
+
+	option = {	#Let us just pay and get this over with...
+		name = santos.511.h
+
+		add_treasury = -50000
+
+		hidden_effect = {
+			trigger_event = {
+				id = santos.512
+				days = 7
+			}
+		}
+	}
+
+	option = {	#A balloonist's life isn't worth all that trouble.
+		name = santos.511.i
+		set_variable = {
+			name = mr_no_death_event_var
+			days = 1
+		}
+		kill_balloonist_effect = yes
+		remove_variable = mr_no_death_event_var
+
+		add_radicals = {
+			value = 0.01
+			pop_type = academics
+		}
+	}
+}
+
+#Santos 512: Ballonist freed from slavery
+santos.512 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = santos.512.t
+
+	desc = {
+		triggered_desc = {
+			trigger = {
+				has_variable = santos_force_freed_balloonist_var
+			}
+			desc = santos.512.d1
+		}
+		triggered_desc = {
+			trigger = {
+				NOT = {
+					has_variable = santos_force_freed_balloonist_var
+				}
+			}
+			desc = santos.512.d2
+		}
+	}
+
+	flavor = santos.512.f
+
+	duration = 2
+
+	event_image = {
+		texture = "gfx/event_pictures/santos_pictures/santos_francisque_arban.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_ballooning.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+	}
+
+	option = {	#A succesful rescue!
+		name = santos.512.g
+		default_option = yes
+
+		trigger = {
+			has_variable = santos_force_freed_balloonist_var
+		}
+
+		small_santos_ballooning_research_effect = yes
+	}
+
+	option = {	#Welcome back Arban!
+		name = santos.512.h
+
+		trigger = {
+			NOT = {
+				has_variable = santos_force_freed_balloonist_var
+			}
+		}
+
+		small_santos_ballooning_research_effect = yes
+	}
+
+	after = {
+		remove_variable = santos_force_freed_balloonist_var
+	}
+}
+
 #################################################################################
 
 #Santos 601: Balloonist tries to set new Altitude record (hidden)
@@ -1466,6 +2147,9 @@ santos.601 = {
 					has_technology_researched = electric_arc_process
 				}
 				var:new_balloon_altitude_var >= 8000
+			}
+			trigger_event = {
+				id = santos.677
 			}
 		}
 		else_if = {
@@ -1633,9 +2317,7 @@ santos.650 = {
 	type = country_event
 
 	title = santos.650.t
-
 	desc = santos.650.d
-
 	flavor = santos.650.f
 
 	duration = 2
@@ -1658,12 +2340,15 @@ santos.650 = {
 		var:santos_new_balloonist_var = {
 			save_scope_as = santos_balloonist_scope
 		}
+		santos_set_new_balloonist_as_balloonist_effect = yes
 	}
 
 	option = {	#Good Luck!
 		name = santos.650.h
 		default_option = yes
-		santos_set_new_balloonist_as_balloonist_effect = yes
+		show_as_tooltip = {
+			santos_set_new_balloonist_as_balloonist_effect = yes
+		}
 
 		hidden_effect = {
 			random_list = { #random afraid of heights event
@@ -1838,7 +2523,7 @@ santos.656 = {
 		name = santos.656.g
 		default_option = yes
 
-		kill_balloonist_effect = yes
+		retire_balloonist_effect = yes
 
 		ai_chance = {
 			base = 1
@@ -1963,9 +2648,8 @@ santos.670 = {
 			name = mr_no_death_event_var
 			days = 1
 		}
-		remove_variable = mr_no_death_event_var
-
 		kill_and_replace_balloonist_effect = yes
+		remove_variable = mr_no_death_event_var
 
 		ai_chance = {
 			base = 0
@@ -2289,6 +2973,69 @@ santos.676 = {
 	}
 }
 
+#santos 677: Death from Lack of Oxygen
+santos.677 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = santos.677.t
+
+	desc = santos.677.d
+
+	flavor = santos.677.f
+
+	duration = 1
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:santos_balloonist_scope
+
+	icon = "gfx/interface/icons/event_icons/event_ballooning.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = { #triggered by effect
+	}
+
+	immediate = {
+		var:santos_balloonist_var = {
+			save_scope_as = santos_balloonist_scope
+		}
+	}
+
+	option = {	#How horrible!
+		name = santos.677.g
+		default_option = yes
+
+		set_variable = {
+			name = mr_no_death_event_var
+			days = 1
+		}
+		kill_balloonist_effect = yes
+		remove_variable = mr_no_death_event_var
+
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = {	#Terrible! Is there another balloonist we could sponsor?
+		name = santos.677.h
+
+		set_variable = {
+			name = mr_no_death_event_var
+			days = 1
+		}
+		kill_and_replace_balloonist_effect = yes
+		remove_variable = mr_no_death_event_var
+
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
 #Santos 681: Gordon Bennett Cup
 santos.681 = {
 	dlc = dlc_morgenrote
@@ -2304,7 +3051,7 @@ santos.681 = {
 	duration = 3
 
 	event_image = {
-		texture = "gfx/event_pictures/curtiss_pictures/curtiss_gordon_bennett.dds"
+		texture = "gfx/event_pictures/santos_pictures/santos_gordon_bennett.dds"
 	}
 
 	icon = "gfx/interface/icons/event_icons/event_ballooning.dds"
@@ -2464,5 +3211,322 @@ santos.691 = {
 
 	after = {
 		remove_variable = santos_balloon_type_event_active_var
+	}
+}
+
+#Santos 692: Change Fuel
+santos.692 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = santos.692.t
+
+	desc = santos.692.d
+
+	flavor = santos.692.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/santos_pictures/santos_balloon_type.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_ballooning.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = santos_balloon_fuel_event_active_var
+	}
+
+	option = {	#Coal Gas
+		name = santos.692.g
+		highlighted_option = yes
+
+		show_as_unavailable = {
+			NOT = {
+				var:santos_balloonist_var ?= {
+					var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_coal_gas_flag
+				}
+			}
+		}
+		trigger = {
+			hidden_trigger = {
+				NOT = {
+					var:santos_balloonist_var ?= {
+						var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_coal_gas_flag
+					}
+				}
+			}
+		}
+		santos_set_balloon_fuel_coal_gas_effect = yes
+		#AI has a different way to do this
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = {	#Hydrogen
+		name = santos.692.h
+		highlighted_option = yes
+
+		show_as_unavailable = {
+			NOT = {
+				var:santos_balloonist_var ?= {
+					var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_hydrogen_flag
+				}
+			}
+		}
+		trigger = {
+			hidden_trigger = {
+				NOT = {
+					var:santos_balloonist_var ?= {
+						var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_hydrogen_flag
+					}
+				}
+			}
+			custom_tooltip = {
+				text = MR_BALLOONIST_HYDROGEN_FACTORY_TRIGGER_TT
+				curtiss_has_hydrogen = yes
+			}
+		}
+		santos_set_balloon_fuel_hydrogen_effect = yes
+		#AI has a different way to do this
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = {	#Helium
+		name = santos.692.i
+		highlighted_option = yes
+
+		show_as_unavailable = {
+			NOT = {
+				var:santos_balloonist_var ?= {
+					var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_helium_flag
+				}
+			}
+		}
+
+		trigger = {
+			hidden_trigger = {
+				NOT = {
+					var:santos_balloonist_var ?= {
+						var:santos_balloon_fuel_var ?= flag:santos_balloon_fuel_helium_flag
+					}
+				}
+			}
+			custom_tooltip = {
+				text = MR_BALLOONIST_HELIUM_FACTORY_TRIGGER_TT
+				curtiss_has_helium = yes
+			}
+		}
+		santos_set_balloon_fuel_helium_effect = yes
+		#AI has a different way to do this
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	option = {	#None
+		name = santos.691.k
+		trigger = {
+			is_player = yes
+		}
+		default_option = yes
+	}
+
+	after = {
+		remove_variable = santos_balloon_fuel_event_active_var
+	}
+}
+
+#########################################
+
+#Santos 701: First aerial photos from a balloon
+santos.701 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	placement = scope:santos_balloon_state
+
+	title = santos.701.t
+
+	desc = santos.701.d
+
+	flavor = santos.701.f
+
+	duration = 2
+
+	event_image = {
+		texture = "gfx/event_pictures/santos_pictures/santos_military_ballooning.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_ballooning.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	fire_only_once_globally = yes
+
+	trigger = {
+		has_technology_researched = camera
+		santos_has_balloonist_no_tooltip_trigger = yes
+		any_scope_war = {
+			any_scope_front = {
+				any_scope_general = {
+					owner = ROOT
+					this.commander_military_formation = {
+						has_mobilization_option = mobilization_option:curtiss_mobilization_option_balloon_recon
+					}
+				}
+				any_scope_state = {
+					NOT = { owner = ROOT }
+				}
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_war = {
+			limit = {
+				any_scope_front = {
+					any_scope_general = {
+						owner = ROOT
+						this.commander_military_formation = {
+							has_mobilization_option = mobilization_option:curtiss_mobilization_option_balloon_recon
+						}
+					}
+				}
+			}
+			random_scope_front = {
+				limit = {
+				   any_scope_general = {
+					   owner = ROOT
+					   this.commander_military_formation = {
+						   has_mobilization_option = mobilization_option:curtiss_mobilization_option_balloon_recon
+					   }
+				   }
+				   any_scope_state = {
+					   NOT = { owner = ROOT }
+				   }
+				}
+				random_scope_general = {
+					limit = {
+					   owner = ROOT
+					   this.commander_military_formation = {
+						   has_mobilization_option = mobilization_option:curtiss_mobilization_option_balloon_recon
+					   }
+					}
+					save_scope_as = santos_balloon_general
+				}
+				random_scope_state = {
+					limit = {
+						NOT = { owner = ROOT }
+					}
+					save_scope_as = santos_balloon_state
+				}
+			}
+		}
+	}
+
+	option = {	#Those photos look great!
+		name = santos.701.g
+		default_option = yes
+
+		balloonist_experience_gain_effect = { AMOUNT = 10 }
+		medium_santos_ballooning_research_effect = yes
+	}
+}
+
+#Santos 702: Balloonist transports passengers across the Alps
+santos.702 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = santos.702.t
+
+	desc = santos.702.d
+
+	flavor = santos.702.f
+
+	duration = 2
+
+	event_image = {
+		texture = "gfx/event_pictures/santos_pictures/santos_spelterini.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_ballooning.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	fire_only_once_globally = yes
+
+	trigger = {
+		exists = c:SWI
+		c:SWI = root
+		game_date = 1898.10.03
+	}
+
+	immediate = {
+	}
+
+	option = {	#An unbelieveable view!
+		name = santos.702.g
+		default_option = yes
+
+		small_santos_ballooning_research_effect = yes
+	}
+}
+
+#Santos 703: First flight of a steerable airship
+santos.703 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = santos.703.t
+
+	desc = santos.703.d
+
+	flavor = santos.703.f
+
+	duration = 2
+
+	event_image = {
+		texture = "gfx/event_pictures/santos_pictures/santos_giffard_dirigible.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_ballooning.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	fire_only_once_globally = yes
+
+	trigger = {
+		has_technology_researched = atmospheric_engine
+		has_technology_researched = curtiss_montgolfier_balloon_tech
+	}
+
+	immediate = {
+		var:tesla_engineer_var = {
+			set_variable = {
+				name = tesla_engineer_achievements_steerable_airship_project_var
+				value = flag:tesla_engineer_achievements_steerable_airship_project_loc
+			}
+		}
+	}
+
+	option = {	#Maybe soon those steerable balloons will conquer the skies!
+		name = santos.703.g
+		default_option = yes
+		mechanical_engineer_experience_gain_effect = { AMOUNT = 25 }
+		medium_santos_ballooning_research_effect = yes
 	}
 }

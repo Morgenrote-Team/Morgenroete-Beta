@@ -19,6 +19,7 @@ Morgenröte – Dawn of Flavor (모르겐뢰테 - 정취의 여명)는 빅토리
     [*]공학
     [*]화학
     [*]천문학
+    [*]물리학
     [*]지질학
     [*]고생물학
     [*]자연사
@@ -42,7 +43,7 @@ Morgenröte – Dawn of Flavor (모르겐뢰테 - 정취의 여명)는 빅토리
 
 [img]https://i.imgur.com/tn44uPS.png[/img]
 [h1] 버전 [/h1]
-현재 최신 버전은 2.8.3 "Mitsopoulos"입니다. Morgenröte는 버전 1.13에 최적화되어 있으며 버전 1.7까지 연계됩니다.
+현재 최신 버전은 2.9.1 "Piccard"입니다. Morgenröte는 버전 1.15에 최적화되어 있으며 버전 1.7까지 연계됩니다.
 
 [img]https://i.imgur.com/SnU12Jf.png[/img]
 [h1] 크리에이터 안내 [/h1]
@@ -53,14 +54,14 @@ Morgenröte에 내장된 음악은 유럽에서 퍼블릭 도메인으로 저작
 아래의 번역은 이미 모드에 함께 들어가기 때문에 따로 다운로드할 필요는 없습니다. 번역 작업에 도움을 주신다면 언제든 환영하겠습니다.
 
 [b]브라질 포르투갈어:[/b]
-73% 완료
+64% 완료
 https://paratranz.cn/projects/15095
 도움을 주신 분: rifa-456, koyomim
 
 [b]프랑스어:[/b]
-70% 완료
+81% 완료
 https://paratranz.cn/projects/15098
-도움을 주신 분: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton), bneuder
+도움을 주신 분: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton), bneuder
 
 [b]독일어:[/b]
 100% 완료
@@ -68,17 +69,17 @@ https://paratranz.cn/projects/15094
 도움을 주신 분: kindum553, Speckschicht, Cr41gy, Temp3r-79, OttovonBismarckderErste
 
 [b]일본어:[/b]
-17% 완료
+20% 완료
 https://paratranz.cn/projects/15115
 도움을 주신 분: Nostromo, henriot (Henriot), flowlanss, yukinon-o7 (さとうささら(yukinon)), sonobe5963, dokusai226
 
 [b]한국어:[/b]
-91% 완료
+95% 완료
 https://paratranz.cn/projects/15116
 도움을 주신 분: hangukhistory3-lgtm (Hansto), MOLRAYO (이슬람 [Islamic]), sanguisetcinis (Sujo), U1ster (Yuster)
 
 [b]폴란드어:[/b]
-64% 완료
+100% 완료
 https://paratranz.cn/projects/15118
 도움을 주신 분: Edfit99 (Edfit), ArmagedonYT, Anscylla, W0lsZcZ4n (W0lsZcZ@n), GeneralPaczek, PiotrPilip, maisik177, saperstoer
 
@@ -93,12 +94,12 @@ https://paratranz.cn/projects/15113
 도움을 주신 분: this team: https://paratranz.cn/projects/5488, nicocorey (Ford), 9Milk (牛奶大魔王), nyr102498 (伊恩), zjm200410 (MOJUN)
 
 [b]스페인어:[/b]
-65% 완료
+50% 완료
 https://paratranz.cn/projects/15114
 도움을 주신 분: tremblejj, melufacharlo-cmyk, D4nn3rion (Dannerion), VWM26, Drascend, Nickbonham22
 
 [b]튀르키예어:[/b]
-100% 완료
+85% 완료
 https://paratranz.cn/projects/15153
 도움을 주신 분: aek.aykut1, t2lha
 

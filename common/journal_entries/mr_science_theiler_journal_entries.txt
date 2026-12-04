@@ -203,17 +203,11 @@ je_theiler_microorganism_research = {
 	on_monthly_pulse = {
 		effect = {
 			#Adds microorganismss each month
-			if = {
-				limit = {
-					theiler_has_active_biologist_no_tooltip_trigger = yes
-				}
-
-				theiler_add_x_microorganisms_effect = { AMOUNT = theiler_microorganisms_research_monthly_microorganisms_value }
-				#Estimated yield
-				set_variable = {
-					name = theiler_estimated_microorganisms_on_microorganisms_research_var
-					value = theiler_microorganisms_research_monthly_microorganisms_value
-				}
+			theiler_add_x_microorganisms_effect = { AMOUNT = theiler_microorganisms_research_monthly_microorganisms_value }
+			#Estimated yield
+			set_variable = {
+				name = theiler_estimated_microorganisms_on_microorganisms_research_var
+				value = theiler_microorganisms_research_monthly_microorganisms_value
 			}
 			#Keeps track of time spent with microorganism research
 			theiler_add_x_months_microorganism_research_effect = { AMOUNT = 1 }
@@ -368,6 +362,47 @@ je_theiler_grafting = {
 	weight = 10
 }
 
+#Cavendish
+je_theiler_cavendish = {
+	icon = "gfx/interface/icons/invention_icons/theiler_microbiology_tech.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	group = je_group_theiler_biology
+
+	scripted_progress_bar = theiler_biologist_pesticides_project_progress_bar
+
+	#Completion
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_standard_completion_conclusion_desc
+		color = "gold_positive"
+
+		trigger = {
+			theiler_has_biologist = yes
+			custom_tooltip = {
+				text = theiler_biologist_pesticides_project_progress_bar_at_full_tt
+				je:je_theiler_cavendish = {
+					"scripted_bar_progress(theiler_biologist_pesticides_project_progress_bar)" >= 18
+				}
+			}
+		}
+
+		effect = {
+			trigger_event = {
+				id = theiler.82
+			}
+			theiler_set_biologist_unbusy_effect = yes
+			theiler_remove_active_variables_effect = yes
+		}
+	}
+
+	weight = 10
+}
+
 #Pesticide Development
 je_theiler_pesticide_development = {
 	icon = "gfx/interface/icons/invention_icons/theiler_microbiology_tech.dds"
@@ -503,6 +538,7 @@ je_theiler_pest_control = {
 			has_variable = theiler_grape_phylloxera_prevention_var
 			has_variable = theiler_potato_beetle_prevention_var
 			has_variable = theiler_tea_mosquito_prevention_var
+			has_variable = theiler_panama_disease_prevention_var
 		}
 	}
 
@@ -547,6 +583,14 @@ je_theiler_pest_control = {
 				any_scope_state = {
 					state_region = {
 						has_harvest_condition = theiler_grape_phylloxera_condition
+					}
+				}
+			}
+			AND = {
+				has_variable = theiler_panama_disease_prevention_var
+				any_scope_state = {
+					state_region = {
+						has_harvest_condition = theiler_panama_disease_condition
 					}
 				}
 			}
@@ -673,6 +717,26 @@ je_theiler_pest_control = {
 			}
 			if = {
 				limit = {
+					has_variable = theiler_panama_disease_prevention_var
+					any_scope_state = {
+						state_region = {
+							has_harvest_condition = theiler_panama_disease_condition
+						}
+					}
+				}
+				random_scope_state = {
+					limit = {
+						state_region = {
+							has_harvest_condition = theiler_panama_disease_condition
+						}
+					}
+					state_region = {
+						finish_harvest_condition = theiler_panama_disease_condition
+					}
+				}
+			}
+			if = {
+				limit = {
 					has_variable = theiler_potato_beetle_prevention_var
 					market.mg:lead = {
 						market_goods_has_goods_shortage = no
@@ -792,27 +856,8 @@ je_theiler_cholera_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_cholera_pathogen_progress_bar
 	scripted_progress_bar = theiler_easy_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_cholera_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -839,12 +884,12 @@ je_theiler_cholera_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_cholera_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_easy_disease_project_progress_bar)" >= 15
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_cholera_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_easy_disease_project_progress_bar
 						value = -15
@@ -879,9 +924,8 @@ je_theiler_cholera_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_cholera_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_cholera_pathogen_clues_var
+				var:theiler_cholera_pathogen_clues_var >= 6
 			}
 		}
 
@@ -931,27 +975,8 @@ je_theiler_tuberculosis_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_tuberculosis_pathogen_progress_bar
 	scripted_progress_bar = theiler_easy_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_tuberculosis_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -978,12 +1003,12 @@ je_theiler_tuberculosis_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_tuberculosis_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_easy_disease_project_progress_bar)" >= 15
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_tuberculosis_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_easy_disease_project_progress_bar
 						value = -15
@@ -1018,9 +1043,8 @@ je_theiler_tuberculosis_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_tuberculosis_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_tuberculosis_pathogen_clues_var
+				var:theiler_tuberculosis_pathogen_clues_var >= 6
 			}
 		}
 
@@ -1070,27 +1094,8 @@ je_theiler_smallpox_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_smallpox_pathogen_progress_bar
 	scripted_progress_bar = theiler_medium_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_smallpox_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -1117,12 +1122,12 @@ je_theiler_smallpox_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_smallpox_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_medium_disease_project_progress_bar)" >= 30
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_smallpox_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_medium_disease_project_progress_bar
 						value = -30
@@ -1157,9 +1162,8 @@ je_theiler_smallpox_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_smallpox_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_smallpox_pathogen_clues_var
+				var:theiler_smallpox_pathogen_clues_var >= 6
 			}
 		}
 
@@ -1209,27 +1213,8 @@ je_theiler_typhus_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_typhus_pathogen_progress_bar
 	scripted_progress_bar = theiler_medium_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_typhus_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -1256,12 +1241,12 @@ je_theiler_typhus_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_typhus_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_medium_disease_project_progress_bar)" >= 30
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_typhus_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_medium_disease_project_progress_bar
 						value = -30
@@ -1296,9 +1281,8 @@ je_theiler_typhus_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_typhus_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_typhus_pathogen_clues_var
+				var:theiler_typhus_pathogen_clues_var >= 6
 			}
 		}
 
@@ -1342,32 +1326,13 @@ je_theiler_yellow_fever_pathogen = {
 
 	group = je_group_theiler_biology
 
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_yellow_fever_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
-
 	widget = {
 		gui = "gui/journal_entry_widgets/mr_character_je_widgets.gui"
 		name = "widget_mr_theiler_pathogen_je"
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_yellow_fever_pathogen_progress_bar
 	scripted_progress_bar = theiler_easy_disease_project_progress_bar
 
 	scaling_modifiers_while_active = {
@@ -1395,12 +1360,12 @@ je_theiler_yellow_fever_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_yellow_fever_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_easy_disease_project_progress_bar)" >= 15
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_yellow_fever_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_easy_disease_project_progress_bar
 						value = -15
@@ -1435,9 +1400,8 @@ je_theiler_yellow_fever_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_yellow_fever_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_yellow_fever_pathogen_clues_var
+				var:theiler_yellow_fever_pathogen_clues_var >= 6
 			}
 		}
 
@@ -1487,27 +1451,8 @@ je_theiler_measles_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_measles_pathogen_progress_bar
 	scripted_progress_bar = theiler_difficult_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_measles_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -1534,12 +1479,12 @@ je_theiler_measles_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_measles_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_difficult_disease_project_progress_bar)" >= 60
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_measles_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_difficult_disease_project_progress_bar
 						value = -60
@@ -1574,9 +1519,8 @@ je_theiler_measles_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_measles_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_measles_pathogen_clues_var
+				var:theiler_measles_pathogen_clues_var >= 6
 			}
 		}
 
@@ -1626,27 +1570,8 @@ je_theiler_scarlet_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_scarlet_pathogen_progress_bar
 	scripted_progress_bar = theiler_easy_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_scarlet_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -1673,12 +1598,12 @@ je_theiler_scarlet_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_scarlet_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_easy_disease_project_progress_bar)" >= 15
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_scarlet_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_easy_disease_project_progress_bar
 						value = -15
@@ -1713,9 +1638,8 @@ je_theiler_scarlet_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_scarlet_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_scarlet_pathogen_clues_var
+				var:theiler_scarlet_pathogen_clues_var >= 6
 			}
 		}
 
@@ -1765,27 +1689,8 @@ je_theiler_plague_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_plague_pathogen_progress_bar
 	scripted_progress_bar = theiler_medium_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_plague_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -1812,12 +1717,12 @@ je_theiler_plague_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_plague_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_medium_disease_project_progress_bar)" >= 30
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_plague_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_medium_disease_project_progress_bar
 						value = -30
@@ -1852,9 +1757,8 @@ je_theiler_plague_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_plague_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_plague_pathogen_clues_var
+				var:theiler_plague_pathogen_clues_var >= 6
 			}
 		}
 
@@ -1904,27 +1808,8 @@ je_theiler_diphteria_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_diphteria_pathogen_progress_bar
 	scripted_progress_bar = theiler_easy_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_diphteria_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -1951,12 +1836,12 @@ je_theiler_diphteria_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_diphteria_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_easy_disease_project_progress_bar)" >= 15
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_diphteria_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_easy_disease_project_progress_bar
 						value = -15
@@ -1991,9 +1876,8 @@ je_theiler_diphteria_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_diphteria_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_diphteria_pathogen_clues_var
+				var:theiler_diphteria_pathogen_clues_var >= 6
 			}
 		}
 
@@ -2043,27 +1927,8 @@ je_theiler_polio_pathogen = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_polio_pathogen_progress_bar
 	scripted_progress_bar = theiler_difficult_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_polio_pathogen_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 6
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_pathogen_research_cost_modifier
@@ -2090,12 +1955,12 @@ je_theiler_polio_pathogen = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_polio_pathogen = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_difficult_disease_project_progress_bar)" >= 60
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_polio_pathogen = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_difficult_disease_project_progress_bar
 						value = -60
@@ -2130,9 +1995,8 @@ je_theiler_polio_pathogen = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_polio_pathogen_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_polio_pathogen_clues_var
+				var:theiler_polio_pathogen_clues_var >= 6
 			}
 		}
 
@@ -2186,27 +2050,8 @@ je_theiler_cholera_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_cholera_vaccine_progress_bar
 	scripted_progress_bar = theiler_easy_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_cholera_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -2233,12 +2078,12 @@ je_theiler_cholera_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_cholera_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_easy_disease_project_progress_bar)" >= 15
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_cholera_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_easy_disease_project_progress_bar
 						value = -15
@@ -2273,9 +2118,8 @@ je_theiler_cholera_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_cholera_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_cholera_vaccine_clues_var
+				var:theiler_cholera_vaccine_clues_var >= 10
 			}
 		}
 
@@ -2325,27 +2169,8 @@ je_theiler_tuberculosis_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_tuberculosis_vaccine_progress_bar
 	scripted_progress_bar = theiler_medium_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_tuberculosis_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -2372,12 +2197,12 @@ je_theiler_tuberculosis_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_tuberculosis_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_medium_disease_project_progress_bar)" >= 30
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_tuberculosis_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_medium_disease_project_progress_bar
 						value = -30
@@ -2412,9 +2237,8 @@ je_theiler_tuberculosis_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_tuberculosis_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_tuberculosis_vaccine_clues_var
+				var:theiler_tuberculosis_vaccine_clues_var >= 10
 			}
 		}
 
@@ -2464,27 +2288,8 @@ je_theiler_smallpox_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_smallpox_vaccine_progress_bar
 	scripted_progress_bar = theiler_easy_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_smallpox_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -2511,12 +2316,12 @@ je_theiler_smallpox_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_smallpox_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_medium_disease_project_progress_bar)" >= 15
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_smallpox_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_easy_disease_project_progress_bar
 						value = -15
@@ -2551,9 +2356,8 @@ je_theiler_smallpox_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_smallpox_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_smallpox_vaccine_clues_var
+				var:theiler_smallpox_vaccine_clues_var >= 10
 			}
 		}
 
@@ -2603,27 +2407,8 @@ je_theiler_typhus_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_typhus_vaccine_progress_bar
 	scripted_progress_bar = theiler_difficult_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_typhus_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -2650,12 +2435,12 @@ je_theiler_typhus_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_typhus_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_difficult_disease_project_progress_bar)" >= 60
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_typhus_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_difficult_disease_project_progress_bar
 						value = -60
@@ -2690,9 +2475,8 @@ je_theiler_typhus_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_typhus_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_typhus_vaccine_clues_var
+				var:theiler_typhus_vaccine_clues_var >= 10
 			}
 		}
 
@@ -2742,27 +2526,8 @@ je_theiler_yellow_fever_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_yellow_fever_vaccine_progress_bar
 	scripted_progress_bar = theiler_medium_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_yellow_fever_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -2789,12 +2554,12 @@ je_theiler_yellow_fever_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_yellow_fever_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_medium_disease_project_progress_bar)" >= 30
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_yellow_fever_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_medium_disease_project_progress_bar
 						value = -30
@@ -2829,9 +2594,8 @@ je_theiler_yellow_fever_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_yellow_fever_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_yellow_fever_vaccine_clues_var
+				var:theiler_yellow_fever_vaccine_clues_var >= 10
 			}
 		}
 
@@ -2881,27 +2645,8 @@ je_theiler_measles_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_measles_vaccine_progress_bar
 	scripted_progress_bar = theiler_difficult_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_measles_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -2928,12 +2673,12 @@ je_theiler_measles_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_measles_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_difficult_disease_project_progress_bar)" >= 60
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_measles_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_difficult_disease_project_progress_bar
 						value = -60
@@ -2968,9 +2713,8 @@ je_theiler_measles_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_measles_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_measles_vaccine_clues_var
+				var:theiler_measles_vaccine_clues_var >= 10
 			}
 		}
 
@@ -3020,27 +2764,8 @@ je_theiler_scarlet_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_scarlet_vaccine_progress_bar
 	scripted_progress_bar = theiler_difficult_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_scarlet_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -3067,12 +2792,12 @@ je_theiler_scarlet_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_scarlet_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_difficult_disease_project_progress_bar)" >= 60
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_scarlet_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_difficult_disease_project_progress_bar
 						value = -60
@@ -3107,9 +2832,8 @@ je_theiler_scarlet_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_scarlet_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_scarlet_vaccine_clues_var
+				var:theiler_scarlet_vaccine_clues_var >= 10
 			}
 		}
 
@@ -3159,27 +2883,8 @@ je_theiler_plague_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_plague_vaccine_progress_bar
 	scripted_progress_bar = theiler_easy_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_plague_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -3206,12 +2911,12 @@ je_theiler_plague_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_plague_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_easy_disease_project_progress_bar)" >= 15
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_plague_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_easy_disease_project_progress_bar
 						value = -15
@@ -3246,9 +2951,8 @@ je_theiler_plague_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_plague_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_plague_vaccine_clues_var
+				var:theiler_plague_vaccine_clues_var >= 10
 			}
 		}
 
@@ -3298,32 +3002,8 @@ je_theiler_diphteria_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_diphteria_vaccine_progress_bar
 	scripted_progress_bar = theiler_medium_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_diphteria_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
-
-	scaling_modifiers_while_active = {
-		modifier = theiler_vaccine_research_cost_modifier
-		value = mr_local_project_cost_small_value
-	}
 
 	immediate = {
 		mr_journal_entry_set_variable_character_for_widget_effect = { CHARACTER_VARIABLE = theiler_biologist_var JOURNAL_ENTRY_SCOPE = scope:journal_entry }
@@ -3345,12 +3025,12 @@ je_theiler_diphteria_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_diphteria_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_medium_disease_project_progress_bar)" >= 30
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_diphteria_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_medium_disease_project_progress_bar
 						value = -30
@@ -3385,9 +3065,8 @@ je_theiler_diphteria_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_diphteria_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_diphteria_vaccine_clues_var
+				var:theiler_diphteria_vaccine_clues_var >= 10
 			}
 		}
 
@@ -3437,27 +3116,8 @@ je_theiler_polio_vaccine = {
 		container = "custom_widget_container_je_icon"
 	}
 
+	scripted_progress_bar = theiler_biologist_polio_vaccine_progress_bar
 	scripted_progress_bar = theiler_difficult_disease_project_progress_bar
-
-	current_value = {
-		if = {
-			limit = {
-				scope:journal_entry = {
-					goal_value = 0
-				}
-			}
-			value = 0
-		}
-		else = {
-			value = var:theiler_polio_vaccine_clues_var
-		}
-	}
-
-	goal_add_value = {
-		value = 10
-	}
-
-	progressbar = yes
 
 	scaling_modifiers_while_active = {
 		modifier = theiler_vaccine_research_cost_modifier
@@ -3484,12 +3144,12 @@ je_theiler_polio_vaccine = {
 			if = {
 				#If the Progress reaches the cost, a clue will be added
 				limit = {
-					je:je_theiler_polio_vaccine = {
+					scope:journal_entry = {
 						"scripted_bar_progress(theiler_difficult_disease_project_progress_bar)" >= 60
 					}
 				}
 				#The cost will be subtracted from the current progress
-				je:je_theiler_polio_vaccine = {
+				scope:journal_entry = {
 					add_progress = {
 						name = theiler_difficult_disease_project_progress_bar
 						value = -60
@@ -3524,9 +3184,8 @@ je_theiler_polio_vaccine = {
 		trigger = {
 			custom_tooltip = {
 				text = je_theiler_polio_vaccine_success
-				scope:journal_entry = {
-					is_goal_complete = yes
-				}
+				has_variable = theiler_polio_vaccine_clues_var
+				var:theiler_polio_vaccine_clues_var >= 10
 			}
 		}
 
@@ -3573,6 +3232,24 @@ je_theiler_medicinal_plant_strychnine = {
 	}
 
 	group = je_group_theiler_biology
+
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_strychnos_nuxvomica
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_strychnos_nuxvomica
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_strychnos_nuxvomica_loc"
+		}
+	}
 
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
@@ -3651,6 +3328,24 @@ je_theiler_medicinal_plant_emetine = {
 
 	group = je_group_theiler_biology
 
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_carapichae_ipecacuanha
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_carapichae_ipecacuanha
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_carapichae_ipecacuanha_loc"
+		}
+	}
+
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
 	scripted_progress_bar = theiler_biologist_medicinal_plant_project_progress_bar
@@ -3727,6 +3422,24 @@ je_theiler_medicinal_plant_atropine = {
 	}
 
 	group = je_group_theiler_biology
+
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_atropa_belladonna
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_atropa_belladonna
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_atropa_belladonna_loc"
+		}
+	}
 
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
@@ -3805,6 +3518,24 @@ je_theiler_medicinal_plant_aloin = {
 
 	group = je_group_theiler_biology
 
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_aloe_vera
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_aloe_vera
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_aloe_vera_loc"
+		}
+	}
+
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
 	scripted_progress_bar = theiler_biologist_medicinal_plant_project_progress_bar
@@ -3881,6 +3612,24 @@ je_theiler_medicinal_plant_digitoxin = {
 	}
 
 	group = je_group_theiler_biology
+
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_digitalis_purpurea
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_digitalis_purpurea
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_digitalis_purpurea_loc"
+		}
+	}
 
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
@@ -3959,6 +3708,24 @@ je_theiler_medicinal_plant_quinine = {
 
 	group = je_group_theiler_biology
 
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_cinchona_pubescens
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_cinchona_pubescens
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_cinchona_pubescens_loc"
+		}
+	}
+
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
 	scripted_progress_bar = theiler_biologist_medicinal_plant_project_progress_bar
@@ -4035,6 +3802,24 @@ je_theiler_medicinal_plant_thymol = {
 	}
 
 	group = je_group_theiler_biology
+
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_thymus_vulgaris
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_thymus_vulgaris
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_thymus_vulgaris_loc"
+		}
+	}
 
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
@@ -4113,6 +3898,24 @@ je_theiler_medicinal_plant_pilocarpine = {
 
 	group = je_group_theiler_biology
 
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_pilocarpus_pennatifolius
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_pilocarpus_pennatifolius
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_pilocarpus_pennatifolius_loc"
+		}
+	}
+
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
 	scripted_progress_bar = theiler_biologist_medicinal_plant_project_progress_bar
@@ -4190,6 +3993,24 @@ je_theiler_medicinal_plant_ephedrine = {
 
 	group = je_group_theiler_biology
 
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_ephedra_sinica
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_ephedra_sinica
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_ephedra_sinica_loc"
+		}
+	}
+
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar
 	scripted_progress_bar = theiler_biologist_medicinal_plant_project_progress_bar
@@ -4266,6 +4087,24 @@ je_theiler_medicinal_plant_strophantine = {
 	}
 
 	group = je_group_theiler_biology
+
+	map_color = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_strophanthus_gratus
+			}
+			value = theiler_medicinal_herb_green_color
+		}
+	}
+
+	map_tooltip = {
+		if = {
+			limit = {
+				has_state_trait = ito_state_trait_medicinal_plant_strophanthus_gratus
+			}
+			custom_tooltip_no_bullet = "theiler_map_mode_strophanthus_gratus_loc"
+		}
+	}
 
 	scripted_progress_bar = theiler_biologist_medicinal_plant_collection_progress_bar
 	scripted_progress_bar = mendelejew_chemist_medicinal_plant_project_progress_bar

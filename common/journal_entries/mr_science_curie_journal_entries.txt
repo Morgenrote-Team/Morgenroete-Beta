@@ -153,7 +153,7 @@ je_curie_physics_experiment = {
 
 	scripted_progress_bar = curie_physicist_experiment_project_progress_bar
 
-	scripted_button = curie_stop_physicist_project_button
+	scripted_button = curie_stop_physics_experiment_button
 
 	activation_description = {
 		always = yes
@@ -170,7 +170,7 @@ je_curie_physics_experiment = {
 		effect = {
 			if = {
 				limit = {
-					je:je_curie_physics_experiment ?= {
+					scope:journal_entry ?= {
 						NOR = {
 							has_modifier = curie_physicist_experiment_progress_modifier
 							has_modifier = curie_physicist_experiment_accident_modifier
@@ -228,26 +228,6 @@ je_curie_physics_experiment = {
 		}
 	}
 
-	#Invalid
-	outcome = {
-		flags = { hidden invalid_outcome }
-		conclusion_desc = je_standard_failure_conclusion_desc
-		trigger = {
-			custom_tooltip = {
-				text = curie_stop_physicist_project_tt
-				OR = {
-					has_variable = curie_stop_physics_project_var
-					curie_has_physicist_no_tooltip_trigger = no
-				}
-			}
-		}
-
-        effect = {
-			remove_variable = curie_stop_physics_project_var
-			curie_set_physicist_unbusy_effect = yes
-        }
-	}
-
 	#Failure
 	outcome = {
 		header = je_standard_failure_header
@@ -268,6 +248,36 @@ je_curie_physics_experiment = {
 			trigger_event = { id = curie.404 }
 			curie_set_physicist_unbusy_effect = yes
         }
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			curie_has_physicist_trigger = no
+		}
+
+        effect = {
+			curie_set_physicist_unbusy_effect = yes
+        }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			curie_set_physicist_unbusy_effect = yes
+		}
 	}
 
 	weight = 30
@@ -362,16 +372,20 @@ je_curie_formula_discovery = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
-			custom_tooltip = {
-				text = je_physicist_dies_tt
-				NOT = {
-					has_variable = curie_physicist_var
+			OR = {
+				NOT = { has_variable = curie_searched_variable }
+				custom_tooltip = {
+					text = je_physicist_dies_tt
+					NOT = {
+						has_variable = curie_physicist_var
+					}
 				}
 			}
 		}
 
         effect = {
 			remove_variable = curie_searched_variable
+			curie_set_physicist_unbusy_effect = yes
         }
 	}
 
@@ -389,9 +403,6 @@ je_curie_formula_discovery = {
 					variable = curie_formulas_global_list
 					var:curie_formula_number_var ?= root.var:curie_searched_variable
 					has_variable = curie_formula_discovered_var
-				}
-				scope:target = {
-					NOT = { has_variable = curie_formula_discovered_var }
 				}
 			}
 		}
@@ -411,7 +422,7 @@ je_curie_improve_mathematics_project = {
 
 	scripted_progress_bar = curie_physicist_improve_mathematics_project_progress_bar
 
-	scripted_button = curie_stop_physicist_project_button
+	scripted_button = curie_stop_improve_mathematics_project_button
 	scripted_button = je_curie_improve_mathematics_project_change_list_button
 
 	activation_description = {
@@ -481,7 +492,6 @@ je_curie_improve_mathematics_project = {
 		}
 
 		effect = {
-			remove_variable = curie_stop_physics_project_var
 			clear_variable_list = curie_improve_mathematics_buildings_chosen_variable_list
 
 			curie_set_physicist_unbusy_effect = yes
@@ -503,23 +513,137 @@ je_curie_improve_mathematics_project = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
-			custom_tooltip = {
-				text = curie_stop_physicist_project_tt
-				OR = {
-					has_variable = curie_stop_physics_project_var
-					curie_has_physicist_no_tooltip_trigger = no
-				}
-			}
+			curie_has_physicist_trigger = no
 		}
 
         effect = {
-			remove_variable = curie_stop_physics_project_var
 			clear_variable_list = curie_improve_mathematics_buildings_chosen_variable_list
 			curie_set_physicist_unbusy_effect = yes
         }
 	}
 
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			clear_variable_list = curie_improve_mathematics_buildings_chosen_variable_list
+			curie_set_physicist_unbusy_effect = yes
+		}
+	}
+
 	weight = 30
+}
+
+###Decision Problem###
+je_curie_decision_problem = {
+	icon = "gfx/interface/icons/event_icons/event_mathematics.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	group = je_group_curie_physics
+
+	scripted_progress_bar = curie_physicist_decision_problem_progress_bar
+
+	scripted_button = curie_stop_decision_problem_button
+
+	on_monthly_pulse = {
+		random_events = {
+			700 = 0
+
+			#10 = mendelejew.211 #Mendelejew 211: A new Laboratory
+			#10 = mendelejew.212 #Mendelejew 212: Unknown Chemical Compound
+			#10 = mendelejew.213 #Mendelejew 213: Chemical Assistant
+			#10 = mendelejew.214 #Mendelejew 214: Bad samples
+			#10 = mendelejew.215 #Mendelejew 215: GEOLOGIST helps
+
+			#20 = mendelejew.401 #Mendelejew 401: A Chemical Experiment
+		}
+	}
+
+	#Completion
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_standard_completion_conclusion_desc
+		color = "gold_positive"
+
+		trigger = {
+			custom_tooltip = {
+				text = je_curie_decision_problem_progress_complete_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(curie_physicist_decision_problem_progress_bar)" >= 100
+				}
+			}
+		}
+
+		effect = {
+			trigger_event = { id = curie.311 }
+			curie_set_physicist_unbusy_effect = yes
+		}
+	}
+
+	#Failure
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		conclusion_desc = je_standard_failure_conclusion_desc
+		color = "blue_negative"
+
+		trigger = {
+			custom_tooltip = {
+				text = je_curie_decision_problem_failed_tt
+				has_global_variable = curie_turing_machine_global_var
+			}
+		}
+
+        effect = {
+			trigger_event = { id = curie.313 }
+			curie_set_physicist_unbusy_effect = yes
+        }
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			curie_has_physicist_trigger = no
+		}
+
+        effect = {
+			curie_set_physicist_unbusy_effect = yes
+        }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			curie_set_physicist_unbusy_effect = yes
+		}
+	}
+
+	weight = 50
 }
 
 ########################################################################
@@ -697,7 +821,7 @@ je_curie_meteorological_observation = {
 je_curie_weather_station_expansion = {
 	icon = "gfx/interface/icons/event_icons/event_meteorology.dds"
 
-	scripted_button = curie_stop_physicist_project_button
+	scripted_button = curie_stop_weather_station_expansion_button
 
 	activation_description = {
 		always = yes
@@ -710,20 +834,6 @@ je_curie_weather_station_expansion = {
 	scaling_modifiers_while_active = {
 		modifier = curie_weather_station_expansion_cost_modifier
 		value = mr_local_project_cost_very_small_value
-	}
-
-	on_monthly_pulse = {
-		random_events = {
-			700 = 0
-
-			#10 = mendelejew.211 #Mendelejew 211: A new Laboratory
-			#10 = mendelejew.212 #Mendelejew 212: Unknown Chemical Compound
-			#10 = mendelejew.213 #Mendelejew 213: Chemical Assistant
-			#10 = mendelejew.214 #Mendelejew 214: Bad samples
-			#10 = mendelejew.215 #Mendelejew 215: GEOLOGIST helps
-
-			#20 = mendelejew.401 #Mendelejew 401: A Chemical Experiment
-		}
 	}
 
 	#Completion
@@ -753,19 +863,29 @@ je_curie_weather_station_expansion = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
-			custom_tooltip = {
-				text = curie_stop_physicist_project_tt
-				OR = {
-					has_variable = curie_stop_physics_project_var
-					curie_has_physicist_no_tooltip_trigger = no
-				}
-			}
+			curie_has_physicist_trigger = no
 		}
 
         effect = {
-			remove_variable = curie_stop_physics_project_var
 			curie_set_physicist_unbusy_effect = yes
         }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			curie_set_physicist_unbusy_effect = yes
+		}
 	}
 
 	weight = 50
@@ -777,7 +897,7 @@ je_curie_improve_meteorology_project = {
 
 	scripted_progress_bar = curie_physicist_improve_meteorology_project_progress_bar
 
-	scripted_button = curie_stop_physicist_project_button
+	scripted_button = curie_stop_improve_meteorology_project_button
 	scripted_button = je_curie_improve_meteorology_project_change_list_button
 
 	activation_description = {
@@ -847,7 +967,6 @@ je_curie_improve_meteorology_project = {
 		}
 
 		effect = {
-			remove_variable = curie_stop_physics_project_var
 			clear_variable_list = curie_improve_meteorology_buildings_chosen_variable_list
 
 			curie_set_physicist_unbusy_effect = yes
@@ -869,20 +988,31 @@ je_curie_improve_meteorology_project = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = je_standard_failure_conclusion_desc
 		trigger = {
-			custom_tooltip = {
-				text = curie_stop_physicist_project_tt
-				OR = {
-					has_variable = curie_stop_physics_project_var
-					curie_has_physicist_no_tooltip_trigger = no
-				}
-			}
+			curie_has_physicist_trigger = no
 		}
 
         effect = {
-			remove_variable = curie_stop_physics_project_var
-			clear_variable_list = curie_improve_meteorology_buildings_chosen_variable_list
 			curie_set_physicist_unbusy_effect = yes
+			clear_variable_list = curie_improve_meteorology_buildings_chosen_variable_list
         }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			curie_set_physicist_unbusy_effect = yes
+			clear_variable_list = curie_improve_meteorology_buildings_chosen_variable_list
+		}
 	}
 
 	weight = 30
@@ -892,7 +1022,7 @@ je_curie_improve_meteorology_project = {
 je_curie_agricultural_weather_service = {
 	icon = "gfx/interface/icons/event_icons/event_meteorology.dds"
 
-	scripted_button = curie_stop_physicist_project_button
+	scripted_button = curie_stop_agricultural_weather_service_button
 
 	activation_description = {
 		always = yes
@@ -905,33 +1035,13 @@ je_curie_agricultural_weather_service = {
 		value = curie_agricultural_weather_service_value #Multiplies with the experience value
 	}
 
-	#Invalid
-	outcome = {
-		flags = { hidden invalid_outcome }
-		conclusion_desc = je_standard_failure_conclusion_desc
-		trigger = {
-			custom_tooltip = {
-				text = curie_stop_physicist_project_tt
-				OR = {
-					has_variable = curie_stop_physics_project_var
-					curie_has_physicist_no_tooltip_trigger = no
-				}
-			}
-		}
-
-        effect = {
-			remove_variable = curie_stop_physics_project_var
-        }
-	}
-
 	#Timeout
 	outcome = {
-		header = TODO_add_header
-		effect_header = TODO_effect_header
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
 		flags = { timeout }
-		conclusion_desc = TODO_add_conclusion_desc
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
-			remove_variable = curie_stop_physics_project_var
 			meteorological_physicist_experience_gain_effect = { AMOUNT = 10 }
 			curie_add_x_physical_data_effect = { AMOUNT = 5 }
 			add_modifier = {
@@ -940,6 +1050,36 @@ je_curie_agricultural_weather_service = {
 			}
 			curie_set_physicist_unbusy_effect = yes
 			trigger_event = { id = curie.501 }
+		}
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			curie_has_physicist_trigger = no
+		}
+
+        effect = {
+			curie_set_physicist_unbusy_effect = yes
+        }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			curie_set_physicist_unbusy_effect = yes
 		}
 	}
 
@@ -952,7 +1092,7 @@ je_curie_agricultural_weather_service = {
 je_curie_marine_weather_service = {
 	icon = "gfx/interface/icons/event_icons/event_meteorology.dds"
 
-	scripted_button = curie_stop_physicist_project_button
+	scripted_button = curie_stop_marine_weather_service_button
 
 	activation_description = {
 		always = yes
@@ -965,33 +1105,13 @@ je_curie_marine_weather_service = {
 		value = curie_agricultural_weather_service_value #Multiplies with the experience value
 	}
 
-	#Invalid
-	outcome = {
-		flags = { hidden invalid_outcome }
-		conclusion_desc = je_standard_failure_conclusion_desc
-		trigger = {
-			custom_tooltip = {
-				text = curie_stop_physicist_project_tt
-				OR = {
-					has_variable = curie_stop_physics_project_var
-					curie_has_physicist_no_tooltip_trigger = no
-				}
-			}
-		}
-
-        effect = {
-			remove_variable = curie_stop_physics_project_var
-        }
-	}
-
 	#Timeout
 	outcome = {
-		header = TODO_add_header
-		effect_header = TODO_effect_header
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
 		flags = { timeout }
-		conclusion_desc = TODO_add_conclusion_desc
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
 		effect = {
-			remove_variable = curie_stop_physics_project_var
 			meteorological_physicist_experience_gain_effect = { AMOUNT = 10 }
 			curie_add_x_physical_data_effect = { AMOUNT = 5 }
 			add_modifier = {
@@ -1003,7 +1123,110 @@ je_curie_marine_weather_service = {
 		}
 	}
 
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			curie_has_physicist_trigger = no
+		}
+
+        effect = {
+			curie_set_physicist_unbusy_effect = yes
+        }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			curie_set_physicist_unbusy_effect = yes
+		}
+	}
+
 	timeout = 1095
+
+	weight = 50
+}
+
+###Radiosonde###
+je_curie_radiosonde = {
+	icon = "gfx/interface/icons/event_icons/event_meteorology.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	group = je_group_curie_physics
+
+	scripted_progress_bar = curie_physicist_radiosonde_progress_bar
+
+	scripted_button = curie_stop_radiosonde_button
+
+	modifiers_while_active = {
+		curie_physicist_radiosonde_cost_modifier
+	}
+
+	#Completion
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		conclusion_desc = je_standard_completion_conclusion_desc
+		color = "gold_positive"
+
+		trigger = {
+			custom_tooltip = {
+				text = je_curie_radiosonde_progress_complete_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(curie_physicist_radiosonde_progress_bar)" >= 100
+				}
+			}
+		}
+
+		effect = {
+			trigger_event = { id = curie.531 }
+			curie_set_physicist_unbusy_effect = yes
+		}
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			curie_has_physicist_trigger = no
+		}
+
+        effect = {
+			curie_set_physicist_unbusy_effect = yes
+        }
+	}
+
+	#Ended
+	outcome = {
+		header = mr_je_closing_conclusion_header
+		color = "mr_je_color_grey"
+		effect_header = mr_je_on_closing_conclusion_header
+		conclusion_desc = mr_je_standard_closing_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = mr_je_closing_conclusion_trigger_tt
+				always = no
+			}
+		}
+		effect = {
+			curie_set_physicist_unbusy_effect = yes
+		}
+	}
 
 	weight = 50
 }

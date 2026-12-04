@@ -18,6 +18,7 @@
 [*]工程学
 [*]化学
 [*]天文学
+[*]物理学
 [*]地质学
 [*]古生物学
 [*]博物学
@@ -41,7 +42,7 @@
 
 [img]https://i.imgur.com/W7Zvt4d.png[/img]
 [h1]版本说明[/h1]
-　　当前模组版本为 2.8.3 “Mitsopoulos”。兼容游戏 1.13 版本，同时最多兼容至 1.7 版本。
+　　当前模组版本为 2.9.1 “Piccard”。兼容游戏 1.15 版本，同时最多兼容至 1.7 版本。
 
 [img]https://i.imgur.com/Mn078vX.png[/img]
 [h1]创作者须知[/h1]
@@ -51,27 +52,27 @@
 [h1]本地化[/h1]
 　　下述语言翻译已直接内置于本模组中，您无需另外订阅。我们一直非常欢迎大家提供更多的翻译协助！
 
-巴西葡萄牙语：完成度 73%
+巴西葡萄牙语：完成度 64%
 https://paratranz.cn/projects/15095
 特别鸣谢：rifa-456、koyomim
 
-法语：完成度 70%
+法语：完成度 81%
 https://paratranz.cn/projects/15098
-特别鸣谢：Aurcan (Aurélien)、Shamalau12、SirYusblack (Sir Yusbalck)、Luffy0810 (lopotitchaton)、bneuder
+特别鸣谢：Adraxya, Aurcan (Aurélien)、Shamalau12、SirYusblack (Sir Yusbalck)、Luffy0810 (lopotitchaton)、bneuder
 
 德语：完成度 100%
 https://paratranz.cn/projects/15094
 特别鸣谢：kindum553、Speckschicht、Cr41gy、Temp3r-79、OttovonBismarckderErste
 
-日语：完成度 17%
+日语：完成度 20%
 https://paratranz.cn/projects/15115
 特别鸣谢：Nostromo、henriot (Henriot)、flowlanss、yukinon-o7 (さとうささら(yukinon))、sonobe5963、dokusai226
 
-韩语：完成度 91%
+韩语：完成度 95%
 https://paratranz.cn/projects/15116
 特别鸣谢：hangukhistory3-lgtm (Hansto)、MOLRAYO (이슬람 [Islamic])、sanguisetcinis (Sujo)、U1ster (Yuster)
 
-波兰语：完成度 64%
+波兰语：完成度 100%
 https://paratranz.cn/projects/15118
 特别鸣谢：Edfit99 (Edfit)、ArmagedonYT、Anscylla、W0lsZcZ4n (W0lsZcZ@n)、GeneralPaczek、PiotrPilip、maisik177、saperstoer
 
@@ -83,11 +84,11 @@ https://paratranz.cn/projects/15120
 https://paratranz.cn/projects/15113
 特别鸣谢：[url=https://paratranz.cn/projects/5488]牛奶汉化[/url]提供的文本、nicocorey (Ford)、9Milk (牛奶大魔王)、nyr102498 (伊恩)、zjm200410 (MOJUN)
 
-西班牙语：完成度 65%
+西班牙语：完成度 50%
 https://paratranz.cn/projects/15114
 特别鸣谢：tremblejj、melufacharlo-cmyk、D4nn3rion (Dannerion)、VWM26、Drascend、Nickbonham22
 
-土耳其语：完成度 100%
+土耳其语：完成度 85%
 https://paratranz.cn/projects/15153
 特别鸣谢：aek.aykut1、t2lha
 

@@ -241,6 +241,7 @@ kill_composer_effect = {
 	var:elgar_composer_var = {
 		free_character_from_void = no
 	}
+	elgar_remove_all_composer_je_effect = yes
 
 	remove_variable = elgar_composer_var
 	hidden_effect = {
@@ -279,12 +280,13 @@ set_composer_travelling_composer_effect = {
 			text = elgar_set_composer_travelling_composer_tt
 
 			var:elgar_composer_var = {
-				elgar_set_composer_travelling_composer = yes
+				elgar_character_set_composer_travelling_composer_effect = yes
 			}
 
 			remove_variable = elgar_composer_var
 		}
 	}
+	elgar_remove_all_composer_je_effect = yes
 }
 
 # Set new Composer as official Composer
@@ -292,37 +294,37 @@ elgar_set_new_composer_as_composer_effect = {
 	custom_tooltip = {
 		text = elgar_replace_composer_with_new_composer_tt
 
-		if = {
-			limit = {
-				has_variable = elgar_composer_var
-			}
-
-			#Sends the old Painter to the independent Painters
-			var:elgar_composer_var = {
-				elgar_set_composer_travelling_composer = yes
-			}
+		#Sends the old Composer to the travelling Composers
+		var:elgar_composer_var ?= {
+			elgar_character_set_composer_travelling_composer_effect = yes
 		}
+		elgar_remove_all_composer_je_effect = yes
 
 		set_variable = {
 			name = elgar_composer_var
 			value = scope:elgar_new_composer_scope
 		}
 
-		#Removes ongoing projects
-		set_variable = {
-			name = elgar_stopped_composing_remover_var
-			days = 5
-		}
 		if = {
 			limit = { has_modifier = elgar_conductor_exhausted_modifier }
 			remove_modifier = elgar_conductor_exhausted_modifier
+		}
+		var:elgar_composer_var ?= {
+			add_modifier = {
+				name = artists_character_is_official_composer_modifier
+			}
 		}
 
 		remove_variable = elgar_new_composer_var
 
 		#Adds the Default Action
-		add_journal_entry = {
-			type = je_elgar_composer_composing
+		if = {
+			limit = {
+				NOT = { has_journal_entry = je_elgar_composer_composing }
+			}
+			add_journal_entry = {
+				type = je_elgar_composer_composing
+			}
 		}
 	}
 }
@@ -337,8 +339,29 @@ elgar_remove_new_composer_effect = {
 }
 
 #Sets Composer as Travelling composer
-elgar_set_composer_travelling_composer = {
+elgar_character_set_composer_travelling_composer_effect = {
 	remove_modifier = artists_character_is_official_composer_modifier
+
+	set_character_busy_and_immortal = no
+
+	if = {
+		limit = {
+			has_modifier = elgar_conductor_conducts_modifier
+		}
+		remove_modifier = elgar_conductor_conducts_modifier
+	}
+	if = {
+		limit = {
+			has_modifier = elgar_conductor_touring_modifier
+		}
+		remove_modifier = elgar_conductor_touring_modifier
+	}
+	if = {
+		limit = {
+			has_modifier = elgar_conductor_masterpiece_modifier
+		}
+		remove_modifier = elgar_conductor_masterpiece_modifier
+	}
 
 	#Is used to prevent a country from getting that composer immediately afterwards
 	set_variable = {
@@ -370,7 +393,7 @@ set_new_composer_travelling_composer_effect = {
 		text = elgar_set_new_composer_travelling_composer_tt
 
 		scope:elgar_new_composer_scope = {
-			elgar_set_composer_travelling_composer = yes
+			elgar_character_set_composer_travelling_composer_effect = yes
 		}
 
 		remove_variable = elgar_new_composer_var
@@ -1789,7 +1812,7 @@ artists_biennale_winner_effect = {
 		max = 3 #Limits the list to the three top countries
 		check_range_bounds = no #prevents errors
 
-		#This part checks one after another whether the the first, second, etc. ranked countries are saved already.
+		#This part checks one after another whether the first, second, etc. ranked countries are saved already.
 		#Luckily the ordered_country effect iterates through the countries one after another.
 		#So the first country gets saved to the first variable but as that variable now is set,
 		# the second country gets saved to the second variable and so on.

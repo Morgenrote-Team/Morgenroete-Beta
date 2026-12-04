@@ -19,6 +19,7 @@ Morgenröte – Dawn of Flavor ist ein Mod, der die Welt von Victoria 3 um Kultu
     [*]Ingenieurswesen
     [*]Chemie
     [*]Astronomie
+    [*]Physik
     [*]Geologie
     [*]Paläontologie
     [*]Naturgeschichte
@@ -42,7 +43,7 @@ Obwohl wir versuchen, so wenige Vanilla-Dateien wie möglich zu verändern, müs
 
 [img]https://i.imgur.com/BjjffNY.png[/img]
 [h1] Version [/h1]
-Die aktuelle Version ist 2.8.3 „Mitsopoulos“. Morgenröte ist mit Version 1.13 kompatibel und verfügt über verknüpfte Versionen bis einschließlich 1.7.
+Die aktuelle Version ist 2.9.1 „Piccard”. Morgenröte ist mit Version 1.15 kompatibel und verfügt über verknüpfte Versionen bis einschließlich 1.7.
 
 [img]https://i.imgur.com/BECh44a.png[/img]
 [h1] Informationen für Creators [/h1]
@@ -53,14 +54,14 @@ Die von Morgenröte hinzugefügte Musik ist in Europa gemeinfrei. Leider scheine
 Diese Übersetzungen sind bereits in den Mod integriert. Du musst sie nicht herunterladen. Weitere Unterstützung bei der Übersetzung ist jedoch jederzeit willkommen.
 
 [b] Brasilianisches Portugiesisch: [/b]
-73% vollständig
+64% vollständig
 https://paratranz.cn/projects/15095
 Danke: rifa-456 und koyomim
 
 [b] Französisch: [/b]
-70% vollständig
+81% vollständig
 https://paratranz.cn/projects/15098
-Danke: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) und bneuder
+Danke: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) und bneuder
 
 [b] Deutsch: [/b]
 100% vollständig
@@ -68,17 +69,17 @@ https://paratranz.cn/projects/15094
 Danke: kindum553, Speckschicht, Cr41gy, Temp3r-79 und OttovonBismarckderErste
 
 [b] Japanisch: [/b]
-17% vollständig
+20% vollständig
 https://paratranz.cn/projects/15115
 Danke: Nostromo, henriot (Henriot), flowlanss, yukinon-o7 (さとうささら(yukinon)), sonobe5963 und dokusai226
 
 [b] Koreanisch: [/b]
-91% vollständig
+95% vollständig
 https://paratranz.cn/projects/15116
 Danke: hangukhistory3-lgtm (Hansto), MOLRAYO (이슬람 [Islamic]), sanguisetcinis (Sujo) und U1ster (Yuster)
 
 [b] Polnisch: [/b]
-64% vollständig
+100% vollständig
 https://paratranz.cn/projects/15118
 Danke: Edfit99 (Edfit), ArmagedonYT, Anscylla, W0lsZcZ4n (W0lsZcZ@n), GeneralPaczek, PiotrPilip, maisik177 und saperstoer
 
@@ -93,12 +94,12 @@ https://paratranz.cn/projects/15113
 Danke: Dieses Team: https://paratranz.cn/projects/5488, nicocorey (Ford), 9Milk (牛奶大魔王), nyr102498 (伊恩) und zjm200410 (MOJUN)
 
 [b] Spanisch: [/b]
-65% vollständig
+50% vollständig
 https://paratranz.cn/projects/15114
 Danke: tremblejj, melufacharlo-cmyk, D4nn3rion (Dannerion), VWM26, Drascend und Nickbonham22
 
 [b] Türkisch: [/b]
-100% vollständig
+85% vollständig
 https://paratranz.cn/projects/15153
 Danke: aek.aykut1 und t2lha
 

@@ -51,7 +51,7 @@ ai_physics_automation_effect = {
 							limit = {
 								curie_experiment_can_discover_trigger = no #If a Physicist can not do a historical experiment, this has low priority
 							}
-							add = -1000
+							add = -300
 						}
 						if = {
 							limit = {
@@ -59,7 +59,7 @@ ai_physics_automation_effect = {
 									has_trait = cautious
 								}
 							}
-							add = 100
+							add = 25
 						}
 						if = {
 							limit = {
@@ -67,7 +67,15 @@ ai_physics_automation_effect = {
 									has_trait = meticulous
 								}
 							}
-							add = 100
+							add = 25
+						}
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_variable = curie_is_experimental_physicist_var
+								}
+							}
+							add = 200
 						}
 					}
 
@@ -102,6 +110,14 @@ ai_physics_automation_effect = {
 								}
 							}
 							add = 50
+						}
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_variable = curie_is_mathematician_var
+								}
+							}
+							add = 200
 						}
 					}
 
@@ -143,6 +159,42 @@ ai_physics_automation_effect = {
 
 					#Effect
 					curie_physicist_improve_mathematics_effect = yes
+				}
+				### Decision problem ###
+				500 = { #Very High Mathematical Priority
+					#Triggers
+					trigger = {
+						NOT = {
+							has_global_variable = curie_turing_machine_global_var
+						}
+						mr_gui_has_modern_physics_tech_trigger = yes
+						mr_gui_has_analytical_philosophy_tech_trigger = yes
+						var:curie_physical_data_var >= 100
+						global_var:curie_discovered_formulas_global_number_var >= 25
+					}
+
+					#Modifiers / Weighting
+					modifier = {
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_trait = innovative
+								}
+							}
+							add = 100
+						}
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_trait = persistent
+								}
+							}
+							add = 50
+						}
+					}
+
+					#Effect
+					curie_physicist_decision_problem_button_effect = yes
 				}
 			}
 		}
@@ -188,43 +240,39 @@ ai_physics_automation_effect = {
 				500 = { #Highest Meteorological Priority
 					#Triggers
 					trigger = {
-						NOT = {
+						NOR = {
+							has_journal_entry = je_curie_weather_station_expansion
 							any_scope_building = {
 								is_building_type = building_verrier_observatory
 								has_active_production_method = pm_curtiss_modern_weather_station
 							}
 						}
 						trigger_if = {
-							mr_gui_has_meteorology_tech_trigger = yes
-							custom_tooltip = {
-								text = PHYSICIST_HAS_NO_WEATHER_STATION_PM_TT
+							limit = {
 								any_scope_building = {
 									is_building_type = building_verrier_observatory
 									has_active_production_method = pm_curtiss_no_weather_station
 								}
 							}
+							has_technology_researched = curtiss_meteorology_tech
 						}
-						#Upgrade to Weather Station
-						trigger_if = {
-							mr_gui_has_reconnaissance_balloon_tech_trigger = yes
-							custom_tooltip = {
-								text = PHYSICIST_HAS_EARLY_WEATHER_STATION_PM_TT
+						trigger_else_if = {
+							limit = {
 								any_scope_building = {
 									is_building_type = building_verrier_observatory
 									has_active_production_method = pm_curtiss_early_weather_station
 								}
 							}
+							has_technology_researched = curtiss_reconnaissance_balloon_tech
 						}
-						#Upgrade to Modern Weather Station
-						trigger_if = {
-							mr_gui_has_high_altitude_balloon_tech_trigger = yes
-							custom_tooltip = {
-								text = PHYSICIST_HAS_WEATHER_STATION_PM_TT
+						trigger_else_if = {
+							limit = {
 								any_scope_building = {
 									is_building_type = building_verrier_observatory
 									has_active_production_method = pm_curtiss_weather_station
 								}
 							}
+							has_technology_researched = curtiss_high_altitude_balloon_tech
 						}
 					}
 
@@ -255,13 +303,13 @@ ai_physics_automation_effect = {
 				200 = { #Mid Meteorological Priority - Do this, but only after you have done the important stuff
 					#Triggers
 					trigger = {
-						mr_gui_has_meteorology_tech_trigger = yes
+						has_technology_researched = curtiss_meteorology_tech
 						mr_gui_has_electric_telegraph_tech_trigger = yes
 						NOT = {
-							has_journal_entry = je_curie_improve_mathematics_project
+							has_journal_entry = je_curie_improve_meteorology_project
 						}
 						NOT = {
-							has_variable = curie_improve_mathematics_project_building_choser_var
+							has_variable = curie_improve_meteorology_project_building_choser_var
 						}
 						curie_country_has_building_valid_for_meteorology_project_trigger = yes
 					}
@@ -343,6 +391,46 @@ ai_physics_automation_effect = {
 
 					#Effect
 					curie_marine_weather_service_button_effect = yes
+				}
+				### Radiosonde ###
+				500 = { #Very High Meteorological Priority
+					#Triggers
+					trigger = {
+						NOR = {
+							has_modifier = curie_radiosonde_modifier
+							has_modifier = curie_first_radiosonde_modifier
+						}
+						mr_gui_has_high_altitude_balloon_tech_trigger = yes
+						mr_gui_has_radio_tech_trigger = yes
+						var:curie_physical_data_var >= 100
+						any_scope_building = {
+							is_building_type = building_verrier_observatory
+							has_active_production_method = pm_curtiss_modern_weather_station
+						}
+					}
+
+					#Modifiers / Weighting
+					modifier = {
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_trait = engineer
+								}
+							}
+							add = 100
+						}
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_trait = innovative
+								}
+							}
+							add = 50
+						}
+					}
+
+					#Effect
+					curie_physicist_radiosonde_button_effect = yes
 				}
 			}
 		}
