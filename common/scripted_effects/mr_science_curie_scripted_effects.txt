@@ -1360,6 +1360,196 @@ curie_physicist_radiosonde_button_effect = {
 	}
 }
 
+##########################################################################################################
+
+### Rocket Launch ###
+
+#Button Effect
+curie_rocket_launch_button_effect = {
+	var:curie_physicist_var ?= {
+		set_character_busy_and_immortal = yes
+	}
+	add_journal_entry = {
+		type = je_curie_rocket_launch
+	}
+}
+
+#Rocket Launch Effect
+curie_rocket_launch_effect = {
+	#Does the launch succeed?
+	set_variable = {
+		name = curie_rocket_roll_var
+		value = { integer_range = { min = 1 max = 100 } }
+	}
+
+	#Rocket Launch: Failure!
+	if = {
+		limit = { 
+			var:curie_rocket_roll_var < curie_rocket_fail_chance_value 
+		}
+		set_variable = { 
+			name = curie_rocket_last_result_var 
+			value = 0 
+		}
+		set_variable = {
+			name = curie_rocket_last_speed_var
+			value = {
+				integer_range = { min = 5 max = 35 }
+				multiply = curie_rocket_v_max_value
+				divide = 100
+			}
+		}
+		if = {
+			limit = {
+				curie_has_rocket_test_site_trigger = yes
+			}
+			random_list = {
+				19 = {}
+				1 = {
+					trigger_event = {
+						id = curie.703
+					}
+				}
+			}
+		}
+	}
+	#Rocket Launch: Success!
+	rocket_physicist_experience_gain_effect = { AMOUNT = 5 }
+	else = {
+		set_variable = {
+			name = curie_rocket_spread_var
+			value = { integer_range = { min = 0 max = 50 } }
+		}
+		change_variable = {
+			name = curie_rocket_spread_var
+			add = { integer_range = { min = 0 max = 50 } }
+		}
+		set_variable = {
+			name = curie_rocket_last_speed_var
+			value = {
+				value = curie_rocket_v_max_value
+				subtract = curie_rocket_v_min_value
+				multiply = var:curie_rocket_spread_var
+				divide = 100
+				add = curie_rocket_v_min_value
+			}
+		}
+		if = {
+			limit = { var:curie_rocket_spread_var >= 92 }
+			set_variable = { name = curie_rocket_last_result_var value = 2 }
+		}
+		else = {
+			set_variable = { name = curie_rocket_last_result_var value = 1 }
+		}
+	}
+
+	#Altitude from Speed Value
+	set_variable = {
+		name = curie_rocket_last_altitude_var
+		value = curie_rocket_altitude_from_speed_value
+	}
+	set_variable = {
+		name = curie_rocket_last_altitude_m_var
+		value = {
+			value = var:curie_rocket_last_altitude_var
+			multiply = 1000
+			round = yes
+		}
+	}
+
+	#Records
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = curie_rocket_record_altitude_var }
+				var:curie_rocket_last_altitude_var > var:curie_rocket_record_altitude_var
+			}
+		}
+		set_variable = { 
+			name = curie_rocket_record_altitude_var 
+			value = var:curie_rocket_last_altitude_var 
+		}
+		rocket_physicist_experience_gain_effect = { AMOUNT = 15 }
+		post_notification = curie_rocket_altitude_record_broken_notification
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = curie_rocket_record_speed_var }
+				var:curie_rocket_last_speed_var > var:curie_rocket_record_speed_var
+			}
+		}
+		set_variable = { 
+			name = curie_rocket_record_speed_var 
+			value = var:curie_rocket_last_speed_var 
+		}
+		rocket_physicist_experience_gain_effect = { AMOUNT = 15 }
+		post_notification = curie_rocket_speed_record_broken_notification
+	}
+
+	#Supersonic
+	if = {
+		limit = {
+			var:curie_rocket_last_speed_var >= 1235
+			NOT = { has_variable = curie_rocket_reached_supersonic_var }
+		}
+		set_variable = curie_rocket_reached_supersonic_var
+		if = {
+			limit = { 
+				NOT = { 
+					has_global_variable = curie_rocket_first_supersonic_global_var 
+				} 
+			}
+			set_global_variable = { 
+				name = curie_rocket_first_supersonic_global_var 
+				value = ROOT 
+			}
+		}
+		trigger_event = {
+			id = curie.701
+		}
+	}
+
+	#SPACE! (RIP Jim Curry)
+	if = {
+		limit = {
+			var:curie_rocket_last_altitude_var >= 100
+			NOT = { has_variable = curie_rocket_reached_space_var }
+		}
+		set_variable = curie_rocket_reached_space_var
+		if = {
+			limit = { 
+				NOT = { 
+					has_global_variable = curie_rocket_first_in_space_global_var 
+				} 
+			}
+			set_global_variable = { 
+				name = curie_rocket_first_in_space_global_var 
+				value = ROOT 
+			}
+		}
+		trigger_event = {
+			id = curie.702
+		}
+	}
+
+	#Reward
+	set_variable = { 
+		name = curie_rocket_data_reward_var 
+		value = curie_rocket_data_reward_value 
+	}
+	curie_add_x_physical_data_effect = { AMOUNT = var:curie_rocket_data_reward_var }
+	change_variable = { 
+		name = curie_rocket_launch_count_var 
+		add = 1 
+	}
+	set_variable = { 
+		name = curie_rocket_launch_cooldown_var 
+		days = 90 
+	}
+}
+
+
 ##############################
 
 ###Ranking for Physicists###

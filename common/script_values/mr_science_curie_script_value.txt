@@ -254,6 +254,160 @@ curie_agricultural_weather_service_value = {
 	round = yes
 }
 
+########################################################################################################################
+
+### Rocket Values ###
+
+#Minimum Speed
+curie_rocket_v_min_value = {
+	value = 50
+	if = { limit = { has_variable = curie_rocket_tech_amateur_rocketry_var } add = 100 }
+	if = { limit = { has_variable = curie_rocket_tech_supersonic_aerodynamics_var } add = 250 }
+	if = { limit = { has_variable = curie_rocket_tech_regenerative_cooling_var } add = 500 }
+	if = { limit = { has_variable = curie_rocket_tech_turbopump_var } add = 600 }
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_graphite_steel_rudder_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 700
+	}
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_wind_tunnel_testing_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 700
+	}
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_spaceflight_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 700
+	}
+}
+
+#Maximum Speed
+curie_rocket_v_max_value = {
+	value = 250
+	if = { limit = { has_variable = curie_rocket_tech_amateur_rocketry_var } add = 300 }
+	if = { limit = { has_variable = curie_rocket_tech_supersonic_aerodynamics_var } add = 700 }
+	if = { limit = { has_variable = curie_rocket_tech_regenerative_cooling_var } add = 650 }
+	if = { limit = { has_variable = curie_rocket_tech_turbopump_var } add = 900 }
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_graphite_steel_rudder_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 700
+	}
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_wind_tunnel_testing_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 600
+	}
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_spaceflight_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 1400
+	}
+	max = 5500
+}
+
+#Eta (Drag, etc)
+curie_rocket_eff_value = {
+	value = 0.25
+	if = { limit = { has_variable = curie_rocket_tech_amateur_rocketry_var } add = 0.05 }
+	if = { limit = { has_variable = curie_rocket_tech_supersonic_aerodynamics_var } add = 0.05 }
+	if = { limit = { has_variable = curie_rocket_tech_regenerative_cooling_var } add = 0.10 }
+	if = { limit = { has_variable = curie_rocket_tech_turbopump_var } add = 0.15 }
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_graphite_steel_rudder_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 0.10
+	}
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_wind_tunnel_testing_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 0.20
+	}
+	if = {
+		limit = {
+			has_variable = curie_rocket_tech_spaceflight_var
+			curie_has_rocket_test_site_trigger = yes
+		}
+		add = 0.10
+	}
+	max = 1
+}
+
+#Rocket Launch Failure chance
+curie_rocket_fail_chance_value = {
+	value = 80 #Historically, this was a very high value
+	if = { limit = { has_variable = curie_rocket_tech_amateur_rocketry_var } subtract = 5 }
+	if = { limit = { has_variable = curie_rocket_tech_supersonic_aerodynamics_var } subtract = 5 }
+	if = { limit = { has_variable = curie_rocket_tech_regenerative_cooling_var } subtract = 5 }
+	if = { limit = { has_variable = curie_rocket_tech_graphite_steel_rudder_var } subtract = 5 }
+	if = { limit = { has_variable = curie_rocket_tech_wind_tunnel_testing_var } subtract = 5 }
+	if = { limit = { has_variable = curie_rocket_tech_gyroscopic_stabilization_var } subtract = 15 }
+
+	if = { limit = { curie_has_rocket_test_site_trigger = yes } subtract = 5 } #Rocket Test Site is a more professional location to test rockets
+
+	#Glaswolle war ein Faktor, die deutschen Fehlschläge aufgrund von Luftzerlegung von 70% auf 30 Prozent zu verringern -25
+	#Blechmanschette und Mittelzelle behoben Luftzerlegung komplett -10
+
+	#Turbopump makes the Rocket more complex and as such, will result in more errors
+	if = { limit = { has_variable = curie_rocket_tech_turbopump_var } add = 5 }
+
+	#Rocket Analyst is not so much interested in altitude or speed, but the function of a rocket
+	if = { limit = { var:curie_physicist_var ?= { has_trait = curie_rocket_analyst } } subtract = 5 }
+	#Rocket Fanatic likes to get better results/records, less interested in the cost of achieving this
+	if = { limit = { var:curie_physicist_var ?= { has_trait = curie_rocket_fanatic } } add = 5 }
+
+	min = 10
+}
+
+#Speed in KM results in altitude (h = (v/100)^2 * 0.0562 * eta   ->  5.500 km/h with eta 1 = 170 km)
+curie_rocket_altitude_from_speed_value = {
+	value = var:curie_rocket_last_speed_var
+	divide = 100
+	multiply = {
+		value = var:curie_rocket_last_speed_var
+		divide = 100
+	}
+	multiply = 0.0562
+	multiply = curie_rocket_eff_value
+	max = 170
+}
+
+#Rocket Rewards
+curie_rocket_data_reward_value = {
+	value = 1
+	if = {
+		limit = { var:curie_rocket_last_result_var > 0 }
+		add = 2
+		# +1 for every 25 KM
+		add = {
+			value = var:curie_rocket_last_altitude_var
+			divide = 25
+			ceiling = yes
+		}
+	}
+	#Physical Data for Technologies
+	if = { limit = { has_variable = curie_rocket_tech_amateur_rocketry_var } add = 2 }
+}
+
+###############################################################################################################################
+
 #This Script value defines the progress when a physicist searches a new formula
 curie_physicist_character_rating_value = {
 	### Base Value ###
