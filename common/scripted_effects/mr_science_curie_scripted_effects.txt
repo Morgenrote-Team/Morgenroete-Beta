@@ -1387,6 +1387,7 @@ curie_rocket_launch_effect = {
 		limit = { 
 			var:curie_rocket_roll_var < curie_rocket_fail_chance_value 
 		}
+		curie_rocket_launch_log_launch_failure_event_effect = yes
 		set_variable = { 
 			name = curie_rocket_last_result_var 
 			value = 0 
@@ -1414,8 +1415,9 @@ curie_rocket_launch_effect = {
 		}
 	}
 	#Rocket Launch: Success!
-	rocket_physicist_experience_gain_effect = { AMOUNT = 5 }
 	else = {
+		curie_rocket_launch_log_successful_start_event_effect = yes
+		rocket_physicist_experience_gain_effect = { AMOUNT = 5 }
 		set_variable = {
 			name = curie_rocket_spread_var
 			value = { integer_range = { min = 0 max = 50 } }
@@ -1434,13 +1436,6 @@ curie_rocket_launch_effect = {
 				add = curie_rocket_v_min_value
 			}
 		}
-		if = {
-			limit = { var:curie_rocket_spread_var >= 92 }
-			set_variable = { name = curie_rocket_last_result_var value = 2 }
-		}
-		else = {
-			set_variable = { name = curie_rocket_last_result_var value = 1 }
-		}
 	}
 
 	#Altitude from Speed Value
@@ -1457,7 +1452,7 @@ curie_rocket_launch_effect = {
 		}
 	}
 
-	#Records
+	#Altitude Record
 	if = {
 		limit = {
 			OR = {
@@ -1469,9 +1464,11 @@ curie_rocket_launch_effect = {
 			name = curie_rocket_record_altitude_var 
 			value = var:curie_rocket_last_altitude_var 
 		}
-		rocket_physicist_experience_gain_effect = { AMOUNT = 15 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 10 }
 		post_notification = curie_rocket_altitude_record_broken_notification
 	}
+
+	#Speed Record
 	if = {
 		limit = {
 			OR = {
@@ -1483,8 +1480,18 @@ curie_rocket_launch_effect = {
 			name = curie_rocket_record_speed_var 
 			value = var:curie_rocket_last_speed_var 
 		}
-		rocket_physicist_experience_gain_effect = { AMOUNT = 15 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 10 }
 		post_notification = curie_rocket_speed_record_broken_notification
+	}
+
+	if = {
+		limit = {
+			OR = {
+				var:curie_rocket_last_altitude_var > var:curie_rocket_record_altitude_var
+				var:curie_rocket_last_speed_var > var:curie_rocket_record_speed_var
+			}
+		}
+		curie_rocket_launch_log_record_broken_event_effect = yes
 	}
 
 	#Supersonic
@@ -1549,6 +1556,120 @@ curie_rocket_launch_effect = {
 	}
 }
 
+### Event Log ###
+
+#Clears all Event log containers
+curie_rocket_launch_clear_event_log_containers_je_scope_effect = {
+	every_container = {
+		limit = {
+			has_tag = curie_rocket_launch_event
+		}
+		destroy_container = yes
+	}
+	clear_variable_list = curie_rocket_launch_events_list
+}
+
+#Creates a new container which is used in the JE to display recent events.
+# Execute in the Journal Entry scope.
+# An event in this case is a short text which will be displayed in a list.
+curie_rocket_launch_event_list_add_container_entry_effect = {
+	# ICON = Icon reference, in our case a flag which references a loc key
+	# TITLE_LOCALIZATION_KEY = Title localization
+	# TOOLTIP_KEY = Localization key for the event description
+	# PRIMARY_COUNTRY = Country to reference in event description
+	# ADDITIONAL_EFFECTS_CONTAINER = Additional effects in the container scope
+	create_container = {
+		tags = { mr_mod curie_rocket_launch_event }
+		parent = this
+		save_scope_as = curie_rocket_launch_event_container_scope
+	}
+
+	scope:curie_rocket_launch_event_container_scope ?= {
+		set_variable = {
+			name = event_container_icon
+			value = $ICON$
+		}
+		set_variable = {
+			name = event_container_primary_country
+			value = $PRIMARY_COUNTRY$
+		}
+		set_variable = {
+			name = event_container_title_loc
+			value = $TITLE_LOCALIZATION_KEY$
+		}
+		set_variable = {
+			name = event_container_tt
+			value = $TOOLTIP_KEY$
+		}
+		set_variable = {
+			name = event_container_date
+			value = game_date
+		}
+		$ADDITIONAL_EFFECTS_CONTAINER$
+	}
+	add_to_variable_list = {
+		name = curie_rocket_launch_events_list
+		target = scope:curie_rocket_launch_event_container_scope
+	}
+}
+
+### Positive Effects ###
+
+curie_rocket_launch_log_successful_start_event_effect = {
+	je:je_curie_rocket_launch ?= {
+		curie_rocket_launch_event_list_add_container_entry_effect = {
+			ICON = flag:curie_rocket_launch_event_successful_start_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_successful_start_title_flag
+			TOOLTIP_KEY = flag:curie_rocket_launch_event_successful_start_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+			"
+		}
+	}
+}
+
+curie_rocket_launch_log_record_broken_event_effect = {
+	je:je_curie_rocket_launch ?= {
+		curie_rocket_launch_event_list_add_container_entry_effect = {
+			ICON = flag:curie_rocket_launch_event_record_broken_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_record_broken_title_flag
+			TOOLTIP_KEY = flag:curie_rocket_launch_event_record_broken_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+			"
+		}
+	}
+}
+
+### Neutral Effect ###
+
+curie_rocket_launch_log_launch_postponed_event_effect = {
+	je:je_curie_rocket_launch ?= {
+		curie_rocket_launch_event_list_add_container_entry_effect = {
+			ICON = flag:curie_rocket_launch_event_launch_postponed_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_launch_postponed_title_flag
+			TOOLTIP_KEY = flag:curie_rocket_launch_event_launch_postponed_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+			"
+		}
+	}
+}
+
+### Negative Effect ###
+
+curie_rocket_launch_log_launch_failure_event_effect = {
+	je:je_curie_rocket_launch ?= {
+		curie_rocket_launch_event_list_add_container_entry_effect = {
+			ICON = flag:curie_rocket_launch_event_launch_failure_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_launch_failure_title_flag
+			TOOLTIP_KEY = flag:curie_rocket_launch_event_launch_failure_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+			"
+		}
+	}
+}
 
 ##############################
 

@@ -1230,3 +1230,105 @@ je_curie_radiosonde = {
 
 	weight = 50
 }
+
+########################################################################
+
+######ROCKETRY######
+
+je_curie_rocket_launch = {
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	activation_description = {
+		always = yes
+	}
+
+	group = je_group_curie_physics
+
+	scripted_button = curie_stop_rocket_launch_button
+
+	#widget = {
+	#	gui = "gui/journal_entry_widgets/mr_character_je_widgets.gui"
+	#	name = "curie_rocket_launch_header"
+	#	container = "custom_widget_container_je_icon"
+	#}
+
+	widget = {
+		gui = "gui/journal_entry_widgets/curie_rocket_je_widgets.gui"
+		name = "widget_rocket_launch_event_list_widget"
+		container = "custom_widget_container_8"
+	}
+
+	scaling_modifiers_while_active = {
+		modifier = curie_rocket_launch_cost_modifier
+		value = curie_rocket_launch_cost_value #Multiplies with the total innovation value
+	}
+
+	#This on action controls the launch itself. It only does anything if the launch is currently ongoing.
+	on_monthly_pulse = {
+		effect = {
+			trigger_event = {
+				on_action = curie_rocket_launch_on_action
+			}
+		}
+	}
+
+	#Invalid
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			curie_has_physicist_trigger = no
+		}
+
+        effect = {
+			curie_set_physicist_unbusy_effect = yes
+			show_as_tooltip = {
+				scope:journal_entry = {
+					remove_modifier = curie_rocket_launch_cost_modifier
+				}
+			}
+        }
+	}
+
+	#Failure
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		conclusion_desc = je_standard_failure_conclusion_desc
+		color = "blue_negative"
+
+		trigger = {
+			custom_tooltip = {
+				text = curie_rocketry_on_fail_tt
+				has_modifier = curie_rocket_explosion_modifier
+			}
+		}
+
+        effect = {
+			curie_set_physicist_unbusy_effect = yes
+        }
+	}
+
+	#Timeout
+	outcome = {
+		header = JOURNAL_ENTRY_TIMEOUT
+		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
+		flags = { timeout }
+		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
+		effect = {
+			custom_tooltip = {
+				text = curie_rocketry_on_timeout_tt
+				curie_set_physicist_unbusy_effect = yes
+				trigger_event = { 
+					id = curie.709 
+				}
+			}
+		}
+	}
+
+	timeout = 1825
+
+	weight = 100
+
+	#should_be_pinned_by_default_uninvolved_or_context = yes
+}
