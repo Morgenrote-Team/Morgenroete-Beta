@@ -49,6 +49,7 @@ Zeppelin - Military Operation
 Characters:
 - Hugo Eckener (German Zeppelin Captain)
 - Umberto Nobile (Italian Zeppelin Captain)
+- Roald Amundsen (Norwegian Zeppelin Captain)
 - Lincoln Ellsworth (American Zeppelin Captain)
 
 Quality of Life:
