@@ -63,3 +63,4 @@ Fixes:
 - Luxury Flights should now be possible to accquire through the Journal entry again (please let me know if it doesn't work).
 - The Prime Meridian Button should now work even if there are less than 3 Great Powers.
 - AI will be a bit less eager to claim research charters in a war.
+- Research Charters can now actually be enforced during wars.
