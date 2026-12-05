@@ -49,6 +49,7 @@ Zeppelin - Military Operation
 Characters:
 - Hugo Eckener (German Zeppelin Captain)
 - Umberto Nobile (Italian Zeppelin Captain)
+- Lincoln Ellsworth (American Zeppelin Captain)
 
 Quality of Life:
 - The Geomagnetic Research Alert will you send directly to the Geomagnetic Observatory options.
