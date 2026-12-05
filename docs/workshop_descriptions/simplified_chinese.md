@@ -56,9 +56,9 @@
 https://paratranz.cn/projects/15095
 特别鸣谢：rifa-456、koyomim
 
-法语：完成度 61%
+法语：完成度 81%
 https://paratranz.cn/projects/15098
-特别鸣谢：Aurcan (Aurélien)、Shamalau12、SirYusblack (Sir Yusbalck)、Luffy0810 (lopotitchaton)、bneuder
+特别鸣谢：Adraxya, Aurcan (Aurélien)、Shamalau12、SirYusblack (Sir Yusbalck)、Luffy0810 (lopotitchaton)、bneuder
 
 德语：完成度 100%
 https://paratranz.cn/projects/15094

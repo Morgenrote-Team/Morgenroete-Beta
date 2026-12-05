@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 도움을 주신 분: rifa-456, koyomim
 
 [b]프랑스어:[/b]
-61% 완료
+81% 완료
 https://paratranz.cn/projects/15098
-도움을 주신 분: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton), bneuder
+도움을 주신 분: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton), bneuder
 
 [b]독일어:[/b]
 100% 완료

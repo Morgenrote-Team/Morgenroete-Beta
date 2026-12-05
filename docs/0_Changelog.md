@@ -47,16 +47,24 @@ Zeppelin - Military Operation
 - Zeppelins are useful in the early days of aviation, but after the invention of modern aviation, they become easy prey for modern aircraft.
 
 Characters:
+- Francis Douglas (British Mountaineer)
 - Hugo Eckener (German Zeppelin Captain)
 - Umberto Nobile (Italian Zeppelin Captain)
+- Roald Amundsen (Norwegian Zeppelin Captain and Pilot)
+- Lincoln Ellsworth (American Zeppelin Captain)
 
 Quality of Life:
 - The Geomagnetic Research Alert will you send directly to the Geomagnetic Observatory options.
 
 Other:
 - Added some copper for Alaska.
+- Reworked the Murano Lux company. (Thanks to Cipherparadox)
+- Removed Event for Zeppelin and Airplane Focus; both aren't needed anymore. Giant Airplane can be build without it.
+- Reduced the effect of the Role of Broadsheets modifier from 10% to 1% Education access from wealth.
 
 Fixes:
 - Volcano Expeditions are no longer possible before the observatory has finished construction.
 - Luxury Flights should now be possible to accquire through the Journal entry again (please let me know if it doesn't work).
 - The Prime Meridian Button should now work even if there are less than 3 Great Powers.
+- AI will be a bit less eager to claim research charters in a war.
+- Research Charters can now actually be enforced during wars.
