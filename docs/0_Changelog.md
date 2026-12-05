@@ -47,9 +47,10 @@ Zeppelin - Military Operation
 - Zeppelins are useful in the early days of aviation, but after the invention of modern aviation, they become easy prey for modern aircraft.
 
 Characters:
+- Francis Douglas (British Mountaineer)
 - Hugo Eckener (German Zeppelin Captain)
 - Umberto Nobile (Italian Zeppelin Captain)
-- Roald Amundsen (Norwegian Zeppelin Captain)
+- Roald Amundsen (Norwegian Zeppelin Captain and Pilot)
 - Lincoln Ellsworth (American Zeppelin Captain)
 
 Quality of Life:
