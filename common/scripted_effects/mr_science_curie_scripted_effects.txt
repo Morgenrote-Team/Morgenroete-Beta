@@ -1374,8 +1374,55 @@ curie_rocket_launch_button_effect = {
 	}
 }
 
+#Rocket Technology Effect
+curie_rocket_technology_effect = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable = curie_num_rocket_technologies_var
+			}
+		}
+		set_variable = {
+			name = curie_num_rocket_technologies_var
+			value = 0
+		}
+	}
+	change_variable = {
+		name = curie_num_rocket_technologies_var
+		add = 1
+	}
+}
+
 #Rocket Launch Effect
 curie_rocket_launch_effect = {
+	#Is this our first launch?
+	if = {
+		limit = {
+			NOT = {
+				has_variable = curie_first_rocket_launch_var
+			}
+		}
+		set_variable = {
+			name = curie_first_rocket_launch_var
+			value = year
+		}
+	}
+	#How many launches?
+	if = {
+		limit = {
+			NOT = {
+				has_variable = curie_num_rocket_launches_var
+			}
+		}
+		set_variable = {
+			name = curie_num_rocket_launches_var
+			value = 0
+		}
+	}
+	change_variable = {
+		name = curie_num_rocket_launches_var
+		add = 1
+	}
 	#Does the launch succeed?
 	set_variable = {
 		name = curie_rocket_roll_var
@@ -1400,6 +1447,23 @@ curie_rocket_launch_effect = {
 				divide = 100
 			}
 		}
+		#How many failures?
+		if = {
+			limit = {
+				NOT = {
+					has_variable = curie_num_rocket_failures_var
+				}
+			}
+			set_variable = {
+				name = curie_num_rocket_failures_var
+				value = 0
+			}
+		}
+		change_variable = {
+			name = curie_num_rocket_failures_var
+			add = 1
+		}
+		#This may lead to a rocket explosion
 		if = {
 			limit = {
 				curie_has_rocket_test_site_trigger = yes
@@ -1462,7 +1526,7 @@ curie_rocket_launch_effect = {
 		}
 		set_variable = { 
 			name = curie_rocket_record_altitude_var 
-			value = var:curie_rocket_last_altitude_var 
+			value = var:curie_rocket_last_altitude_var
 		}
 		rocket_physicist_experience_gain_effect = { AMOUNT = 10 }
 		post_notification = curie_rocket_altitude_record_broken_notification

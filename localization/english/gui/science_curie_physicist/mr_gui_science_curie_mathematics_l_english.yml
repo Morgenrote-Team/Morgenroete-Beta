@@ -267,16 +267,23 @@
  rocket_era: "Rocket Era III"
 
  MR_ROCKET_NAME: "#V Name:#! Aggregat III"
- MR_ROCKET_FIRST_FLIGHT: "#V First Flight:#! 1928"
- MR_ROCKET_NUM_LAUNCHES: "#V Rocket Launches:#! 53"
- MR_ROCKET_NUM_FAILURES: "#V Rocket Failures:#! 38"
- MR_ROCKET_NUM_TECHNOLOGIES: "#V Technologies:#! 8 / 15"
+ MR_ROCKET_FIRST_FLIGHT: "#V First Launch:#! [GetPlayer.GetCustom('curie_rocket_first_launch_type')]"
+ MR_ROCKET_NUM_LAUNCHES: "#V Rocket Launches:#! [GetPlayer.MakeScope.Var('curie_num_rocket_launches_var').GetValue]"
+ MR_ROCKET_NUM_FAILURES: "#V Rocket Failures:#! [GetPlayer.MakeScope.Var('curie_num_rocket_failures_var').GetValue]"
+ MR_ROCKET_NUM_TECHNOLOGIES: "#V Technologies:#! [GetPlayer.MakeScope.Var('curie_num_rocket_technologies_var').GetValue] / 16"
  MR_ROCKET_AVAILABLE_PHYSICAL_DATA: "#V Physical Data: #G [GetPlayer.MakeScope.Var('curie_physical_data_var').GetValue|0+]#! @curie_physical_data!"
- MR_ROCKET_SPEED: "#V Speed:#! #underline 1167 km/h#!"
- MR_ROCKET_ALTITUDE: "#V Altitude:#! #underline 36 km#!"
- MR_ROCKET_FAILURE_CHANCE: "#V Failure Chance:#! #underline 45%#!"
+ MR_ROCKET_SPEED: "#V Speed Record:#! [GetPlayer.GetCustom('curie_rocket_speed_record_type')]"
+ MR_ROCKET_ALTITUDE: "#V Altitude Record:#! [GetPlayer.GetCustom('curie_rocket_altitude_record_type')]"
+ MR_ROCKET_FAILURE_CHANCE: "#V Failure Chance:#! #underline [GetPlayer.MakeScope.ScriptValue('curie_rocket_fail_chance_value')|0]%#!"
  MR_ROCKET_FIRST_SUPERSONIC: "#V First Supersonic Rocket:#! None"
  MR_ROCKET_FIRST_SPACE: "#V First Space Rocket:#! None"
+
+ curie_rocket_first_launch_active_loc: "[GetPlayer.MakeScope.Var('curie_first_rocket_launch_var').GetValue]"
+ curie_rocket_first_launch_inactive_loc: "No Launch"
+ curie_rocket_speed_record_active_loc: "#underline [GetPlayer.MakeScope.Var('curie_rocket_record_speed_var').GetValue] km/h#!"
+ curie_rocket_speed_record_inactive_loc: "None"
+ curie_rocket_altitude_record_active_loc: "#underline [GetPlayer.MakeScope.Var('curie_rocket_record_altitude_var').GetValue|3] km#!"
+ curie_rocket_altitude_record_inactive_loc: "None"
 
  MR_ROCKET_ERA_1_TT: "#T Era I: Theoretical Rocket Science#!\nCurrent rocket science is primarily concerned with theoretical considerations and studies on their potential applications. From a historical perspective, this is the era of Konstantin Tsiolkovsky and Hermann Oberth, who laid the groundwork for later developments that have not yet been put into practice."
  MR_ROCKET_ERA_2_TT: "#T Era II: Rocket Pioneers#!\nWith the first flight of a liquid-fuel rocket, rocket science entered the age of rocket pioneers, whose great role model was the physicist Robert H. Goddard, who conducted numerous experiments on his own. The number of failed launches is high, and the altitudes and speeds achieved are low; however, rocket scientists are constantly striving to learn from their mistakes and improve their designs."
@@ -297,36 +304,67 @@
 
  CURIE_ROCKET_TECH_ROCKET_EQUATION: "#tooltip:[GetRawTextTooltipTag('CURIE_ROCKET_TECH_ROCKET_EQUATION_TT')] Rocket Equation"
  CURIE_ROCKET_TECH_ROCKET_EQUATION_TT: "#T Rocket Equation#!\nDerived by Konstantin Tsiolkovsky in 1903, the rocket equation defines a rocket's maximum velocity change Delta v from its exhaust velocity, initial mass, and final mass. Because propellant must accelerate its own remaining mass, Delta v grows only logarithmically with mass ratio, making high-speed spaceflight demanding.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
- CURIE_ROCKET_TECH_ROCKET_EQUATION_EFFECT: "Lorem ipsum"
+ CURIE_ROCKET_TECH_ROCKET_EQUATION_EFFECT: "#p +50 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_min_speed|q$')]\n#p +250 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_max_speed|q$')]\n#p -20%#! [Concept('concept_curie_rocket','$concept_curie_rocket_failure_chance|q$')]"
 
  CURIE_ROCKET_TECH_LIQUID_FUEL_ROCKET: "Liquid-Fuel Rocket"
  CURIE_ROCKET_TECH_LIQUID_FUEL_ROCKET_TT: "#T Liquid-Fuel Rocket#!\nA liquid-fuel rocket stores propellant as liquids—typically a fuel and an oxidizer—pumped or pressurized into a combustion chamber. First flown by Robert H. Goddard in 1926, liquid engines offer high specific impulse, controllable thrust, and restart capability, though they require complex plumbing, turbopumps, and cryogenic storage compared to solid rockets.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_LIQUID_FUEL_ROCKET_EFFECT: "@green_checkmark! Enables Rocket Launch\n#p -10%#! [Concept('concept_curie_rocket','$concept_curie_rocket_failure_chance|q$')]"
+
  CURIE_ROCKET_TECH_SPACEFLIGHT_THEORY: "Spaceflight Theory"
  CURIE_ROCKET_TECH_SPACEFLIGHT_THEORY_TT: "#T Spaceflight Theory#!\nSpaceflight theory unites orbital mechanics, propulsion physics, and trajectory design to govern motion beyond Earth's atmosphere. Rooted in Newton's laws of motion and universal gravitation, it uses concepts like escape velocity, orbital transfer (such as Hohmann transfers), and staging to overcome gravity and atmospheric drag, enabling satellites, lunar landings, and interplanetary missions.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_SPACEFLIGHT_THEORY_EFFECT: "#p +100 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_min_speed|q$')]\n#p +300 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_max_speed|q$')]"
+
  CURIE_ROCKET_TECH_SOLID_FUEL_ROCKET: "Solid-Fuel Rocket"
  CURIE_ROCKET_TECH_SOLID_FUEL_ROCKET_TT: "#T Solid-Fuel-Rocket#!\nA solid-fuel rocket uses a solid propellant mixture—fuel and oxidizer—cast into a rigid grain inside the motor casing. Simple, reliable, and ready for immediate launch or long storage, solid boosters deliver high thrust for liftoff but generally cannot be shut down or throttled once ignited, unlike liquid engines.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
- CURIE_ROCKET_TECH_SUPERSONIC_AERODYNAMICS: "Supersonic Aerodynamics"
- CURIE_ROCKET_TECH_SUPERSONIC_AERODYNAMICS_TT: "#T Supersonic Aerodynamics#!\nSupersonic aerodynamics challenged early designs as vehicles crossed Mach 1. Shock waves, wave drag, and Mach cone heating stressed airframes and destabilized control surfaces. Pioneers like Goddard, Oberth, and the Peenemünde engineers relied on wind tunnels, ballistics, and streamlined ogive noses or swept fins to overcome transonic drag and maintain stability at supersonic speeds.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_SOLID_FUEL_ROCKET_EFFECT: "#p +15%#! $unit_devastation_mult$\n#p -5%#! [Concept('concept_curie_rocket','$concept_curie_rocket_failure_chance|q$')]"
+
  CURIE_ROCKET_TECH_AMATEUR_ROCKETRY: "Amateur Rocketry"
  CURIE_ROCKET_TECH_AMATEUR_ROCKETRY_TT: "#T Amateur Rocketry#!\nDuring the Weimar Republic, amateur rocketry flourished through Germany's Verein für Raumschiffahrt (VfR), founded in 1927 by enthusiasts inspired by Hermann Oberth. Operating from Berlin's Raketenflugplatz, members including Wernher von Braun built and tested liquid-fueled rockets like the Mirak and Repulsor. Despite scarce funding, their grassroots experiments bridged visionary theory and practical engineering, laying the groundwork for modern spaceflight.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_AMATEUR_ROCKETRY_EFFECT: "#p +2#! @curie_physical_data! [concept_curie_physical_data] for each\nsuccessful Rocket Launch"
+
+ CURIE_ROCKET_TECH_SUPERSONIC_AERODYNAMICS: "Supersonic Aerodynamics"
+ CURIE_ROCKET_TECH_SUPERSONIC_AERODYNAMICS_TT: "#T Supersonic Aerodynamics#!\nSupersonic aerodynamics challenged early designs as vehicles crossed Mach 1. Shock waves, wave drag, and Mach cone heating stressed airframes and destabilized control surfaces. Pioneers like Goddard, Oberth, and the Peenemünde engineers relied on wind tunnels, ballistics, and streamlined ogive noses or swept fins to overcome transonic drag and maintain stability at supersonic speeds.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_SUPERSONIC_AERODYNAMICS_EFFECT: "#p +250 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_min_speed|q$')]\n#p +700 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_max_speed|q$')]"
+
  CURIE_ROCKET_TECH_SURFACE_TO_SURFACE_MISSILE: "Unguided Missile"
  CURIE_ROCKET_TECH_SURFACE_TO_SURFACE_MISSILE_TT: "#T Unguided Missile#!\nDeveloped during the first half of the 20th century, early surface-to-surface missiles evolved from unguided artillery rockets into long-range guided weapons.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_SURFACE_TO_SURFACE_MISSILE_EFFECT: "#p +10%#! $unit_morale_damage_mult$\n#R 5%#! [Concept('concept_curie_rocket','$concept_curie_rocket_failure_chance|q$')]"
+
  CURIE_ROCKET_TECH_REGENERATIVE_COOLING: "Regenerative Cooling"
  CURIE_ROCKET_TECH_REGENERATIVE_COOLING_TT: "#T Regenerative Cooling#!\nRegenerative cooling prevents rocket nozzle and combustion chamber burnout by routing cold liquid propellant—often fuel—through channels in the engine walls before injection. Pioneered by early liquid-rocket engineers like Konstantin Tsiolkovsky, Hermann Oberth, and Robert H. Goddard, it absorbs intense heat while preheating the propellant for higher combustion efficiency.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_REGENERATIVE_COOLING_EFFECT: "#p +500 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_min_speed|q$')]\n#p +650 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_max_speed|q$')]"
+
  CURIE_ROCKET_TECH_MULTIPLE_ROCKET_LAUNCHER: "Multiple Rocket Launcher"
  CURIE_ROCKET_TECH_MULTIPLE_ROCKET_LAUNCHER_TT: "#T Multiple Rocket Launcher#!\nA multiple rocket launcher (MRL) is a mobile artillery system capable of firing salvos of unguided rockets in rapid succession to saturate target areas. Revived during World War II—most notably with the Soviet Katyusha (Stalin Organ) and German Nebelwerfer—MRLs traded individual shell precision for massive, rapid firepower and high mobility, allowing crews to fire quickly and relocate before counter-battery fire.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_MULTIPLE_ROCKET_LAUNCHER_EFFECT: "@green_checkmark! Enables Multiple Rocket\nLauncher"
+
  CURIE_ROCKET_TECH_TURBOPUMP: "Turbopump"
  CURIE_ROCKET_TECH_TURBOPUMP_TT: "#T Turbopump#!\nA turbopump is a high-speed rotary pump driven by a gas turbine—often powered by tapped chamber gas or a separate gas generator—that feeds liquid fuel and oxidizer into a rocket engine. Replacing heavy pressurized tanks, turbopumps enable high chamber pressure and thrust in large liquid rockets, though extreme speeds, temperatures, and seal demands make them among the trickiest components to engineer.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_TURBOPUMP_EFFECT: "#p +600 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_min_speed|q$')]\n#p +900 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_max_speed|q$')]"
+
  CURIE_ROCKET_TECH_GRAPHITE_STEEL_RUDDER: "Graphite-Steel Rudder"
  CURIE_ROCKET_TECH_GRAPHITE_STEEL_RUDDER_TT: "#T Graphite-Steel Rudder#!\nPioneered during World War II on Germany's V-2 (A4) ballistic missile, graphite-steel jet vanes—heat-resistant graphite rudders mounted on steel shafts directly inside the rocket's exhaust plume—provided thrust vector control during liftoff. Because external aerodynamic fins are ineffective at low launch speeds, these ablative rudders deflected the supersonic exhaust stream to steer the rocket until aerodynamic surfaces took over.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_GRAPHITE_STEEL_RUDDER_EFFECT: "#p +700 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_min_speed|q$')]\n#p +700 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_max_speed|q$')]"
+
+ CURIE_ROCKET_TECH_STATIC_TEST_STAND: "Static Test Stand"
+ CURIE_ROCKET_TECH_STATIC_TEST_STAND_TT: "#T Static Test Stand#!\nStatic test stands allowed rocket engineers to anchor engines on the ground and measure thrust, chamber pressure, propellant flow, and burn duration safely before flight. Robert H. Goddard built steel test towers—most notably near Roswell, New Mexico—to refine liquid-propellant engines, cooling, and stability while filming exhaust plumes and recording telemetry. Wernher von Braun's team scaled this approach dramatically at Kummersdorf and Peenemünde for the V-2 (A4), using massive test stands to validate high-thrust engines, turbopumps, and regenerative cooling under sustained firing conditions.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_STATIC_TEST_STAND_EFFECT: "#p +20%#! [Concept('concept_curie_rocket','$concept_curie_rocket_failure_chance|q$')]"
+
  CURIE_ROCKET_TECH_MINERAL_WOOL: "Mineral Wool"
  CURIE_ROCKET_TECH_MINERAL_WOOL_TT: "#T Mineral Wool#!\nDuring early test flights of the German A4, so-called 'air breaks'—in which rockets broke apart in midair—occurred frequently. Insulating the tanks with glass wool was one of the design measures that significantly reduced the incidence of these air breaks (from about 70% to about 30%) and improved structural reliability.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_MINERAL_WOOL_EFFECT: "#p +20%#! [Concept('concept_curie_rocket','$concept_curie_rocket_failure_chance|q$')]"
+
  CURIE_ROCKET_TECH_GYROSCOPIC_STABILIZATION: "Gyroscopic Stabilization"
  CURIE_ROCKET_TECH_GYROSCOPIC_STABILIZATION_TT: "#T Gyroscopic Stabilization#!\nPioneered in early rocketry by Robert H. Goddard and refined for World War II's V-2 missile, gyroscopic stabilization uses spinning flywheels to detect angular deviation and maintain flight orientation. In early rockets without aerodynamic stability at launch, gyroscopes sensed pitch, yaw, and roll changes, triggering steering vanes or control surfaces to keep the vehicle on its intended trajectory.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_GYROSCOPIC_STABILIZATION_EFFECT: "@green_checkmark! Enables Ballistic Missile\n#p -15%#! [Concept('concept_curie_rocket','$concept_curie_rocket_failure_chance|q$')]"
+
  CURIE_ROCKET_TECH_WIND_TUNNEL_TESTING: "Wind Tunnel Testing"
  CURIE_ROCKET_TECH_WIND_TUNNEL_TESTING_TT: "#T Wind Tunnel Testing#!\nIn the 1930s and 1940s, wind tunnel testing became vital for high-speed aviation and early rocketry as aircraft and missiles neared or broke the sound barrier. Engineers used scale models and supersonic tunnels—such as those at Göttingen, NACA, and Peenemünde—to measure drag, lift, and shock waves, refining airframes and fins before costly full-scale flights.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_WIND_TUNNEL_TESTING_EFFECT: "#p +700 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_min_speed|q$')]\n#p +600 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_max_speed|q$')]"
+
  CURIE_ROCKET_TECH_SPACEFLIGHT: "Spaceflight"
  CURIE_ROCKET_TECH_SPACEFLIGHT_TT: "#T Spaceflight#!\nIn the 1940s, spaceflight reached the edge of space through high-altitude V-2 rocket launches. On June 18, 1944, V-2 MW 18012 reached about 127 km, becoming the first human-made object to cross the 100 km Kármán line, followed on June 20 by a vertical launch reaching 174.6 km. Postwar U.S. flights at White Sands then took the first photos of Earth from space (1946) and carried early animal payloads.\n\n[ScriptedGui.BuildTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+ CURIE_ROCKET_TECH_SPACEFLIGHT_EFFECT: "#p +700 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_min_speed|q$')]\n#p +1400 km/h#! [Concept('concept_curie_rocket','$concept_curie_rocket_max_speed|q$')]"
 
  CURIE_ROCKET_TECH_REQUIRES_ROCKET_EQUATION_TT: "#default_text [GetPlayer.GetName] has researched #V Rocket Equation#!.#!"
  CURIE_ROCKET_TECH_REQUIRES_LIQUID_FUEL_ROCKET_TT: "#default_text [GetPlayer.GetName] has researched #V Liquid-Fuel Rocket#!.#!"
