@@ -4,6 +4,7 @@ Characters:
 - Carlos Enrique Pellegrini (Argentinian Engineer and Painter)
 - José María Reyes (Argentinian Engineer)
 - Pedro de Alcântara Bellegarde (Brazilian Engineer and Astronomer)
+- Milan Kušević (Croatian Engineer)
 - José Batres Montúfar (Guatemalan Engineer and Writer)
 - Juan Galindo (Honduran Engineer and Archaeologist)
 - Juan Manuel Cajigal y Odoardo (Venezuelan Engineer and Physicist)
