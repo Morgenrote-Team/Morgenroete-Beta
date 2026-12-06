@@ -3,6 +3,7 @@ Changelog for 2.9.2a "Zeppelin"
 Characters:
 - Carlos Enrique Pellegrini (Argentinian Engineer and Painter)
 - José María Reyes (Argentinian Engineer)
+- Pedro de Alcântara Bellegarde (Brazilian Engineer and Astronomer)
 - Juan Bautista Agustín Codazzi (Venezuelan Engineer)
 
 Changes:
