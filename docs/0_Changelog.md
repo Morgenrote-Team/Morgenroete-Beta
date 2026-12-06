@@ -9,4 +9,4 @@ Changes:
 - Joaquín Velázquez de León can now also spawn as an Engineer
 
 Fixes:
--
+- If you hire your own official Painter, Writer or Architect for another job they will no longer still be working as an artist.
