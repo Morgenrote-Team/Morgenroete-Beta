@@ -5,6 +5,7 @@ Characters:
 - José María Reyes (Argentinian Engineer)
 - Pedro de Alcântara Bellegarde (Brazilian Engineer and Astronomer)
 - José Batres Montúfar (Guatemalan Engineer and Writer)
+- Juan Galindo (Honduran Engineer and Archaeologist)
 - Juan Manuel Cajigal y Odoardo (Venezuelan Engineer and Physicist)
 - Juan Bautista Agustín Codazzi (Venezuelan Engineer)
 
