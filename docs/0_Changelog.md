@@ -5,6 +5,7 @@ Characters:
 - José María Reyes (Argentinian Engineer)
 - Pedro de Alcântara Bellegarde (Brazilian Engineer and Astronomer)
 - Milan Kušević (Croatian Engineer)
+- Clas Alfred Stjernvall (Finnish Engineer)
 - Knut Stjernvall (Finnish Engineer)
 - Karl von Rosenkampff (Finnish Engineer)
 - José Batres Montúfar (Guatemalan Engineer and Writer)
