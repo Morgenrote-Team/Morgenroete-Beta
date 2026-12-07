@@ -18,3 +18,4 @@ Changes:
 
 Fixes:
 - If you hire your own official Painter, Writer or Architect for another job they will no longer still be working as an artist.
+- The Dirigible event no longer fires as soon as a nation has a mechanical engineer and now requires reconnaissance balloons.
