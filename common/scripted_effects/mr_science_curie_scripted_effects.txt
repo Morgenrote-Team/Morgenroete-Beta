@@ -1482,6 +1482,12 @@ curie_rocket_launch_effect = {
 	else = {
 		curie_rocket_launch_log_successful_start_event_effect = yes
 		rocket_physicist_experience_gain_effect = { AMOUNT = 5 }
+		if = {
+			limit = {
+				has_variable = curie_rocket_tech_amateur_rocketry_var
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 5 }
+		}
 		set_variable = {
 			name = curie_rocket_spread_var
 			value = { integer_range = { min = 0 max = 50 } }
@@ -1506,14 +1512,6 @@ curie_rocket_launch_effect = {
 	set_variable = {
 		name = curie_rocket_last_altitude_var
 		value = curie_rocket_altitude_from_speed_value
-	}
-	set_variable = {
-		name = curie_rocket_last_altitude_m_var
-		value = {
-			value = var:curie_rocket_last_altitude_var
-			multiply = 1000
-			round = yes
-		}
 	}
 
 	#Altitude Record
@@ -1546,16 +1544,6 @@ curie_rocket_launch_effect = {
 		}
 		rocket_physicist_experience_gain_effect = { AMOUNT = 10 }
 		post_notification = curie_rocket_speed_record_broken_notification
-	}
-
-	if = {
-		limit = {
-			OR = {
-				var:curie_rocket_last_altitude_var > var:curie_rocket_record_altitude_var
-				var:curie_rocket_last_speed_var > var:curie_rocket_record_speed_var
-			}
-		}
-		curie_rocket_launch_log_record_broken_event_effect = yes
 	}
 
 	#Supersonic
@@ -1602,21 +1590,6 @@ curie_rocket_launch_effect = {
 		trigger_event = {
 			id = curie.702
 		}
-	}
-
-	#Reward
-	set_variable = { 
-		name = curie_rocket_data_reward_var 
-		value = curie_rocket_data_reward_value 
-	}
-	curie_add_x_physical_data_effect = { AMOUNT = var:curie_rocket_data_reward_var }
-	change_variable = { 
-		name = curie_rocket_launch_count_var 
-		add = 1 
-	}
-	set_variable = { 
-		name = curie_rocket_launch_cooldown_var 
-		days = 90 
 	}
 }
 
@@ -1692,33 +1665,33 @@ curie_rocket_launch_log_successful_start_event_effect = {
 	}
 }
 
-curie_rocket_launch_log_record_broken_event_effect = {
-	je:je_curie_rocket_launch ?= {
-		curie_rocket_launch_event_list_add_container_entry_effect = {
-			ICON = flag:curie_rocket_launch_event_record_broken_icon_flag
-			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_record_broken_title_flag
-			TOOLTIP_KEY = flag:curie_rocket_launch_event_record_broken_flag
-			PRIMARY_COUNTRY = root
-			ADDITIONAL_EFFECTS_CONTAINER = "
-			"
-		}
-	}
-}
+#curie_rocket_launch_log_record_broken_event_effect = {
+#	je:je_curie_rocket_launch ?= {
+#		curie_rocket_launch_event_list_add_container_entry_effect = {
+#			ICON = flag:curie_rocket_launch_event_record_broken_icon_flag
+#			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_record_broken_title_flag
+#			TOOLTIP_KEY = flag:curie_rocket_launch_event_record_broken_flag
+#			PRIMARY_COUNTRY = root
+#			ADDITIONAL_EFFECTS_CONTAINER = "
+#			"
+#		}
+#	}
+#}
 
 ### Neutral Effect ###
 
-curie_rocket_launch_log_launch_postponed_event_effect = {
-	je:je_curie_rocket_launch ?= {
-		curie_rocket_launch_event_list_add_container_entry_effect = {
-			ICON = flag:curie_rocket_launch_event_launch_postponed_icon_flag
-			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_launch_postponed_title_flag
-			TOOLTIP_KEY = flag:curie_rocket_launch_event_launch_postponed_flag
-			PRIMARY_COUNTRY = root
-			ADDITIONAL_EFFECTS_CONTAINER = "
-			"
-		}
-	}
-}
+#curie_rocket_launch_log_launch_postponed_event_effect = {
+#	je:je_curie_rocket_launch ?= {
+#		curie_rocket_launch_event_list_add_container_entry_effect = {
+#			ICON = flag:curie_rocket_launch_event_launch_postponed_icon_flag
+#			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_launch_postponed_title_flag
+#			TOOLTIP_KEY = flag:curie_rocket_launch_event_launch_postponed_flag
+#			PRIMARY_COUNTRY = root
+#			ADDITIONAL_EFFECTS_CONTAINER = "
+#			"
+#		}
+#	}
+#}
 
 ### Negative Effect ###
 
