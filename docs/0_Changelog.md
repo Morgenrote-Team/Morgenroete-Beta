@@ -5,6 +5,7 @@ Characters:
 - Gotthilf Hagen (German Engineer and Physicist)
 - Albrecht Tischbein (German Engineer)
 - Elias Lönnrot (Finnish Physician, Naturalist and Writer)
+- Friedrich Bidder (Baltic Physician)
 
 Changes:
 -
