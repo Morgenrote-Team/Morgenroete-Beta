@@ -11,6 +11,7 @@ Characters:
 
 Changes:
 - The AI should now value Research Charters way less as a war goal.
+- Only one Zeppelin Hangar for each country - this was intended from the start, but the trigger was missed.
 
 Fixes:
 - Added a tooltip to tell you why the scientist option is not available for you in the Thylacine event.
