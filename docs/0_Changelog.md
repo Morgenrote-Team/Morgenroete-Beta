@@ -10,7 +10,7 @@ Characters:
 - Friedrich Bidder (Baltic Physician)
 
 Changes:
--
+- The AI should now value Research Charters way less as a war goal.
 
 Fixes:
 - Added a tooltip to tell you why the scientist option is not available for you in the Thylacine event.
