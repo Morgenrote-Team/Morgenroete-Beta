@@ -1,21 +1,16 @@
-Changelog for 2.9.2a "Zeppelin"
+Changelog for 2.9.2b "Zeppelin"
 
 Characters:
-- Carlos Enrique Pellegrini (Argentinian Engineer and Painter)
-- José María Reyes (Argentinian Engineer)
-- Pedro de Alcântara Bellegarde (Brazilian Engineer and Astronomer)
-- Milan Kušević (Croatian Engineer)
-- Clas Alfred Stjernvall (Finnish Engineer)
-- Knut Stjernvall (Finnish Engineer)
-- Karl von Rosenkampff (Finnish Engineer)
-- José Batres Montúfar (Guatemalan Engineer and Writer)
-- Juan Galindo (Honduran Engineer and Archaeologist)
-- Juan Manuel Cajigal y Odoardo (Venezuelan Engineer and Physicist)
-- Juan Bautista Agustín Codazzi (Venezuelan Engineer)
+- Wilhelm Albert (German Engineer and Geologist)
+- Gotthilf Hagen (German Engineer and Physicist)
+- Albrecht Tischbein (German Engineer)
+- Elias Lönnrot (Finnish Physician, Naturalist and Writer)
 
 Changes:
-- Joaquín Velázquez de León can now also spawn as an Engineer
+-
 
 Fixes:
-- If you hire your own official Painter, Writer or Architect for another job they will no longer still be working as an artist.
-- The Dirigible event no longer fires as soon as a nation has a mechanical engineer and now requires reconnaissance balloons.
+- Added a tooltip to tell you why the scientist option is not available for you in the Thylacine event.
+- Fixed the trigger event text of the Tonkünstler-Vereinigung not displaying a place.
+- Realized Pedro de Alcântara Bellegarde is already in vanilla, so now his template gets gets replaced.
+- Various small loc fixes.
