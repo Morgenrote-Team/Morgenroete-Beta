@@ -7,4 +7,6 @@ Changes:
 -
 
 Fixes:
-- 
+- Added a tooltip to tell you why the scientist option is not available for you in the Thylacine event.
+- Fixed the trigger event text of the Tonkünstler-Vereinigung not displaying a place.
+- Various small loc fixes.
