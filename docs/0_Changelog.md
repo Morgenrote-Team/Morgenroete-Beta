@@ -5,6 +5,9 @@ Characters:
 - Gotthilf Hagen (German Engineer and Physicist)
 - Albrecht Tischbein (German Engineer)
 - Elias Lönnrot (Finnish Physician, Naturalist and Writer)
+- Pál Bugát (Hungarian Physician)
+- Ludwik Bierkowski (Polish Physician)
+- Friedrich Bidder (Baltic Physician)
 
 Changes:
 -
@@ -13,4 +16,5 @@ Fixes:
 - Added a tooltip to tell you why the scientist option is not available for you in the Thylacine event.
 - Fixed the trigger event text of the Tonkünstler-Vereinigung not displaying a place.
 - Realized Pedro de Alcântara Bellegarde is already in vanilla, so now his template gets gets replaced.
+- Being at war with a nation with which you have a research charter will now terminate said research charter.
 - Various small loc fixes.
