@@ -1,6 +1,7 @@
 Changelog for 2.9.2b "Zeppelin"
 
 Characters:
+- Wilhelm Albert (German Engineer and Geologist)
 - Albrecht Tischbein (German Engineer)
 
 Changes:
