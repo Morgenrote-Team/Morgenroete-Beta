@@ -18,4 +18,5 @@ Fixes:
 - Fixed the trigger event text of the Tonkünstler-Vereinigung not displaying a place.
 - Realized Pedro de Alcântara Bellegarde is already in vanilla, so now his template gets gets replaced.
 - Being at war with a nation with which you have a research charter will now terminate said research charter.
+- The Zeppelin Event for Fridrichshafen now actually constructs a Zeppelin Hangar there for the AI.
 - Various small loc fixes.
