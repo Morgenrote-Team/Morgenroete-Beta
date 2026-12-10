@@ -8,6 +8,7 @@ Changes:
 
 Fixes:
 - The Obelisk of Axum event should no longer fire multiple times.
+- Hopefully fixed a bug which ended the Endurance Race without winner.
 
 Art:
 - Added a better illustration for the Venus Transit Expedition.
