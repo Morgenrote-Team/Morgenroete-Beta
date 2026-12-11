@@ -43,7 +43,7 @@ Morgenröte — Dawn of Flavor — мод, наполняющий Victoria 3 к�
 
 [img]https://i.imgur.com/otJPctW.png[/img]
 [h1] Версия [/h1]
-Текущая версия — 2.9.1 Piccard. Morgenröte совместим с версией 1.15; по ссылкам также доступны версии до 1.7.
+Текущая версия — 2.9.2 Zeppelin. Morgenröte совместим с версией 1.15; по ссылкам также доступны версии до 1.7.
 
 [img]https://i.imgur.com/09F7UbK.png[/img]
 [h1] Для авторов [/h1]
@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Благодарим: rifa-456 и koyomim
 
 [b] Французский: [/b]
-Готово на 61%
+Готово на 81%
 https://paratranz.cn/projects/15098
-Благодарим: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) и bneuder
+Благодарим: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) и bneuder
 
 [b] Немецкий: [/b]
 Готово на 100%

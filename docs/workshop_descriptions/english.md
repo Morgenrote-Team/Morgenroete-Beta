@@ -43,7 +43,7 @@ Although we try touch as few vanilla files as necessary, we still need to overwr
 
 [img]https://i.imgur.com/BjjffNY.png[/img]
 [h1] Version [/h1]
-The current version is 2.9.1 "Piccard". Morgenröte is compatible with 1.15 and has linked versions up to 1.7
+The current version is 2.9.2 "Zeppelin". Morgenröte is compatible with 1.15 and has linked versions up to 1.7
 
 [img]https://i.imgur.com/FhcWzov.png[/img]
 [h1] Information for Creators [/h1]
@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Thanks to: rifa-456 and koyomim
 
 [b] French: [/b]
-61% complete
+81% complete
 https://paratranz.cn/projects/15098
-Thanks to: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) and bneuder
+Thanks to: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) and bneuder
 
 [b] German: [/b]
 100% complete

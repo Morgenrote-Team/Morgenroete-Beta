@@ -43,7 +43,7 @@ Obwohl wir versuchen, so wenige Vanilla-Dateien wie möglich zu verändern, müs
 
 [img]https://i.imgur.com/BjjffNY.png[/img]
 [h1] Version [/h1]
-Die aktuelle Version ist 2.9.1 „Piccard”. Morgenröte ist mit Version 1.15 kompatibel und verfügt über verknüpfte Versionen bis einschließlich 1.7.
+Die aktuelle Version ist 2.9.2 „Zeppelin”. Morgenröte ist mit Version 1.15 kompatibel und verfügt über verknüpfte Versionen bis einschließlich 1.7.
 
 [img]https://i.imgur.com/BECh44a.png[/img]
 [h1] Informationen für Creators [/h1]
@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Danke: rifa-456 und koyomim
 
 [b] Französisch: [/b]
-61% vollständig
+81% vollständig
 https://paratranz.cn/projects/15098
-Danke: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) und bneuder
+Danke: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) und bneuder
 
 [b] Deutsch: [/b]
 100% vollständig

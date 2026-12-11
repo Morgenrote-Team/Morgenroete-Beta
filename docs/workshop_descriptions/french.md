@@ -43,7 +43,7 @@ Même si nous nous efforçons de modifier le moins possible les fichiers d'origi
 
 [img]https://i.imgur.com/BjjffNY.png[/img]
 [h1] Version [/h1]
-La version actuelle est la 2.9.1 « Piccard ». Morgenröte est compatible avec la version 1.15 et propose des versions liées jusqu'à la 1.7.
+La version actuelle est la 2.9.2 « Zeppelin ». Morgenröte est compatible avec la version 1.15 et propose des versions liées jusqu'à la 1.7.
 
 [img]https://i.imgur.com/CB7m7qZ.png[/img]
 [h1] Informations pour les Créateurs [/h1]
@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Merci à: rifa-456 et koyomim
 
 [b] Français: [/b]
-61% complet
+81% complet
 https://paratranz.cn/projects/15098
-Merci à: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) et bneuder
+Merci à: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) et bneuder
 
 [b] Allemand: [/b]
 100% complet

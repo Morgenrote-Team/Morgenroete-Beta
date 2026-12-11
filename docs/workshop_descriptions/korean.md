@@ -43,7 +43,7 @@ Morgenröte – Dawn of Flavor (모르겐뢰테 - 정취의 여명)는 빅토리
 
 [img]https://i.imgur.com/tn44uPS.png[/img]
 [h1] 버전 [/h1]
-현재 최신 버전은 2.9.1 "Piccard"입니다. Morgenröte는 버전 1.15에 최적화되어 있으며 버전 1.7까지 연계됩니다.
+현재 최신 버전은 2.9.2 "Zeppelin"입니다. Morgenröte는 버전 1.15에 최적화되어 있으며 버전 1.7까지 연계됩니다.
 
 [img]https://i.imgur.com/SnU12Jf.png[/img]
 [h1] 크리에이터 안내 [/h1]
@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 도움을 주신 분: rifa-456, koyomim
 
 [b]프랑스어:[/b]
-61% 완료
+81% 완료
 https://paratranz.cn/projects/15098
-도움을 주신 분: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton), bneuder
+도움을 주신 분: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton), bneuder
 
 [b]독일어:[/b]
 100% 완료

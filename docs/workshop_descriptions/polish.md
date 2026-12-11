@@ -43,7 +43,7 @@ Chociaż staramy się ingerować w jak najmniejszą liczbę plików podstawowej 
 
 [img]https://i.imgur.com/BjjffNY.png[/img]
 [h1] Wersja [/h1]
-Aktualna wersja moda to 2.9.1 „Piccard”. Morgenröte jest kompatybilny z wersją gry 1.13 i ma powiązane wersje do 1.7
+Aktualna wersja moda to 2.9.2 „Zeppelin”. Morgenröte jest kompatybilny z wersją gry 1.13 i ma powiązane wersje do 1.7
 
 [img]https://i.imgur.com/FhcWzov.png[/img]
 [h1] Informacje dla Twórców [/h1]
@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Podziękowania dla: rifa-456 and koyomim
 
 [b] Francuski: [/b]
-61% ukończone
+81% ukończone
 https://paratranz.cn/projects/15098
-Podziękowania dla: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) and bneuder
+Podziękowania dla: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) and bneuder
 
 [b] Niemiecki: [/b]
 100% ukończone

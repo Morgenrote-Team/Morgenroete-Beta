@@ -43,7 +43,7 @@ Vanilla dosyalarına mümkün olduğunca az müdahale etmeye çalışsak da baz�
 
 [img]https://i.imgur.com/TfiKms3.png[/img]
 [h1] Sürüm [/h1]
-Mevcut sürüm 2.9.1 "Piccard". Morgenröte, 1.15 sürümüyle uyumludur ve 1.7'ye kadar bağlantılı sürümleri bulunmaktadır.
+Mevcut sürüm 2.9.2 "Zeppelin". Morgenröte, 1.15 sürümüyle uyumludur ve 1.7'ye kadar bağlantılı sürümleri bulunmaktadır.
 
 [img]https://i.imgur.com/Js8q5gp.png[/img]
 [h1] İçerik Üreticileri İçin Bilgiler [/h1]
@@ -59,9 +59,9 @@ https://paratranz.cn/projects/15095
 Teşekkürler: rifa-456 ve koyomim
 
 [b] Fransızca: [/b]
-61% tamamlandı
+81% tamamlandı
 https://paratranz.cn/projects/15098
-Teşekkürler: Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) ve bneuder
+Teşekkürler: Adraxya, Aurcan (Aurélien), Shamalau12, SirYusblack (Sir Yusbalck), Luffy0810 (lopotitchaton) ve bneuder
 
 [b] Almanca: [/b]
 100% tamamlandı
