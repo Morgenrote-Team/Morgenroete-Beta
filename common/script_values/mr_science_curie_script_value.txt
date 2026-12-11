@@ -343,20 +343,36 @@ curie_rocket_altitude_from_speed_value = {
 }
 
 #Rocket Rewards
-curie_rocket_data_reward_value = {
+curie_rocket_data_success_reward_value = {
 	value = 1
-	if = {
-		limit = { var:curie_rocket_last_result_var > 0 }
-		add = 2
-		# +1 for every 25 KM
-		add = {
-			value = var:curie_rocket_last_altitude_var
-			divide = 25
-			ceiling = yes
-		}
-	}
+	
 	#Physical Data for Technologies
-	if = { limit = { has_variable = curie_rocket_tech_amateur_rocketry_var } add = 2 }
+	if = { limit = { has_variable = curie_rocket_tech_amateur_rocketry_var } add = 5 }
+	#Physical Data for Trait
+	if = { limit = { var:curie_physicist_var ?= { has_trait = curie_rocket_analyst } } add = 1 }
+
+	multiply = {
+		value = var:curie_physicist_var.var:curie_rocket_physicist_experience_var
+		divide = 50
+		min = 1
+	}
+
+	round = yes
+}
+
+curie_rocket_data_fail_reward_value = {
+	value = 1
+
+	#Physical Data for Trait
+	if = { limit = { var:curie_physicist_var ?= { has_trait = curie_rocket_analyst } } add = 1 }
+
+	multiply = {
+		value = var:curie_physicist_var.var:curie_rocket_physicist_experience_var
+		divide = 50
+		min = 1
+	}
+
+	round = yes
 }
 
 #Rocket Launch Cost
@@ -382,6 +398,21 @@ curie_rocket_launch_cost_value = {
 #Rocket Cooldown
 curie_rocket_launch_cooldown_value = {
 	value = 180
+
+	subtract = {
+		value = var:curie_physicist_var.var:curie_rocket_physicist_experience_var
+		divide = 3
+	}
+
+	subtract = {
+		value = var:curie_num_rocket_technologies_var
+	}
+
+	if = { limit = { curie_has_rocket_test_site_trigger = yes } divide = 2 } #Rocket Test Site is a more professional location to test rockets
+
+	round = yes
+
+	min = 28
 }
 
 ###############################################################################################################################
