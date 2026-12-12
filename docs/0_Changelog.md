@@ -14,6 +14,8 @@ Fixes:
 - Fixed a bug for various sports in which no winner or the false winner was declared winner.
 - Fixed number of cricket nations at game start.
 - Fixed a bug in which the racing track trigger did not check the right PM.
+- Fixed Localization for Major Artifacts, which showed an Error in the Loclaization instead of the Country which found the Major Artifact.
+- Fixed a bug showing the discoverer of the Golden Raft Artifact also as the discoverer of the Belt Plaque.
 - Minor Loc Fixes.
 
 Art:
