@@ -2,6 +2,7 @@ Changelog for 2.9.2c "Zeppelin"
 
 Characters:
 - Aleksa Vancaš (Croatian Physician)
+- Manuel Carpio (Mexican Physician and Writer)
 
 Changes:
 -
