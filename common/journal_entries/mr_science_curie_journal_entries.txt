@@ -1258,17 +1258,33 @@ je_curie_rocket_treatise = {
 						"scripted_bar_progress(curie_physicist_rocket_treatise_progress_bar)" >= 24
 					}
 				}
-				curie_add_x_rocket_treatises_effect = { AMOUNT = 1 }
+				rocket_physicist_experience_gain_effect = { AMOUNT = 5 }
 				scope:journal_entry = {
 					set_bar_progress = {
 						name = curie_physicist_rocket_treatise_progress_bar
 						value = 0
 					}
 				}
+				if = {
+					limit = {
+						has_variable = curie_rocket_treatises_var
+						var:curie_rocket_treatises_var < 20
+					}
+					curie_add_x_rocket_treatises_effect = { AMOUNT = 1 }
+				}
+				if = {
+					limit = {
+						var:curie_physicist_var ?= {
+							NOT = {
+								has_variable = curie_physicist_achievement_rocket_treatise_var
+							}
+						}
+					}
+					trigger_event = {
+						id = curie.704 #Curie 704: Rocket Treatise
+					}
+				}
 			}
-		}
-		events = {
-			curie.704 #Curie 704: Rocket Treatise
 		}
 	}
 
@@ -1356,11 +1372,6 @@ je_curie_rocket_launch = {
 
         effect = {
 			curie_set_physicist_unbusy_effect = yes
-			show_as_tooltip = {
-				scope:journal_entry = {
-					remove_modifier = curie_rocket_launch_cost_modifier
-				}
-			}
         }
 	}
 
