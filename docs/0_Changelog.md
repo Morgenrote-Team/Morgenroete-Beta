@@ -1,6 +1,7 @@
 Changelog for 2.9.2d "Zeppelin"
 
 Characters:
+- Eric Tigerstedt (Finnish Engineer)
 - Francisco Javier Muñiz (Argentinian Physician and Paleontologist)
 - William "Tiger" Dunlop (Canadian Physician)
 - Jean-Baptiste Meilleur (Canadian Physician)
