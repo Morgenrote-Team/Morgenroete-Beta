@@ -2,6 +2,7 @@ Changelog for 2.9.2d "Zeppelin"
 
 Characters:
 - Francisco Javier Muñiz (Argentinian Physician and Paleontologist)
+- Wolfred Nelson (Canadian Physician)
 - John Rolph (Canadian Physician)
 - Guillermo Blest (Chilean Physician)
 - Nicolás José Gutiérrez Hernández (Cuban Physician)
