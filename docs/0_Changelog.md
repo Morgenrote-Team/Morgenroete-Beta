@@ -1,6 +1,7 @@
 Changelog for 2.9.2d "Zeppelin"
 
 Characters:
+- Francisco Javier Muñiz (Argentinian Physician and Paleontologist)
 - Guillermo Blest (Chilean Physician)
 - Cayetano Heredia (Peruvian Physician)
 
