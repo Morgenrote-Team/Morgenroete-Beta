@@ -15,4 +15,4 @@ Fixes:
 -
 
 Art:
--
+- Added Modern Pesticides Icon by Valerie P. (which I forgot to replace before).
