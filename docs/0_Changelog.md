@@ -15,6 +15,7 @@ Characters:
 Fixes:
 - Various small loc fixes.
 - Fixed the Pandemic Policy button not using the datacontext correctly.
+- The Balloon Crossing event log no longer displays unset entries.
 
 Art:
 - Added Modern Pesticides Icon by Valerie P. (which I forgot to replace before).
