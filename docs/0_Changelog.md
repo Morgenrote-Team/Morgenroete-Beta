@@ -19,3 +19,4 @@ Fixes:
 
 Art:
 - Added Modern Pesticides Icon by Valerie P. (which I forgot to replace before).
+- Added a Loading Screen depicting the first launch of a liquid-fueled rocket by Henry Goddard CC BY-NC 4.0 by Angel.
