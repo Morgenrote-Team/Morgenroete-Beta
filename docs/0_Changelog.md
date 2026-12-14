@@ -1,17 +1,19 @@
-Changelog for 2.9.2c "Zeppelin"
+Changelog for 2.9.2d "Zeppelin"
 
 Characters:
--
-
-Changes:
--
+- Eric Tigerstedt (Finnish Engineer)
+- Francisco Javier Muñiz (Argentinian Physician and Paleontologist)
+- William "Tiger" Dunlop (Canadian Physician)
+- Jean-Baptiste Meilleur (Canadian Physician)
+- Wolfred Nelson (Canadian Physician)
+- John Rolph (Canadian Physician)
+- Guillermo Blest (Chilean Physician)
+- Nicolás José Gutiérrez Hernández (Cuban Physician)
+- Cayetano Heredia (Peruvian Physician)
+- Bernardino António Gomes Jr. (Portuguese Physician)
 
 Fixes:
-- The Obelisk of Axum event should no longer fire multiple times.
-- Hopefully fixed a bug which ended the Endurance Race without winner.
-- Fixed a Flag error for the sports association.
-- Fixed Pergamon Altar JE not progressing correctly.
-- Restoration and Reconstruction Progress Bars should now only progress if the correct variable is set instead of progressing even if another monument has finished transportation.
+-
 
 Art:
-- Added a better illustration for the Venus Transit Expedition.
+- Added Modern Pesticides Icon by Valerie P. (which I forgot to replace before).
