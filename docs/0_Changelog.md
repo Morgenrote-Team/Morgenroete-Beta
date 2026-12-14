@@ -13,7 +13,8 @@ Characters:
 - Bernardino António Gomes Jr. (Portuguese Physician)
 
 Fixes:
--
+- Various small loc fixes.
+- Fixed the Pandemic Policy button not using the datacontext correctly.
 
 Art:
 - Added Modern Pesticides Icon by Valerie P. (which I forgot to replace before).
