@@ -1,4 +1,4 @@
-Changelog for 2.9.2d "Zeppelin"
+Changelog for 2.9.2e "Zeppelin"
 
 Characters:
 - Kōrin Furuya (Japanese Painter)
