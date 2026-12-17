@@ -5,6 +5,7 @@ Characters:
 - Hendrik Lorentz (Dutch Physicist)
 - Pieter Rijke (Dutch Physicist)
 - Ewoud van Everdingen (Dutch Physicist)
+- Emil Nervander (Finnish Physicist, Writer and Archaeologist)
 - Lafcadio Hearn (Greek Writer)
 - Kōrin Furuya (Japanese Painter)
 
