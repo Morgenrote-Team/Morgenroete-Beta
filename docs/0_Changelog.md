@@ -6,6 +6,7 @@ Characters:
 - Pieter Rijke (Dutch Physicist)
 - Ewoud van Everdingen (Dutch Physicist)
 - Emil Nervander (Finnish Physicist, Writer and Archaeologist)
+- James Clerk Maxwell (British Physicist)
 - Lafcadio Hearn (Greek Writer)
 - Kōrin Furuya (Japanese Painter)
 
