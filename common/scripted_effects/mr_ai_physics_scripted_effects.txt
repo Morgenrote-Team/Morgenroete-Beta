@@ -434,5 +434,136 @@ ai_physics_automation_effect = {
 				}
 			}
 		}
+		#Rocket Physicist
+		if = {
+			limit = {
+				curie_is_physics_automated_trigger = yes
+				curie_has_active_rocket_physicist_trigger = yes
+			}
+
+			### Rocketry ###
+
+			#AI will enable technologies each time when possible
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				curie_ai_rocket_physicist_researches_technologies_effect = yes
+			}
+
+			#Uses a random list to decide which project to do.
+			# This allows for weighting using various factors.
+			random_list = {
+				### Physics Experiment ###
+				300 = { #High Physical Priority, like Mathematician
+					#Triggers
+					trigger = {
+						NOT = {
+							has_journal_entry = je_curie_physics_experiment
+						}
+						NOR = {
+							has_modifier = curie_physics_experiment_successful_modifier
+							has_modifier = curie_physics_experiment_failure_modifier
+						}
+					}
+
+					#Modifiers / Weighting
+					modifier = {
+						if = {
+							limit = {
+								curie_experiment_can_discover_trigger = no #If a Physicist can not do a historical experiment, this has low priority
+							}
+							add = -300
+						}
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_trait = cautious
+								}
+							}
+							add = 25
+						}
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_trait = meticulous
+								}
+							}
+							add = 25
+						}
+						if = {
+							limit = {
+								var:curie_physicist_var ?= {
+									has_variable = curie_is_experimental_physicist_var
+								}
+							}
+							add = 200
+						}
+					}
+
+					#Effect
+					curie_physics_experiment_button_effect = yes
+				}
+				### AI Rocket Physicist will not research treatises ###
+				### Rocket Launch ###
+				400 = { #Highest Priority
+					#Triggers
+					trigger = {
+						mr_gui_has_rocket_science_tech_trigger = yes
+						has_variable = curie_rocket_tech_liquid_fuel_rocket_var
+						NOT = {
+							has_modifier = curie_rocket_explosion_modifier
+						}
+						NOT = {
+							has_journal_entry = je_curie_rocket_launch
+						}
+					}
+
+					#Effect
+					curie_rocket_launch_button_effect = yes
+				}
+				### AI Rocket Physicist will not improve the Rocket ###
+				### Secure Launcpad ###
+				200 = { #Medium Priority
+					#Triggers
+					trigger = {
+						NOT = {
+							any_scope_building = {
+								is_building_type = building_curie_rocket
+								has_active_production_method = pm_curie_rocket_launch_advanced
+							}
+						}
+						any_scope_building = {
+							is_building_type = building_curie_rocket
+							has_active_production_method = pm_curie_rocket_launch_standard
+						}
+						tesla_has_aeronautical_engineer_trigger = yes
+						tesla_has_active_engineer_trigger = yes
+						NOT = {
+							has_journal_entry = je_curie_secure_launch_pad
+						}
+					}
+
+					#Effect
+					curie_secure_launch_pad_button_effect = yes
+				}
+				### Supersonic Flight ###
+				500 = { #Highest Priority - if it is possible, it should be done
+					#Triggers
+					trigger = {
+						NOT = {
+							has_global_variable = curie_supersonic_flight_global_var
+						}
+						has_variable = curie_rocket_tech_rocket_powered_aircraft_var
+						curie_has_rocket_physicist_trigger = yes
+						tesla_has_aeronautical_engineer_trigger = yes
+						curtiss_has_active_pilot = yes
+					}
+
+					#Effect
+					curie_supersonic_flight_button_effect = yes
+				}
+			}
+		}
 	}
 }
