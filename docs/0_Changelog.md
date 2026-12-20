@@ -7,6 +7,7 @@ Characters:
 - Ewoud van Everdingen (Dutch Physicist)
 - Emil Nervander (Finnish Physicist, Writer and Archaeologist)
 - James Clerk Maxwell (British Physicist)
+- George Stokes (British Physicist)
 - Lafcadio Hearn (Greek Writer)
 - Kōrin Furuya (Japanese Painter)
 
