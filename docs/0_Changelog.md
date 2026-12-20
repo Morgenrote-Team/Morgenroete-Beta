@@ -13,7 +13,7 @@ Characters:
 - Kōrin Furuya (Japanese Painter)
 
 Fixes:
--
+- Cavendish Bananas are now properly displayed in the UI and the tooltip of the Pesticides.
 
 Art:
 -
