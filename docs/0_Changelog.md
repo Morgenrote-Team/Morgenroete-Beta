@@ -3,7 +3,7 @@ Changelog for 2.9.3 "Tsiolkovsky"
 
 Rocketry - Note
 - In Morgenröte, rocket science is treated as End Game content. So don’t be surprised if, in many respects, you can’t research or do everything – after all, this content partly extends beyond the Victoria 3 timeframe. Multiple rocket launchers were already under development by the late 1930s, the V2 broke through the boundary into space in 1944, and the first manned supersonic flight took place in 1947. These are things that are supposed to be possible, but not guaranteed.
-- Some variables are only set at game start. This 
+- Some variables are only set at game start. This patch is save game compatible, but if you want to use the Rocket Physicist properly, you should start a new game before using him to evade possible bugs.
 
 Rocketry - General
 - Added Rocket Physicist as new Physicist Specialization.
