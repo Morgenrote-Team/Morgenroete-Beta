@@ -5,6 +5,10 @@ Characters:
 - Hendrik Lorentz (Dutch Physicist)
 - Pieter Rijke (Dutch Physicist)
 - Ewoud van Everdingen (Dutch Physicist)
+- Emil Nervander (Finnish Physicist, Writer and Archaeologist)
+- James Clerk Maxwell (British Physicist)
+- George Stokes (British Physicist)
+- Enrico Betti (Italian Physicist)
 - Lafcadio Hearn (Greek Writer)
 - Kōrin Furuya (Japanese Painter)
 
@@ -13,3 +17,6 @@ Fixes:
 
 Art:
 -
+
+Changes:
+- Added a new Normal Formation to Lombardy (Besano Formation).
