@@ -13,7 +13,9 @@ Characters:
 - Kōrin Furuya (Japanese Painter)
 
 Fixes:
--
+- Cavendish Bananas are now properly displayed in the UI and the tooltip of the Pesticides.
+- Pesticides should now be counted correctly instead of DDT giving counting the same pesticides again.
+- Hopefully fixed an issue with human fossils/hominids not showing up correctly in the event when finding them (no option).
 
 Art:
 -
