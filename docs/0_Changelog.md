@@ -14,6 +14,7 @@ Characters:
 
 Fixes:
 - Cavendish Bananas are now properly displayed in the UI and the tooltip of the Pesticides.
+- Hopefully fixed an issue with human fossils/hominids not showing up correctly in the event when finding them (no option).
 
 Art:
 -
