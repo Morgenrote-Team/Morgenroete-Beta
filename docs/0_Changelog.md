@@ -24,3 +24,4 @@ Rocketry - General
 
 Characters:
 - Gaetano Crocco (Italian Physicist and Engineer)
+- Luigi Gussalli (Italian Physicist and Engineer)
