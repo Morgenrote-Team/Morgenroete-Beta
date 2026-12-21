@@ -21,3 +21,6 @@ Rocketry - General
 -- Records: Beside Altitude and Speed records, there are special achievements: First Supersonic Rocket, First (Rocket) Space Flight.
 - Added Rocket Improvement: Rocket Physicist can invent - with the right (normal) Tehcnologies - useful additions to your rocket to collect more physicial data and make them safer.
 - With Rocket-powered aircraft, a Pilot and an Aeronautical Engineer, you can achieve the first (manned) Supersonic Flight.
+
+Characters:
+- Gaetano Crocco (Italian Physicist and Engineer)
