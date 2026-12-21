@@ -26,5 +26,6 @@ Changes:
 - Constantin Siegwart-Müller is no longer the leader of the devout (as he otherwise converts to protestantism out of some reason).
 
 Characters:
+- Casimir-Erasme Coquilhat (Belgian Physicist)
 - Gaetano Crocco (Italian Physicist and Engineer)
 - Luigi Gussalli (Italian Physicist and Engineer)
