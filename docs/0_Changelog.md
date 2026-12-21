@@ -24,6 +24,7 @@ Rocketry - General
 
 Changes:
 - Constantin Siegwart-Müller is no longer the leader of the devout (as he otherwise converts to protestantism out of some reason).
+- Changed Franklin de Massena's name to José Franklin da Silva Massena.
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
