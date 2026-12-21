@@ -22,6 +22,9 @@ Rocketry - General
 - Added Rocket Improvement: Rocket Physicist can invent - with the right (normal) Tehcnologies - useful additions to your rocket to collect more physicial data and make them safer.
 - With Rocket-powered aircraft, a Pilot and an Aeronautical Engineer, you can achieve the first (manned) Supersonic Flight.
 
+Changes:
+- Constantin Siegwart-Müller is no longer the leader of the devout (as he otherwise converts to protestantism out of some reason).
+
 Characters:
 - Gaetano Crocco (Italian Physicist and Engineer)
 - Luigi Gussalli (Italian Physicist and Engineer)
