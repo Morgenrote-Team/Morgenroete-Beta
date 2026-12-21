@@ -29,3 +29,4 @@ Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
 - Gaetano Crocco (Italian Physicist and Engineer)
 - Luigi Gussalli (Italian Physicist and Engineer)
+- Fritz Zwicky (Swiss Physicist and Astronomer)
