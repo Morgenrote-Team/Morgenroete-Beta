@@ -1,24 +1,23 @@
-Changelog for 2.9.2e "Zeppelin"
+Changelog for 2.9.3 "Tsiolkovsky"
 
-Characters:
-- Marc de Haas (Dutch Physicist)
-- Hendrik Lorentz (Dutch Physicist)
-- Pieter Rijke (Dutch Physicist)
-- Ewoud van Everdingen (Dutch Physicist)
-- Emil Nervander (Finnish Physicist, Writer and Archaeologist)
-- James Clerk Maxwell (British Physicist)
-- George Stokes (British Physicist)
-- Enrico Betti (Italian Physicist)
-- Lafcadio Hearn (Greek Writer)
-- Kōrin Furuya (Japanese Painter)
 
-Fixes:
-- Cavendish Bananas are now properly displayed in the UI and the tooltip of the Pesticides.
-- Pesticides should now be counted correctly instead of DDT giving counting the same pesticides again.
-- Hopefully fixed an issue with human fossils/hominids not showing up correctly in the event when finding them (no option).
+Rocketry - Note
+- In Morgenröte, rocket science is treated as End Game content. So don’t be surprised if, in many respects, you can’t research or do everything – after all, this content partly extends beyond the Victoria 3 timeframe. Multiple rocket launchers were already under development by the late 1930s, the V2 broke through the boundary into space in 1944, and the first manned supersonic flight took place in 1947. These are things that are supposed to be possible, but not guaranteed.
+- Some variables are only set at game start. This
 
-Art:
--
-
-Changes:
-- Added a new Normal Formation to Lombardy (Besano Formation).
+Rocketry - General
+- Added Rocket Physicist as new Physicist Specialization.
+- Added a new GUI for Rocketry, including a whole Rocketry Tech Tree with 20 technologies and 5 special improvements for rockets.
+- Added three new Mobilization Options: Multiple Rocket Launchers, Air-to-Air Missiles, Ballistic Missiles.
+- Added new character traits for Rocket Physicist: Rocket Theorist (good for treatises), Rocket Maximalist (good for records), Rocket Analyst (good for improvements and security), Rocket Maniac (some bonuses in everything, but not in security).
+- Rocket Test Site can now be build; added PMs to it.
+- The "main currency" to research new rocket technologies is physical data.
+- Added Theoretical Rocketry Action: Rocket Physicists can write theoretical treatises. Rocket Treatises are mostly used for rocket techs. The first time a rocket physicist writes a treatise, a special event triggers (only one in each carreer)
+- Added Rocket Launch Action: Main Action for your Rocket Physicist. For five years, your Rocket Physicist starts Rockets.
+-- Rocket Speed: Rocket Speed mostly depends on Rocket Technologies. Rocket Improvements and the Rocket Maximalist Character Trait help, too. There is also some luck/coincidence evolved. Maximum Speed: 5,500 km/h.
+-- Rocket Altitude: Mostly dependent on Rocket Speed. Drag has some effect. Maximum altitude: 170 km.
+-- Rocket Failure Chance: This is quite high. Mostly dependend on Technologies. Rocket Test Site, Rocket Analyst and Rocket Improvements may help a bit. Rocket Failure Chance Minimum: 10%.
+-- Rocket Launch Cooldown: The time between rocket launches. At the beginning this is 180 days. Depends on Rocket Physicist Experience and Rocket Test Site PMs. Minimum 28 days.
+-- Records: Beside Altitude and Speed records, there are special achievements: First Supersonic Rocket, First (Rocket) Space Flight.
+- Added Rocket Improvement: Rocket Physicist can invent - with the right (normal) Tehcnologies - useful additions to your rocket to collect more physicial data and make them safer.
+- With Rocket-powered aircraft, a Pilot and an Aeronautical Engineer, you can achieve the first (manned) Supersonic Flight.

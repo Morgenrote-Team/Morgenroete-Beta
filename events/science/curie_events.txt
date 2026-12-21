@@ -359,7 +359,78 @@ curie.22 = {
 	option = { #So winds aren't just a coincidence?
 		name = curie.22.g
 		default_option = yes
-		mathematical_physicist_experience_gain_effect = { AMOUNT = 30 }
+		meteorological_physicist_experience_gain_effect = { AMOUNT = 30 }
+	}
+}
+
+#Curie 23: Rocket Equation
+curie.23 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = curie.23.t
+
+	desc = curie.23.d
+
+	flavor = curie.23.f
+
+	placement = ROOT
+
+	gui_window = event_window_1char_tabloid
+
+	left_icon = scope:curie_physicist_scope
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	fire_only_once_globally = yes
+
+	trigger = {
+		has_technology_researched = curie_rocket_science_tech
+	}
+
+	immediate = {
+		if = {
+			limit ={
+				NOT = {
+					has_variable = curie_physicist_var
+				}
+			}
+			create_new_character_base_effect = { CHARACTER = physicist PROJECT = curie }
+			curie_set_new_physicist_as_physicist_effect = yes
+			var:curie_physicist_var = {
+				save_scope_as = curie_physicist_scope
+			}
+		}
+		if = {
+			limit = {
+				var:curie_physicist_var = {
+					NOT = { has_trait = curie_rocket_physicist }
+				}
+			}
+			var:curie_physicist_var = {
+				add_trait = curie_rocket_physicist
+			}
+		}
+		var:curie_physicist_var = {
+			set_variable = {
+				name = curie_physicist_achievement_rocket_equation_var
+				value = flag:curie_physicist_achievement_rocket_equation_loc
+			}
+			save_scope_as = curie_physicist_scope
+		}
+	}
+
+	option = { #Everybody's going to the moon!
+		name = curie.23.g
+		default_option = yes
+		custom_tooltip = curie.23.tt
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 1 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 30 }
+		set_variable = curie_rocket_tech_amateur_rocketry_var
+        curie_rocket_technology_effect = yes
 	}
 }
 
@@ -2811,5 +2882,734 @@ curie.531 = {
 		hidden_effect = {
 			ai_physics_automation_effect = yes
 		}
+	}
+}
+
+#################################################################################
+
+###### ROCKETRY ######
+
+### Rocket Launch ###
+
+#Curie 701: Supersonic Rocket
+curie.701 = {
+	dlc = dlc_morgenrote
+
+	placement = scope:curie_rocket_state
+
+	type = country_event
+
+	title = curie.701.t
+
+	desc = curie.701.d
+
+	flavor = curie.701.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_rocket_supersonic.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	immediate = {
+		var:curie_physicist_var ?= {
+			set_variable = {
+				name = curie_physicist_achievement_supersonic_rocket_var
+				value = flag:curie_physicist_achievement_supersonic_rocket_loc
+			}
+			save_scope_as = curie_physicist_scope
+		}
+		if = {
+			limit = {
+				curie_has_rocket_test_site_trigger = yes
+			}
+			random_scope_state = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_curie_rocket
+					}
+				}
+				save_scope_as = curie_rocket_state
+			}
+		}
+		else = {
+			random_scope_state = {
+				limit = {
+					is_capital = yes
+				}
+				save_scope_as = curie_rocket_state
+			}
+		}
+	}
+
+	option = {	#
+		name = curie.701.g
+		default_option = yes
+		curie_add_x_physical_data_effect = { AMOUNT = 50 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 25 }
+		if = {
+			limit = {
+				NOT = {
+					any_country = {
+						has_modifier = curie_first_supersonic_rocket_modifier
+					}
+				}
+			}
+			add_modifier = {
+				name = curie_first_supersonic_rocket_modifier
+			}
+		}
+	}
+}
+
+#Curie 702: Spaceflight
+curie.702 = {
+	dlc = dlc_morgenrote
+
+	placement = scope:curie_rocket_state
+
+	type = country_event
+
+	title = curie.702.t
+
+	desc = curie.702.d
+
+	flavor = curie.702.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_rocket_space.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	immediate = {
+		var:curie_physicist_var ?= {
+			set_variable = {
+				name = curie_physicist_achievement_space_rocket_var
+				value = flag:curie_physicist_achievement_space_rocket_loc
+			}
+			save_scope_as = curie_physicist_scope
+		}
+		random_scope_state = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_curie_rocket
+				}
+			}
+			save_scope_as = curie_rocket_state
+		}
+	}
+
+	option = {	#
+		name = curie.702.g
+		default_option = yes
+		curie_add_x_physical_data_effect = { AMOUNT = 100 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 50 }
+		if = {
+			limit = {
+				NOT = {
+					any_country = {
+						has_modifier = curie_first_space_rocket_modifier
+					}
+				}
+			}
+			add_modifier = {
+				name = curie_first_space_rocket_modifier
+			}
+		}
+	}
+}
+
+#Curie 703: Rocket Explosion
+curie.703 = {
+	dlc = dlc_morgenrote
+
+	placement = scope:curie_rocket_state
+
+	type = country_event
+
+	title = curie.703.t
+
+	desc = curie.703.d
+
+	flavor = curie.703.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_peenemuende.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_curie_rocket
+				}
+			}
+			save_scope_as = curie_rocket_state
+		}
+	}
+
+	option = {	#
+		name = curie.703.g
+		default_option = yes
+		kill_physicist_effect = yes
+		add_modifier = {
+			name = curie_rocket_explosion_modifier
+			days = 180
+		}
+		scope:curie_rocket_state.state_region = {
+			add_devastation = 10
+		}
+	}
+}
+
+#Curie 704: Rocket Treatise
+curie.704 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = curie.704.t
+
+	desc = curie.704.d
+
+	flavor = curie.704.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_rocket_theory.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	trigger = {
+
+	}
+
+	immediate = {
+		set_variable = {
+			name = rocket_treatise_randomizer_var
+			value = { 1 20 }
+		}
+		round_variable = {
+			name = rocket_treatise_randomizer_var
+			nearest = 1
+		}
+		var:curie_physicist_var ?= {
+			set_variable = {
+				name = curie_physicist_achievement_rocket_treatise_var
+				value = flag:curie_physicist_achievement_rocket_treatise_loc
+			}
+			save_scope_as = curie_physicist_scope
+		}
+	}
+
+	option = {	#
+		name = curie.704.g
+		default_option = yes
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 1 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 15 }
+		add_modifier = {
+			name = curie_rocket_treatise_modifier
+			years = 5
+		}
+	}
+
+	option = {	#
+		name = curie.704.h
+		trigger = {
+			NOT = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_theorist
+				}
+			}
+		}
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 1 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 15 }
+		if = {
+			limit = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_analyst
+				}
+			}
+			var:curie_physicist_var ?= {
+				remove_trait = curie_rocket_analyst
+			}
+		}
+		if = {
+			limit = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_maximalist
+				}
+			}
+			var:curie_physicist_var ?= {
+				remove_trait = curie_rocket_maximalist
+			}
+		}
+		var:curie_physicist_var ?= {
+			add_trait = curie_rocket_theorist
+		}
+	}
+}
+
+#Curie 705: Rocket Improvement - Selection
+curie.705 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = curie.705.t
+	desc = curie.705.d
+	flavor = curie.705.f
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_rocket_improvement.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	duration = 3
+
+	trigger = {
+	}
+
+	immediate = {
+		set_variable = curie_rocket_improvement_selection_var
+	}
+
+	option = {	#Helium Pressure System
+		name = curie.705.g
+		highlighted_option = yes
+		custom_tooltip = curie.705.g_tt
+		show_as_unavailable = {
+			NOT = {
+				has_variable = curie_rocket_improvement_helium_pressure_var
+			}
+		}
+
+		trigger = {
+			curie_rocket_improvement_helium_pressure_possible_trigger = yes
+			curie_no_active_rocket_improvement_trigger = yes
+		}
+
+		set_variable = {
+			name = curie_rocket_improvement_target_var
+			value = flag:curie_rocket_improvement_helium_pressure_flag
+		}
+		add_journal_entry = {
+			type = je_curie_rocket_improvement
+		}
+	}
+
+	option = {	#Water-Ethanol Mixture
+		name = curie.705.h
+		highlighted_option = yes
+		custom_tooltip = curie.705.h_tt
+		show_as_unavailable = {
+			NOT = {
+				has_variable = curie_rocket_improvement_water_ethanol_var
+			}
+		}
+
+		trigger = {
+			curie_rocket_improvement_water_ethanol_possible_trigger = yes
+			curie_no_active_rocket_improvement_trigger = yes
+		}
+
+		set_variable = {
+			name = curie_rocket_improvement_target_var
+			value = flag:curie_rocket_improvement_water_ethanol_flag
+		}
+		add_journal_entry = {
+			type = je_curie_rocket_improvement
+		}
+	}
+
+	option = {	#Metal Collar
+		name = curie.705.i
+		highlighted_option = yes
+		custom_tooltip = curie.705.i_tt
+		show_as_unavailable = {
+			NOT = {
+				has_variable = curie_rocket_improvement_metal_collar_var
+			}
+		}
+
+		trigger = {
+			curie_rocket_improvement_metal_collar_possible_trigger = yes
+			curie_no_active_rocket_improvement_trigger = yes
+		}
+
+		set_variable = {
+			name = curie_rocket_improvement_target_var
+			value = flag:curie_rocket_improvement_metal_collar_flag
+		}
+		add_journal_entry = {
+			type = je_curie_rocket_improvement
+		}
+	}
+
+	option = {	#Scientific Instruments
+		name = curie.705.j
+		highlighted_option = yes
+		custom_tooltip = curie.705.j_tt
+		show_as_unavailable = {
+			NOT = {
+				has_variable = curie_rocket_improvement_scientific_instruments_var
+			}
+		}
+
+		trigger = {
+			curie_rocket_improvement_scientific_instruments_possible_trigger = yes
+			curie_no_active_rocket_improvement_trigger = yes
+		}
+
+		set_variable = {
+			name = curie_rocket_improvement_target_var
+			value = flag:curie_rocket_improvement_scientific_instruments_flag
+		}
+		add_journal_entry = {
+			type = je_curie_rocket_improvement
+		}
+	}
+
+	option = {	#Equipment Parachute
+		name = curie.705.k
+		highlighted_option = yes
+		custom_tooltip = curie.705.k_tt
+		show_as_unavailable = {
+			NOT = {
+				has_variable = curie_rocket_improvement_equipment_parachute_var
+			}
+		}
+
+		trigger = {
+			curie_rocket_improvement_equipment_parachute_possible_trigger = yes
+			curie_no_active_rocket_improvement_trigger = yes
+		}
+
+		set_variable = {
+			name = curie_rocket_improvement_target_var
+			value = flag:curie_rocket_improvement_equipment_parachute_flag
+		}
+		add_journal_entry = {
+			type = je_curie_rocket_improvement
+		}
+	}
+
+	option = {	#Nevermind
+		name = dubois.201.g
+		default_option = yes
+
+		trigger = {
+			is_player = yes
+		}
+	}
+
+	after = {
+		remove_variable = curie_rocket_improvement_selection_var
+	}
+}
+
+#Curie 706: Rocket Improvement
+curie.706 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = curie.706.t
+	desc = curie.706.d
+	flavor = curie.706.f
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_rocket_plan.dds"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	duration = 3
+
+	immediate = {
+		var:curie_physicist_var ?= {
+			set_variable = {
+				name = curie_physicist_achievement_rocket_improvement_var
+				value = flag:curie_physicist_achievement_rocket_improvement_loc
+			}
+			save_scope_as = curie_physicist_scope
+		}
+	}
+
+	option = {	#Helium Pressure System
+		name = curie.706.g
+		default_option = yes
+
+		curie_add_rocket_improvement_effect = yes
+		rocket_physicist_experience_gain_effect = { AMOUNT = 15 }
+	}
+
+	option = {	#Specialization
+		name = curie.706.h
+
+		trigger = {
+			NOT = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_analyst
+				}
+			}
+		}
+
+		curie_add_rocket_improvement_effect = yes
+		if = {
+			limit = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_theorist
+				}
+			}
+			var:curie_physicist_var ?= {
+				remove_trait = curie_rocket_theorist
+			}
+		}
+		if = {
+			limit = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_maximalist
+				}
+			}
+			var:curie_physicist_var ?= {
+				remove_trait = curie_rocket_maximalist
+			}
+		}
+		var:curie_physicist_var ?= {
+			add_trait = curie_rocket_analyst
+		}
+	}
+
+	after = {
+		remove_variable = curie_rocket_improvement_target_var
+	}
+}
+
+#Curie 707: $PILOT$ breaks the Sound Barrier
+curie.707 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = curie.707.t
+
+	desc = curie.707.d
+
+	flavor = curie.707.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_supersonic_flight.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	immediate = {
+		var:curie_physicist_var ?= {
+			set_variable = {
+				name = curie_physicist_achievement_supersonic_flight_var
+				value = flag:curie_physicist_achievement_supersonic_flight_loc
+			}
+		}
+		var:tesla_engineer_var ?= {
+			set_variable = {
+				name = curie_physicist_achievement_supersonic_flight_var
+				value = flag:curie_physicist_achievement_supersonic_flight_loc
+			}
+		}
+	}
+
+	option = {	#
+		name = curie.707.g
+		default_option = yes
+		pilot_experience_gain_effect = { AMOUNT = 100 }
+		aeronautical_engineer_experience_gain_effect = { AMOUNT = 50 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 50 }
+		if = {
+			limit = {
+				NOT = {
+					any_country = {
+						has_modifier = curie_supersonic_flight_modifier
+					}
+				}
+			}
+			add_modifier = {
+				name = curie_supersonic_flight_modifier
+			}
+		}
+	}
+}
+
+#Curie 708: Secure Launch Pad
+curie.708 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+
+	title = curie.708.t
+
+	desc = curie.708.d
+
+	flavor = curie.708.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_peenemuende.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	option = {	#
+		name = curie.708.g
+		default_option = yes
+		aeronautical_engineer_experience_gain_effect = { AMOUNT = 20 }
+		rocket_physicist_experience_gain_effect = { AMOUNT = 20 }
+		random_scope_state = {
+			limit = {
+				has_building = building_curie_rocket
+			}
+			activate_production_method = {
+				building_type = building_curie_rocket
+				production_method = pm_curie_rocket_launch_advanced
+			}
+		}
+	}
+}
+
+#Curie 709: Rocket Tests Completed
+curie.709 = {
+	dlc = dlc_morgenrote
+
+	placement = scope:curie_rocket_state
+
+	type = country_event
+
+	title = curie.709.t
+
+	desc = curie.709.d
+
+	flavor = curie.709.f
+
+	duration = 3
+
+	event_image = {
+		texture = "gfx/event_pictures/curie_pictures/curie_rocket_test.dds"
+	}
+
+	icon = "gfx/interface/icons/event_icons/event_rocketry.dds"
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	immediate = {
+		if = {
+			limit = {
+				curie_has_rocket_test_site_trigger = yes
+			}
+			random_scope_state = {
+				limit = {
+					any_scope_building = {
+						is_building_type = building_curie_rocket
+					}
+				}
+				save_scope_as = curie_rocket_state
+			}
+		}
+		else = {
+			random_scope_state = {
+				limit = {
+					is_capital = yes
+				}
+				save_scope_as = curie_rocket_state
+			}
+		}
+	}
+
+	option = {	#
+		name = curie.709.g
+		default_option = yes
+		rocket_physicist_experience_gain_effect = { AMOUNT = 20 }
+		curie_add_x_physical_data_effect = { AMOUNT = 25 }
+	}
+
+	option = {	#
+		name = curie.709.h
+		trigger = {
+			NOT = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_maximalist
+				}
+			}
+		}
+		rocket_physicist_experience_gain_effect = { AMOUNT = 15 }
+		if = {
+			limit = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_analyst
+				}
+			}
+			var:curie_physicist_var ?= {
+				remove_trait = curie_rocket_analyst
+			}
+		}
+		if = {
+			limit = {
+				var:curie_physicist_var ?= {
+					has_trait = curie_rocket_theorist
+				}
+			}
+			var:curie_physicist_var ?= {
+				remove_trait = curie_rocket_theorist
+			}
+		}
+		var:curie_physicist_var ?= {
+			add_trait = curie_rocket_maximalist
+		}
+	}
+}
+
+#Curie 711: Rocket Launch
+curie.711 = {
+	dlc = dlc_morgenrote
+
+	type = country_event
+	hidden = yes
+
+	cooldown = {
+		days = curie_rocket_launch_cooldown_value
+	}
+
+	immediate = {
+		curie_rocket_launch_effect = yes
 	}
 }

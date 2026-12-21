@@ -1360,6 +1360,637 @@ curie_physicist_radiosonde_button_effect = {
 	}
 }
 
+##########################################################################################################
+
+### Rocket Treatise ###
+
+#Effect to add $AMOUNT$ Rocket Treatise
+curie_add_x_rocket_treatises_effect = {
+	# Amount = amount of rocket_treatises to add
+	save_temporary_scope_value_as = { #This is used to display the amount in the tooltip
+		name = rocket_treatises_amount
+		value = $AMOUNT$
+	}
+
+	#This part is used to display an accurate tooltip (Gain, loss, etc.)
+	if = { #Negative Plural Tooltip if $AMOUNT$ is negative
+		limit = { $AMOUNT$ < -1 }
+		custom_tooltip = curie_add_x_rocket_treatises_minus_x_tt
+	}
+	if = { #Negative Singular Tooltip if $AMOUNT$ is negative
+		limit = { $AMOUNT$ = -1 }
+		custom_tooltip = curie_add_x_rocket_treatises_minus_1_tt
+	}
+	if = { #Neutral Tooltip if $AMOUNT$ is 0
+		limit = { $AMOUNT$ = 0 }
+		custom_tooltip = curie_add_x_rocket_treatises_0_tt
+	}
+	if = { #Positive Plural Tooltip if $AMOUNT$ is positive
+		limit = { $AMOUNT$ = 1 }
+		custom_tooltip = curie_add_x_rocket_treatises_plus_1_tt
+	}
+	if = { #Positive Plural Tooltip if $AMOUNT$ is positive
+		limit = { $AMOUNT$ > 1 }
+		custom_tooltip = curie_add_x_rocket_treatises_plus_x_tt
+	}
+
+	#This part adds the AMOUNT of rocket_treatises
+	if = { #Fallback if the variable does not exist yet
+		limit = {
+			NOT = {
+				has_variable = curie_rocket_treatises_var
+			}
+		}
+		set_variable = {
+			name = curie_rocket_treatises_var
+			value = 0
+		}
+	}
+	change_variable = {
+		name = curie_rocket_treatises_var
+		add = scope:rocket_treatises_amount
+	}
+
+	#curie_physicist_total_rocket_treatises_var is used to keep track of all the rocket_treatises that a specific physicist found.
+	#It is used to show how successful the physicist is.
+	#Every time a normal physicist object is added, the same number gets added here.
+	if = {
+		limit = { #Only works if there actually is a physicist
+			has_variable = curie_physicist_var
+		}
+		var:curie_physicist_var = {
+			if = { #Fallback if the variable does not exist yet
+				limit = {
+					NOT = {
+						has_variable = curie_physicist_total_rocket_treatises_var
+					}
+				}
+				set_variable = {
+					name = curie_physicist_total_rocket_treatises_var
+					value = 0
+				}
+			}
+			change_variable = { #The amount of rocket_treatises that this physicist discovered
+				name = curie_physicist_total_rocket_treatises_var
+				add = scope:rocket_treatises_amount
+			}
+		}
+	}
+}
+
+### Rocket Launch ###
+
+#Button Effect
+curie_rocket_launch_button_effect = {
+	var:curie_physicist_var ?= {
+		set_character_busy_and_immortal = yes
+	}
+	add_journal_entry = {
+		type = je_curie_rocket_launch
+	}
+}
+
+#Rocket Technology Effect
+curie_rocket_technology_effect = {
+	if = {
+		limit = {
+			NOT = {
+				has_variable = curie_num_rocket_technologies_var
+			}
+		}
+		set_variable = {
+			name = curie_num_rocket_technologies_var
+			value = 0
+		}
+	}
+	change_variable = {
+		name = curie_num_rocket_technologies_var
+		add = 1
+	}
+}
+
+#Rocket Launch Effect
+curie_rocket_launch_effect = {
+	#Is this our first launch?
+	if = {
+		limit = {
+			NOT = {
+				has_variable = curie_first_rocket_launch_var
+			}
+		}
+		set_variable = {
+			name = curie_first_rocket_launch_var
+			value = year
+		}
+	}
+	#How many launches?
+	if = {
+		limit = {
+			NOT = {
+				has_variable = curie_num_rocket_launches_var
+			}
+		}
+		set_variable = {
+			name = curie_num_rocket_launches_var
+			value = 0
+		}
+	}
+	change_variable = {
+		name = curie_num_rocket_launches_var
+		add = 1
+	}
+	#Does the launch succeed?
+	set_variable = {
+		name = curie_rocket_roll_var
+		value = { integer_range = { min = 1 max = 100 } }
+	}
+
+	#Rocket Launch: Failure!
+	if = {
+		limit = {
+			var:curie_rocket_roll_var < curie_rocket_fail_chance_value
+		}
+		curie_rocket_launch_log_launch_failure_event_effect = yes
+		set_variable = {
+			name = curie_rocket_last_speed_var
+			value = {
+				integer_range = { min = 5 max = 35 }
+				multiply = curie_rocket_v_max_value
+				divide = 100
+			}
+		}
+		#How many failures?
+		if = {
+			limit = {
+				NOT = {
+					has_variable = curie_num_rocket_failures_var
+				}
+			}
+			set_variable = {
+				name = curie_num_rocket_failures_var
+				value = 0
+			}
+		}
+		change_variable = {
+			name = curie_num_rocket_failures_var
+			add = 1
+		}
+		#This may lead to a rocket explosion
+		if = {
+			limit = {
+				any_scope_building = {
+					is_building_type = building_curie_rocket
+					has_active_production_method = pm_curie_rocket_launch_standard
+				}
+			}
+			random_list = {
+				45 = {}
+				1 = {
+					modifier = {
+						if = {
+							limit = {
+								var:curie_physicist_var ?= { has_trait = curie_rocket_maniac }
+							}
+							add = 4
+						}
+					}
+					trigger_event = {
+						id = curie.703
+					}
+				}
+			}
+		}
+	}
+	#Rocket Launch: Success!
+	else = {
+		curie_rocket_launch_log_successful_start_event_effect = yes
+		rocket_physicist_experience_gain_effect = { AMOUNT = 5 }
+		if = {
+			limit = {
+				has_variable = curie_rocket_tech_amateur_rocketry_var
+			}
+			curie_add_x_physical_data_effect = { AMOUNT = 5 }
+		}
+		set_variable = {
+			name = curie_rocket_spread_var
+			value = { integer_range = { min = 0 max = 50 } }
+		}
+		change_variable = {
+			name = curie_rocket_spread_var
+			add = { integer_range = { min = 0 max = 50 } }
+		}
+		set_variable = {
+			name = curie_rocket_last_speed_var
+			value = {
+				value = curie_rocket_v_max_value
+				subtract = curie_rocket_v_min_value
+				multiply = var:curie_rocket_spread_var
+				divide = 100
+				add = curie_rocket_v_min_value
+			}
+		}
+	}
+
+	#Altitude from Speed Value
+	set_variable = {
+		name = curie_rocket_last_altitude_var
+		value = curie_rocket_altitude_from_speed_value
+	}
+
+	#Altitude Record
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = curie_rocket_record_altitude_var }
+				var:curie_rocket_last_altitude_var > var:curie_rocket_record_altitude_var
+			}
+		}
+		set_variable = {
+			name = curie_rocket_record_altitude_var
+			value = var:curie_rocket_last_altitude_var
+		}
+		rocket_physicist_experience_gain_effect = { AMOUNT = 10 }
+		post_notification = curie_rocket_altitude_record_broken_notification
+	}
+
+	#Speed Record
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = curie_rocket_record_speed_var }
+				var:curie_rocket_last_speed_var > var:curie_rocket_record_speed_var
+			}
+		}
+		set_variable = {
+			name = curie_rocket_record_speed_var
+			value = var:curie_rocket_last_speed_var
+		}
+		rocket_physicist_experience_gain_effect = { AMOUNT = 10 }
+		post_notification = curie_rocket_speed_record_broken_notification
+	}
+
+	#Supersonic
+	if = {
+		limit = {
+			var:curie_rocket_last_speed_var >= 1235
+			NOT = { has_variable = curie_rocket_reached_supersonic_var }
+		}
+		set_variable = curie_rocket_reached_supersonic_var
+		if = {
+			limit = {
+				NOT = {
+					has_global_variable = curie_rocket_first_supersonic_global_var
+				}
+			}
+			set_global_variable = {
+				name = curie_rocket_first_supersonic_global_var
+				value = ROOT
+			}
+		}
+		trigger_event = {
+			id = curie.701
+		}
+	}
+
+	#SPACE! (RIP Jim Curry)
+	if = {
+		limit = {
+			var:curie_rocket_last_altitude_var >= 100
+			NOT = { has_variable = curie_rocket_reached_space_var }
+		}
+		set_variable = curie_rocket_reached_space_var
+		if = {
+			limit = {
+				NOT = {
+					has_global_variable = curie_rocket_first_in_space_global_var
+				}
+			}
+			set_global_variable = {
+				name = curie_rocket_first_in_space_global_var
+				value = ROOT
+			}
+		}
+		trigger_event = {
+			id = curie.702
+		}
+	}
+}
+
+### Event Log ###
+
+#Clears all Event log containers
+curie_rocket_launch_clear_event_log_containers_je_scope_effect = {
+	every_container = {
+		limit = {
+			has_tag = curie_rocket_launch_event
+		}
+		destroy_container = yes
+	}
+	clear_variable_list = curie_rocket_launch_events_list
+}
+
+#Creates a new container which is used in the JE to display recent events.
+# Execute in the Journal Entry scope.
+# An event in this case is a short text which will be displayed in a list.
+curie_rocket_launch_event_list_add_container_entry_effect = {
+	# ICON = Icon reference, in our case a flag which references a loc key
+	# TITLE_LOCALIZATION_KEY = Title localization
+	# TOOLTIP_KEY = Localization key for the event description
+	# PRIMARY_COUNTRY = Country to reference in event description
+	# ADDITIONAL_EFFECTS_CONTAINER = Additional effects in the container scope
+	create_container = {
+		tags = { mr_mod curie_rocket_launch_event }
+		parent = this
+		save_scope_as = curie_rocket_launch_event_container_scope
+	}
+
+	scope:curie_rocket_launch_event_container_scope ?= {
+		set_variable = {
+			name = event_container_icon
+			value = $ICON$
+		}
+		set_variable = {
+			name = event_container_primary_country
+			value = $PRIMARY_COUNTRY$
+		}
+		set_variable = {
+			name = event_container_title_loc
+			value = $TITLE_LOCALIZATION_KEY$
+		}
+		set_variable = {
+			name = event_container_tt
+			value = $TOOLTIP_KEY$
+		}
+		set_variable = {
+			name = event_container_date
+			value = game_date
+		}
+		$ADDITIONAL_EFFECTS_CONTAINER$
+	}
+	add_to_variable_list = {
+		name = curie_rocket_launch_events_list
+		target = scope:curie_rocket_launch_event_container_scope
+	}
+}
+
+### Positive Effects ###
+
+curie_rocket_launch_log_successful_start_event_effect = {
+	je:je_curie_rocket_launch ?= {
+		curie_rocket_launch_event_list_add_container_entry_effect = {
+			ICON = flag:curie_rocket_launch_event_successful_start_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_successful_start_title_flag
+			TOOLTIP_KEY = flag:curie_rocket_launch_event_successful_start_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+				set_variable = {
+					name = event_container_outcome_var
+					value = root.curie_rocket_data_success_reward_value
+				}
+			"
+		}
+	}
+	curie_add_x_physical_data_effect = { AMOUNT = curie_rocket_data_success_reward_value }
+}
+
+#curie_rocket_launch_log_record_broken_event_effect = {
+#	je:je_curie_rocket_launch ?= {
+#		curie_rocket_launch_event_list_add_container_entry_effect = {
+#			ICON = flag:curie_rocket_launch_event_record_broken_icon_flag
+#			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_record_broken_title_flag
+#			TOOLTIP_KEY = flag:curie_rocket_launch_event_record_broken_flag
+#			PRIMARY_COUNTRY = root
+#			ADDITIONAL_EFFECTS_CONTAINER = "
+#			"
+#		}
+#	}
+#}
+
+### Neutral Effect ###
+
+#curie_rocket_launch_log_launch_postponed_event_effect = {
+#	je:je_curie_rocket_launch ?= {
+#		curie_rocket_launch_event_list_add_container_entry_effect = {
+#			ICON = flag:curie_rocket_launch_event_launch_postponed_icon_flag
+#			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_launch_postponed_title_flag
+#			TOOLTIP_KEY = flag:curie_rocket_launch_event_launch_postponed_flag
+#			PRIMARY_COUNTRY = root
+#			ADDITIONAL_EFFECTS_CONTAINER = "
+#			"
+#		}
+#	}
+#}
+
+### Negative Effect ###
+
+curie_rocket_launch_log_launch_failure_event_effect = {
+	je:je_curie_rocket_launch ?= {
+		curie_rocket_launch_event_list_add_container_entry_effect = {
+			ICON = flag:curie_rocket_launch_event_launch_failure_icon_flag
+			TITLE_LOCALIZATION_KEY = flag:curie_rocket_launch_event_launch_failure_title_flag
+			TOOLTIP_KEY = flag:curie_rocket_launch_event_launch_failure_flag
+			PRIMARY_COUNTRY = root
+			ADDITIONAL_EFFECTS_CONTAINER = "
+				set_variable = {
+					name = event_container_outcome_var
+					value = root.curie_rocket_data_fail_reward_value
+				}
+			"
+		}
+	}
+	curie_add_x_physical_data_effect = { AMOUNT = curie_rocket_data_fail_reward_value }
+}
+
+### Rocket Improvement ###
+
+#Button Effect
+curie_rocket_improvement_button_effect = {
+	trigger_event = {
+		id = curie.705
+		popup = yes
+	}
+}
+
+#Improvement effect
+curie_add_rocket_improvement_effect = {
+	custom_tooltip = curie_add_rocket_improvement_effect_tt
+	if = {
+		limit = {
+			NOT = {
+				has_variable = curie_num_rocket_improvements_var
+			}
+		}
+		set_variable = {
+			name = curie_num_rocket_improvements_var
+			value = 0
+		}
+	}
+	change_variable = {
+		name = curie_num_rocket_improvements_var
+		add = 1
+	}
+
+	if = {
+		limit = {
+			var:curie_rocket_improvement_target_var ?= flag:curie_rocket_improvement_helium_pressure_flag
+		}
+		set_variable = curie_rocket_improvement_helium_pressure_var
+	}
+	if = {
+		limit = {
+			var:curie_rocket_improvement_target_var ?= flag:curie_rocket_improvement_water_ethanol_flag
+		}
+		set_variable = curie_rocket_improvement_water_ethanol_var
+	}
+	if = {
+		limit = {
+			var:curie_rocket_improvement_target_var ?= flag:curie_rocket_improvement_metal_collar_flag
+		}
+		set_variable = curie_rocket_improvement_metal_collar_var
+	}
+	if = {
+		limit = {
+			var:curie_rocket_improvement_target_var ?= flag:curie_rocket_improvement_scientific_instruments_flag
+		}
+		set_variable = curie_rocket_improvement_scientific_instruments_var
+	}
+	if = {
+		limit = {
+			var:curie_rocket_improvement_target_var ?= flag:curie_rocket_improvement_equipment_parachute_flag
+		}
+		set_variable = curie_rocket_improvement_equipment_parachute_var
+	}
+}
+
+### Secure Launch Pad ###
+
+#Button Effect
+curie_secure_launch_pad_button_effect = {
+	var:curie_physicist_var ?= {
+		set_character_busy_and_immortal = yes
+	}
+	var:tesla_engineer_var ?= {
+		set_character_busy_and_immortal = yes
+	}
+	add_journal_entry = {
+		type = je_curie_secure_launch_pad
+	}
+
+}
+
+### Supersonic Flight ###
+curie_supersonic_flight_button_effect = {
+	set_global_variable = {
+		name = curie_supersonic_flight_global_var
+		value = ROOT
+	}
+	trigger_event = {
+		id = curie.707
+	}
+}
+
+curie_ai_rocket_physicist_researches_technologies_effect = {
+	#Tech Tier 1: Rocket Equation
+	if = {
+		limit = {
+			NOT = { has_variable = curie_rocket_tech_rocket_equation_var }
+			var:curie_physical_data_var >= 25
+		}
+
+		curie_sub_x_physical_data_effect = { AMOUNT = 25 }
+		set_variable = curie_rocket_tech_rocket_equation_var
+		curie_rocket_technology_effect = yes
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 1 } #Yes, the AI cheats in this case
+	}
+	#Tech Tier 2: Most important Techs for Pioneer Rocket Launches
+	else_if = {
+		limit = {
+			has_variable = curie_rocket_tech_rocket_equation_var
+			NOT = { has_variable = curie_rocket_tech_liquid_fuel_rocket_var }
+			var:curie_physical_data_var >= 100
+		}
+		
+		curie_sub_x_physical_data_effect = { AMOUNT = 100 } #Discount, because Ai is not as good as a human
+		set_variable = curie_rocket_tech_de_laval_nozzle_rocket_var
+		set_variable = curie_rocket_tech_spaceflight_theory_var
+		set_variable = curie_rocket_tech_amateur_rocketry_var
+		set_variable = curie_rocket_tech_solid_fuel_rocket_var
+		set_variable = curie_rocket_tech_liquid_fuel_rocket_var
+		curie_rocket_technology_effect = yes
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 5 } #Yes, the AI cheats in this case
+	}
+	#Tech Tier 3: Tech for Military Mobilizations
+	else_if = {
+		limit = {
+			has_variable = curie_rocket_tech_liquid_fuel_rocket_var
+			NOT = { has_variable = curie_rocket_tech_air_to_air_rocket_var }
+			var:curie_physical_data_var >= 150
+		}
+		
+		curie_sub_x_physical_data_effect = { AMOUNT = 150 } #Discount, because Ai is not as good as a human
+		set_variable = curie_rocket_tech_supersonic_aerodynamics_var
+		set_variable = curie_rocket_tech_multiple_rocket_launcher_var
+		set_variable = curie_rocket_tech_surface_to_surface_missile_var
+		set_variable = curie_rocket_tech_air_to_air_rocket_var
+		curie_rocket_technology_effect = yes
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 4 } #Yes, the AI cheats in this case
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+			}
+			create_building = {
+				building = "building_curie_rocket"
+				level = 1
+			}
+		}
+	}
+	#Tech Tier 4: Early V2 Program
+	else_if = {
+		limit = {
+			has_variable = curie_rocket_tech_air_to_air_rocket_var
+			NOT = { has_variable = curie_rocket_tech_static_test_stand_var }
+			var:curie_physical_data_var >= 200
+		}
+		
+		curie_sub_x_physical_data_effect = { AMOUNT = 200 } #Discount, because Ai is not as good as a human
+		set_variable = curie_rocket_tech_regenerative_cooling_var
+		set_variable = curie_rocket_tech_turbopump_var
+		set_variable = curie_rocket_tech_graphite_steel_rudder_var
+		set_variable = curie_rocket_tech_static_test_stand_var
+		curie_rocket_technology_effect = yes
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 4 } #Yes, the AI cheats in this case
+	}
+	#Tech Tier 5: V2 Ballistic Missile
+	else_if = {
+		limit = {
+			has_variable = curie_rocket_tech_static_test_stand_var
+			NOT = { has_variable = curie_rocket_tech_wind_tunnel_testing_var }
+			var:curie_physical_data_var >= 300
+		}
+		
+		curie_sub_x_physical_data_effect = { AMOUNT = 300 }
+		set_variable = curie_rocket_tech_mineral_wool_var
+		set_variable = curie_rocket_tech_gyroscopic_stabilization_var
+		set_variable = curie_rocket_tech_wind_tunnel_testing_var
+		curie_rocket_technology_effect = yes
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 3 } #Yes, the AI cheats in this case
+	}
+	#Tech Tier 6: Space & Supersonic Flight
+	else_if = {
+		limit = {
+			has_variable = curie_rocket_tech_wind_tunnel_testing_var
+			NOT = { has_variable = curie_rocket_tech_wind_tunnel_testing_var }
+			var:curie_physical_data_var >= 300
+		}
+		
+		curie_sub_x_physical_data_effect = { AMOUNT = 300 }
+		set_variable = curie_rocket_tech_rocket_powered_aircraft_var
+		set_variable = curie_rocket_tech_spaceflight_var
+		curie_rocket_technology_effect = yes
+		curie_add_x_rocket_treatises_effect = { AMOUNT = 2 } #Yes, the AI cheats in this case
+	}
+}
+
 ##############################
 
 ###Ranking for Physicists###
