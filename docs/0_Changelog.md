@@ -26,6 +26,9 @@ Changes:
 - Constantin Siegwart-Müller is no longer the leader of the devout (as he otherwise converts to protestantism out of some reason).
 - Changed Franklin de Massena's name to José Franklin da Silva Massena.
 
+Fixes:
+- Fixed the names of various Japanese writers being in the wrong order.
+
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
 - Xuesen Qian (Chinese Physicist)
