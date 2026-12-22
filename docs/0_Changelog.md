@@ -32,6 +32,7 @@ Fixes:
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
 - Xuesen Qian (Chinese Physicist)
+- Robert Esnault-Pelterie (French Physicist and Engineer)
 - Tódor Kármán (Hungarian Physicist)
 - Gaetano Crocco (Italian Physicist and Engineer)
 - Luigi Gussalli (Italian Physicist and Engineer)
