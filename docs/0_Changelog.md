@@ -28,6 +28,7 @@ Changes:
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
+- Xuesen Qian (Chinese Physicist)
 - Tódor Kármán (Hungarian Physicist)
 - Gaetano Crocco (Italian Physicist and Engineer)
 - Luigi Gussalli (Italian Physicist and Engineer)
