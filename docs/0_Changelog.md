@@ -38,3 +38,4 @@ Characters:
 - Luigi Gussalli (Italian Physicist and Engineer)
 - Karl Müller (Swiss Physicist)
 - Fritz Zwicky (Swiss Physicist and Astronomer)
+- Robert H. Goddard (American Physicist)
