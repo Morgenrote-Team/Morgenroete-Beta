@@ -29,6 +29,7 @@ Changes:
 
 Fixes:
 - Fixed the names of various Japanese writers being in the wrong order.
+- Fixed Tooltip of Physicist experience gain effect.
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
