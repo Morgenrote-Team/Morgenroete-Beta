@@ -36,6 +36,7 @@ Characters:
 - Tódor Kármán (Hungarian Physicist)
 - Gaetano Crocco (Italian Physicist and Engineer)
 - Luigi Gussalli (Italian Physicist and Engineer)
+- Wilhelm T. Unge (Swedish Physicist and Engineer)
 - Karl Müller (Swiss Physicist)
 - Fritz Zwicky (Swiss Physicist and Astronomer)
 - Robert H. Goddard (American Physicist)
