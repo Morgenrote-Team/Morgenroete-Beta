@@ -21,3 +21,22 @@ Rocketry - General
 -- Records: Beside Altitude and Speed records, there are special achievements: First Supersonic Rocket, First (Rocket) Space Flight.
 - Added Rocket Improvement: Rocket Physicist can invent - with the right (normal) Tehcnologies - useful additions to your rocket to collect more physicial data and make them safer.
 - With Rocket-powered aircraft, a Pilot and an Aeronautical Engineer, you can achieve the first (manned) Supersonic Flight.
+
+Changes:
+- Constantin Siegwart-Müller is no longer the leader of the devout (as he otherwise converts to protestantism out of some reason).
+- Changed Franklin de Massena's name to José Franklin da Silva Massena.
+
+Fixes:
+- Fixed the names of various Japanese writers being in the wrong order.
+
+Characters:
+- Casimir-Erasme Coquilhat (Belgian Physicist)
+- Xuesen Qian (Chinese Physicist)
+- Robert Esnault-Pelterie (French Physicist and Engineer)
+- Tódor Kármán (Hungarian Physicist)
+- Gaetano Crocco (Italian Physicist and Engineer)
+- Luigi Gussalli (Italian Physicist and Engineer)
+- Wilhelm T. Unge (Swedish Physicist and Engineer)
+- Karl Müller (Swiss Physicist)
+- Fritz Zwicky (Swiss Physicist and Astronomer)
+- Robert H. Goddard (American Physicist)
