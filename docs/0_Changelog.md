@@ -30,6 +30,7 @@ Changes:
 Fixes:
 - Fixed the names of various Japanese writers being in the wrong order.
 - Fixed Tooltip of Physicist experience gain effect.
+- Fixed the Mountaineering and Architect Alert.
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
