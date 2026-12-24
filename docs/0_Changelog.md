@@ -27,10 +27,15 @@ Changes:
 - Changed Franklin de Massena's name to José Franklin da Silva Massena.
 - Traits now have a bigger effect on the outcome of Volcano Expeditions. Geologists with positive traits have a lower risk of dangerous endeavors. This is particularily true for the Experienced Geologist and Famous Geologist and Volcanologist traits. It might however be a bad idea to send a senile scientist on the expedition.
 
+Graphics:
+- Replaced the old Archaeology icon with the new one used in the technology screen.
+
 Fixes:
 - Fixed the names of various Japanese writers being in the wrong order.
 - Fixed Tooltip of Physicist experience gain effect.
 - Fixed the Mountaineering, Balloonist and Architect Alert.
+- The Bab al-Mandeb crossing is now possible with either hydrogen or helium instead of only with helium.
+- Zeppelins can no longer fly while being constructed.
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
