@@ -25,9 +25,11 @@ Rocketry - General
 Changes:
 - Constantin Siegwart-Müller is no longer the leader of the devout (as he otherwise converts to protestantism out of some reason).
 - Changed Franklin de Massena's name to José Franklin da Silva Massena.
+- Traits now have a bigger effect on the outcome of Volcano Expeditions. Geologists with positive traits have a lower risk of dangerous endeavors. This is particularily true for the Experienced Geologist and Famous Geologist and Volcanologist traits. It might however be a bad idea to send a senile scientist on the expedition.
 
 Fixes:
 - Fixed the names of various Japanese writers being in the wrong order.
+- Fixed Tooltip of Physicist experience gain effect.
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
