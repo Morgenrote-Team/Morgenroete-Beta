@@ -35,6 +35,7 @@ Fixes:
 - Fixed Tooltip of Physicist experience gain effect.
 - Fixed the Mountaineering, Balloonist and Architect Alert.
 - The Bab al-Mandeb crossing is now possible with either hydrogen or helium instead of only with helium.
+- Zeppelins can no longer fly while being constructed.
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
