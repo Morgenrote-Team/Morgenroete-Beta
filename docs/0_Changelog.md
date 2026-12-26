@@ -39,6 +39,7 @@ Fixes:
 - Fixed various Journal Entry titles which got broken when completed.
 - The Commonwealth Championship should no longer be available multiple times before you click a button in the event.
 - Reconstruction of the Pergamon Altar is now possible again.
+- Hopefully fixed an issue that caused the wrong people to be displayed when the first transatlantic telegraph is sent.
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
