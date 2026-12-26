@@ -38,6 +38,7 @@ Fixes:
 - Zeppelins can no longer fly while being constructed.
 - Fixed various Journal Entry titles which got broken when completed.
 - The Commonwealth Championship should no longer be available multiple times before you click a button in the event.
+- Reconstruction of the Pergamon Altar is now possible again.
 
 Characters:
 - Casimir-Erasme Coquilhat (Belgian Physicist)
