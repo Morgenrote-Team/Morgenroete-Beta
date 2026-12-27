@@ -118,27 +118,52 @@ dubois_naturalist_unused_alert = {
 	valid = {
 		dubois_has_active_naturalist_no_tooltip = yes
 		OR = {
-			has_technology_researched = malaria_prevention
-			any_scope_building = {
-				is_building_type = building_logging_camp
-				level > 0
-				NOR = {
-					has_modifier = dubois_building_throughput_add_modifier
-					has_modifier = dubois_building_production_mult_modifier
-					has_modifier = dubois_building_goods_input_mult_modifier
-				}
-			}
+			#Improve Logging Camp / Rubber Plantation
+			ito_building_valid_for_forestry_project_no_tooltip_trigger = yes
+			ito_building_valid_for_rubber_project_no_tooltip_trigger = yes
+			#Botanical Expedition
 			AND = {
-				has_technology_researched = dubois_theory_of_evolution_tech
-				dubois_has_local_animal = yes
-				NOT = {
-					has_modifier = dubois_search_local_animal_modifier
+				NOR = {
+					has_modifier = ito_recent_botanical_expedition_modifier
+					has_variable = ito_botanical_expedition_target_choice_var
+					has_journal_entry = je_ito_botanical_expedition
+				}
+				dubois_botanical_expedition_banned_no_tooltip_trigger = no
+				OR = {
+					ito_country_is_potential_botanical_expedition_target_no_tooltip_trigger = yes
+					any_country = {
+						mr_has_research_charter_trigger = yes
+						ito_country_is_potential_botanical_expedition_target_no_tooltip_trigger = yes
+					}
 				}
 			}
-			OR = {
-				dubois_has_undocumented_animal_film = yes
-				dubois_has_undocumented_animal = yes
+			trigger_if = {
+				limit = { has_technology_researched = dubois_theory_of_evolution_tech }
+				#Search local Animal
+				AND = {
+					has_technology_researched = dubois_theory_of_evolution_tech
+					dubois_has_local_animal = yes
+					NOT = {
+						has_modifier = dubois_search_local_animal_modifier
+					}
+				}
+				#Heia Safari
+				AND = {
+					mr_gui_has_civilizing_mission_tech_trigger = yes
+					any_scope_building = {
+						is_building_type = building_dubois_zoo
+						level > 0
+					}
+					dubois_safari_possible = yes
+					NOR = {
+						has_modifier = dubois_on_safari_modifier
+						has_modifier = dubois_had_safari_modifier
+					}
+				}
 			}
+			#Document local Animal
+			dubois_has_undocumented_animal_film = yes
+			dubois_has_undocumented_animal = yes
 		}
 	}
 
