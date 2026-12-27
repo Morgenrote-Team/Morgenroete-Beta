@@ -11,4 +11,4 @@ Fixes:
 - Athlete characters no longer wear rags and instead use the default outfit.
 
 Characters:
--
+- Wilbur Wright (American Engineer and Pilot)
