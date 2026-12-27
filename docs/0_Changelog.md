@@ -14,4 +14,5 @@ Characters:
 - Orville Wright (American Engineer and Pilot)
 - Wilbur Wright (American Engineer and Pilot)
 - Constantin Negruzzi (Romanian Local Writer)
+- Iacob Negruzzi (Romanian Writer)
 - Vasile Pogor (Romanian Writer)
