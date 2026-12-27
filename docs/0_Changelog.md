@@ -18,4 +18,5 @@ Characters:
 - Constantin Negruzzi (Romanian Local Writer)
 - Iacob Negruzzi (Romanian Writer)
 - Vasile Pogor (Romanian Writer)
+- John Auldjo (Canadian-British Mountaineer)
 - Edward Whymper (British Mountaineer)
