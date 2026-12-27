@@ -246440,7 +246440,7 @@ mr_gbr_whymper_edward={
 	entity={ 0 0 }
 }
 
-mr_can_auldjo_alexander={
+mr_can_auldjo_john={
 	type=male
 	id=0
 	random_seed=0
