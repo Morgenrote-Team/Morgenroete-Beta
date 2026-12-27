@@ -9,6 +9,8 @@ Graphics:
 Fixes:
 - Fixed the Naturalist alert to work properly again.
 - Athlete characters no longer wear rags and instead use the default outfit.
+- Nuclear Physicists should no longer spawn until we properly implement them.
+- Historical Rocket Physicists now only spawn, when the country unlocked the Rocket Science technology.
 
 Characters:
 - Orville Wright (American Engineer and Pilot)
