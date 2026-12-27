@@ -13,3 +13,4 @@ Fixes:
 Characters:
 - Orville Wright (American Engineer and Pilot)
 - Wilbur Wright (American Engineer and Pilot)
+- Vasile Pogor (Romanian Writer)
