@@ -16,3 +16,4 @@ Characters:
 - Constantin Negruzzi (Romanian Local Writer)
 - Iacob Negruzzi (Romanian Writer)
 - Vasile Pogor (Romanian Writer)
+- Edward Whymper (British Mountaineer)
