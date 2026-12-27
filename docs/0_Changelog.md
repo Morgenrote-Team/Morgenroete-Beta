@@ -1,7 +1,7 @@
-Changelog for 2.9.3 "Tsiolkovsky"
+Changelog for 2.9.3a "Tsiolkovsky"
 
 Changes:
--
+- James David Forbes can now also spawn as a Mountaineer
 
 Graphics:
 -
