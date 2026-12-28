@@ -22,3 +22,4 @@ Characters:
 - John Auldjo (Canadian-British Mountaineer)
 - Edward Whymper (British Mountaineer)
 - Jean-Antoine Carrel (Italian Mountaineer)
+- Ethan Allen Crawford (American Mountaineer)
