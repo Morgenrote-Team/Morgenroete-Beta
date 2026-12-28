@@ -20,3 +20,4 @@ Characters:
 - Vasile Pogor (Romanian Writer)
 - John Auldjo (Canadian-British Mountaineer)
 - Edward Whymper (British Mountaineer)
+- Jean-Antoine Carrel (Italian Mountaineer)
