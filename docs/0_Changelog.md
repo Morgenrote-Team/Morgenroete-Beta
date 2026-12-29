@@ -4,7 +4,7 @@ Changes:
 - Pathogen and Vaccine projects now also get a little bit of of progress from Natural History universities.
 
 Graphics:
--
+- Replaced the Dinosaur Bone icon with the icon of the Paleontology Technology.
 
 Fixes:
 -
