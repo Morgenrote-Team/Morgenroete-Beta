@@ -7,7 +7,7 @@ Graphics:
 - Replaced the Dinosaur Bone icon with the icon of the Paleontology Technology.
 
 Fixes:
--
+- Academics should no longer be hireable while the spawn event is not resolved yet.
 
 Quality of Life:
 - Added some Alerts for Car Racing.
