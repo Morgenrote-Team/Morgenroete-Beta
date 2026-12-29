@@ -11,3 +11,4 @@ Fixes:
 
 Characters:
 - Jeong-woo Kim (Korean Engineer)
+- Yang-han Kim (Korean Engineer)
