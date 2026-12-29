@@ -1,13 +1,13 @@
 Changelog for 2.9.3b "Tsiolkovsky"
 
 Changes:
--
+- Pathogen and Vaccine projects now also get a little bit of of progress from Natural History universities.
 
 Graphics:
--
+- Replaced the Dinosaur Bone icon with the icon of the Paleontology Technology.
 
 Fixes:
--
+- Academics and Artists should no longer be hireable while the spawn event is not resolved yet. This seems to not have been a problem so far, but it might lead to issues in multiplayer or in the future.
 
 Quality of Life:
 - Added some Alerts for Car Racing.
