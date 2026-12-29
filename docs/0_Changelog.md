@@ -1,7 +1,7 @@
 Changelog for 2.9.3b "Tsiolkovsky"
 
 Changes:
--
+- Pathogen and Vaccine projects now also get a little bit of of progress from Natural History universities.
 
 Graphics:
 -
