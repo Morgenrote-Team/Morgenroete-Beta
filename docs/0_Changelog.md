@@ -9,6 +9,9 @@ Graphics:
 Fixes:
 -
 
+Quality of Life:
+- Added some Alerts for Car Racing.
+
 Characters:
 - Jeong-woo Kim (Korean Engineer)
 - Yang-han Kim (Korean Engineer)
