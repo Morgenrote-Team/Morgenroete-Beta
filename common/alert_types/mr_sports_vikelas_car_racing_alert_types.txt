@@ -1,0 +1,246 @@
+﻿# script_context = <script context>	# see later for list of valid script contexts
+# texture = <path>					# the path is relative to the "game" folder
+# valid = <trigger>					# an invalid alert will not be shown
+# open_panel = <panel_name>[|<tab>]	# if specified, this panel will open when the alert is clicked. Cannot specify both open_panel and open_popup
+									# an optional tab name can be specified after a | character
+# open_popup = <popup_name>			# if specified, this popup will open when the alert is clicked. Cannot specify both open_panel and open_popup
+# type = alert | important_action | angry_important_action	# if unspecified or "alert", this will be a standard alert. Otherwise, it will be shown inside the important actions alert (angry_important_action alerts are sorted first)
+# alert_group = <alert_group_name>	# if specified, multiple alerts in the same group will be grouped in the important actions alert (if they are "important_action"). "important_actions with unspecified alert_group will never be grouped together
+#
+# ------------------------------------------------------------------------------
+# Valid script contexts
+# ------------------------------------------------------------------------------
+# player_country
+# player_diplomatic_play
+# player_diplomatic_pact
+# player_diplomatic_action
+# player_diplomatic_relations
+# player_interest_group
+# player_invaded_state
+# player_national_market
+# player_involved_market
+# player_state
+# player_building
+# player_market_goods
+# player_commander
+# player_trade_route
+
+vikelas_found_automobile_club_possible_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/vikelas_sports_alert.dds"
+
+	valid = {
+		NOT = { has_variable = vikelas_automobile_club_var }
+		has_technology_researched = combustion_engine
+		has_technology_researched = organized_sports
+	}
+
+#	open_panel = tech_tree
+	type = important_action
+	alert_group = morgenroete
+}
+
+vikelas_long_distance_race_possible_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/vikelas_sports_alert.dds"
+
+	valid = {
+		has_technology_researched = combustion_engine
+		has_technology_researched = vikelas_international_sports_tech
+		NOR = {
+			has_global_variable = vikelas_endurance_race_ongoing_global_var
+			has_modifier = vikelas_endurance_race_hosted_modifier
+		}
+		any_scope_state = {
+			count >= 5
+		}
+	}
+
+#	open_panel = tech_tree
+	type = important_action
+	alert_group = morgenroete
+}
+
+vikelas_found_racing_team_possible_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/vikelas_sports_alert.dds"
+
+	valid = {
+		NOT = { has_variable = vikelas_autoracing_team_var }
+		has_variable = vikelas_automobile_club_var
+		has_variable = vikelas_racer_var
+		tesla_has_engineer_no_tooltip_trigger = yes
+		any_scope_building = {
+			is_building_type = building_automotive_industry
+			level >= 2
+		}
+	}
+
+#	open_panel = tech_tree
+	type = important_action
+	alert_group = morgenroete
+}
+
+vikelas_found_aiacr_possible_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/vikelas_sports_alert.dds"
+
+	valid = {
+		NOT = { has_global_variable = vikelas_autoracing_aiacr_founded_global_var }
+		has_variable = vikelas_automobile_club_var
+		has_technology_researched = combustion_engine
+		has_technology_researched = vikelas_international_sports_tech
+		any_country = {
+			has_variable = vikelas_automobile_club_var
+			count >= 10
+		}
+	}
+
+#	open_panel = tech_tree
+	type = important_action
+	alert_group = morgenroete
+}
+
+vikelas_build_race_track_possible_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/vikelas_sports_alert.dds"
+
+	valid = {
+		NOT = {
+			any_scope_state = {
+				any_scope_building = {
+					is_building_type = building_vikelas_circuit
+				}
+			}
+		}
+		has_variable = vikelas_automobile_club_var
+		has_technology_researched = combustion_engine
+		has_technology_researched = vikelas_international_sports_tech
+		has_technology_researched = paved_roads
+		has_variable = vikelas_racer_var
+		has_variable = tesla_engineer_var
+	}
+
+#	open_panel = tech_tree
+	type = important_action
+	alert_group = morgenroete
+}
+
+vikelas_found_grand_prix_possible_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/vikelas_sports_alert.dds"
+
+	valid = {
+		NOT = { has_global_variable = vikelas_autoracing_grand_prix_founded_var }
+		has_global_variable = vikelas_autoracing_aiacr_founded_global_var
+		has_variable = vikelas_automobile_club_var
+		has_technology_researched = vikelas_international_sports_tech
+		any_scope_building = {
+			is_building_type = building_vikelas_circuit
+		}
+		any_country = {
+			has_variable = vikelas_automobile_club_var
+			has_technology_researched = vikelas_international_sports_tech
+			count >= 5
+		}
+	}
+
+#	open_panel = tech_tree
+	type = important_action
+	alert_group = morgenroete
+}
+
+vikelas_car_improvement_possible_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/vikelas_sports_alert.dds"
+
+	valid = {
+		has_variable = vikelas_mechanic_var
+		vikelas_mechanic_improves_race_car_trigger = no
+		OR = {
+			AND = {
+				NOT = { var:vikelas_engine_level_var ?= 4 }
+				#Level 2 Trigger
+				trigger_if = {
+					limit = { var:vikelas_engine_level_var ?= 1 }
+					var:vikelas_mechanical_innovation_var >= 50
+				}
+				#Level 3 Trigger
+				trigger_if = {
+					limit = { var:vikelas_engine_level_var ?= 2 }
+					country_has_building_type_levels = {
+						target = bt:building_motor_industry
+						value  >= 5
+					}
+					var:vikelas_mechanical_innovation_var >= 100
+				}
+				#Level 4 Trigger
+				trigger_if = {
+					limit = { var:vikelas_engine_level_var = 3 }
+					has_technology_researched = compression_ignition
+					country_has_building_type_levels = {
+						target = bt:building_motor_industry
+						value  >= 10
+					}
+					var:vikelas_mechanical_innovation_var >= 150
+				}
+			}
+			AND = {
+				NOT = { var:vikelas_safety_level_var ?= 4 }
+				#Level 2 Trigger
+				trigger_if = {
+					limit = { var:vikelas_safety_level_var = 1 }
+					var:vikelas_mechanical_innovation_var >= 50
+				}
+				#Level 3 Trigger
+				trigger_if = {
+					limit = { var:vikelas_safety_level_var = 2 }
+					country_has_building_type_levels = {
+						target = bt:building_tooling_workshop
+						value  >= 5
+					}
+					var:vikelas_mechanical_innovation_var >= 100
+				}
+				#Level 4 Trigger
+				trigger_if = {
+					limit = { var:vikelas_safety_level_var = 3 }
+					has_technology_researched = paved_roads
+					country_has_building_type_levels = {
+						target = bt:building_tooling_workshop
+						value  >= 10
+					}
+					var:vikelas_mechanical_innovation_var >= 150
+				}
+			}
+			AND = {
+				NOT = { var:vikelas_body_level_var ?= 4 }
+				#Level 2 Trigger
+				trigger_if = {
+					limit = { var:vikelas_body_level_var = 1 }
+					var:vikelas_mechanical_innovation_var >= 50
+				}
+				#Level 3 Trigger
+				trigger_if = {
+					limit = { var:vikelas_body_level_var = 2 }
+					any_scope_building = {
+						is_building_type = building_vikelas_circuit
+					}
+					var:vikelas_mechanical_innovation_var >= 100
+				}
+				#Level 4 Trigger
+				trigger_if = {
+					limit = { var:vikelas_body_level_var = 3 }
+					has_technology_researched = vikelas_streamliners_tech
+					any_scope_building = {
+						is_building_type = building_vikelas_circuit
+					}
+					var:vikelas_mechanical_innovation_var >= 150
+				}
+			}
+		}
+	}
+
+#	open_panel = tech_tree
+	type = important_action
+	alert_group = morgenroete
+}
