@@ -11,6 +11,7 @@ Fixes:
 - Athlete characters no longer wear rags and instead use the default outfit.
 - Nuclear Physicists should no longer spawn until we properly implement them.
 - Historical Rocket Physicists now only spawn, when the country unlocked the Rocket Science technology.
+- Academics you hire should no longer be busy once you hired them except if your country has an active project.
 
 Characters:
 - Orville Wright (American Engineer and Pilot)
@@ -19,5 +20,7 @@ Characters:
 - Iacob Negruzzi (Romanian Writer)
 - Vasile Pogor (Romanian Writer)
 - John Auldjo (Canadian-British Mountaineer)
+- Henriette d'Angeville (French Mountaineer)
 - Edward Whymper (British Mountaineer)
 - Jean-Antoine Carrel (Italian Mountaineer)
+- Ethan Allen Crawford (American Mountaineer)
