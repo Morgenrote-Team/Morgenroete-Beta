@@ -14,6 +14,7 @@ Quality of Life:
 
 Characters:
 - Sigurd Savonius (Finnish Engineer)
+- Anton Flettner (German Engineer)
 - Jeong-woo Kim (Korean Engineer)
 - Yang-han Kim (Korean Engineer)
 - Kyugyŏng Yi (Korean Engineer, Astronomer and Geologist)
