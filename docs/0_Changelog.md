@@ -20,6 +20,7 @@ Characters:
 - Iacob Negruzzi (Romanian Writer)
 - Vasile Pogor (Romanian Writer)
 - John Auldjo (Canadian-British Mountaineer)
+- Henriette d'Angeville (French Mountaineer)
 - Edward Whymper (British Mountaineer)
 - Jean-Antoine Carrel (Italian Mountaineer)
 - Ethan Allen Crawford (American Mountaineer)
