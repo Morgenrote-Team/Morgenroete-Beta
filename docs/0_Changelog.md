@@ -10,4 +10,4 @@ Fixes:
 -
 
 Characters:
-- 
+- Jeong-woo Kim (Korean Engineer)
