@@ -15,6 +15,7 @@ Quality of Life:
 - Added some Alerts for Car Racing.
 
 Characters:
+- Joaquín Acosta (Colombian Engineer and Geologist)
 - Sigurd Savonius (Finnish Engineer)
 - Anton Flettner (German Engineer)
 - Jeong-woo Kim (Korean Engineer)
