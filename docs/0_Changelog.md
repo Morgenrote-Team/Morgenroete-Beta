@@ -16,6 +16,7 @@ Quality of Life:
 
 Characters:
 - Joaquín Acosta (Colombian Engineer and Geologist)
+- Manuel Ponce de León (Colombian Engineer)
 - Sigurd Savonius (Finnish Engineer)
 - Anton Flettner (German Engineer)
 - Jeong-woo Kim (Korean Engineer)
