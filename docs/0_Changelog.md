@@ -6,7 +6,10 @@ Changes:
 Graphics:
 - Replaced the Dinosaur Bone icon with the icon of the Paleontology Technology.
 - Replaced the Summit State Traits with ones that match the vanilla style better.
-- Replaced the Geyser Trait with ones that matches the vanilla style better.
+- Replaced the Geyser State Trait with ones that matches the vanilla style better.
+- Replaced the Great Formation State Trait with ones that matches the vanilla style better.
+- Replaced the Gorge State Trait with ones that matches the vanilla style better.
+- Replaced the Cave State Trait with ones that matches the vanilla style better.
 
 Fixes:
 - Academics and Artists should no longer be hireable while the spawn event is not resolved yet. This seems to not have been a problem so far, but it might lead to issues in multiplayer or in the future.
