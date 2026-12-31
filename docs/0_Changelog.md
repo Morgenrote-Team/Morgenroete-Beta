@@ -21,3 +21,4 @@ Characters:
 - Agustín Aveledo (Venezuelan Engineer)
 - Alfredo Jahn (Venezuelan Engineer, Naturalist and Ethnologist)
 - Lino José Revenga (Venezuelan Engineer)
+- Ricardo Zuloaga Tovar (Venezueland Engineer)
