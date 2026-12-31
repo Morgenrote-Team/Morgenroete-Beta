@@ -17,4 +17,5 @@ Characters:
 - Tulio Ospina Vázquez (Colombian Engineer and Geologist)
 - Miguel Triana Ruiz de Cote (Colombian Engineer, Archaeologist and Anthropologist)
 - Enrique Uribe White (Colombian Engineer and Astronomer)
+- Juan José Aguerrevere (Venezuelan Engineer)
 - Agustín Aveledo (Venezuelan Engineer)
