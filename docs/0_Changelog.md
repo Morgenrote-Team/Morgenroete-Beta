@@ -19,3 +19,4 @@ Characters:
 - Enrique Uribe White (Colombian Engineer and Astronomer)
 - Juan José Aguerrevere (Venezuelan Engineer)
 - Agustín Aveledo (Venezuelan Engineer)
+- Lino José Revenga (Venezuelan Engineer)
