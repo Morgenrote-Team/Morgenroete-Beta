@@ -19,4 +19,5 @@ Characters:
 - Enrique Uribe White (Colombian Engineer and Astronomer)
 - Juan José Aguerrevere (Venezuelan Engineer)
 - Agustín Aveledo (Venezuelan Engineer)
+- Alfredo Jahn (Venezuelan Engineer, Naturalist and Ethnologist)
 - Lino José Revenga (Venezuelan Engineer)
