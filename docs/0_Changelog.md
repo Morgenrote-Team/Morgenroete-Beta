@@ -14,3 +14,4 @@ Quality of Life:
 
 Characters:
 - Tulio Ospina Vázquez (Colombian Engineer and Geologist)
+- Miguel Triana Ruiz de Cote (Colombian Engineer, Archaeologist and Anthropologist)
