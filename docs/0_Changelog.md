@@ -1,5 +1,8 @@
 Changelog for 2.9.3d "Tsiolkovsky"
 
+Compatibility:
+- added some built in compatibility with the Regional Power Grids Mod.
+
 Changes:
 -
 
@@ -19,3 +22,4 @@ Characters:
 - Francisco José Landín Otoya (Ecuadorian Engineer)
 - Federico Páez Chiriboga (Ecuadorian Engineer)
 - Lucas Fernandez Peña (Venezuelan Engineer)
+- José Félix Merizalde (Colombian Physician)
