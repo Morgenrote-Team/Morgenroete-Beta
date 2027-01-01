@@ -13,6 +13,7 @@ Quality of Life:
 -
 
 Characters:
+- Octavio Cordero Palacios (Ecuadorian Engineer, Physicist and Writer)
 - Carlos Cordovez Borja (Ecuadorian Engineer)
 - Francisco José Landín Otoya (Ecuadorian Engineer)
 - Federico Páez Chiriboga (Ecuadorian Engineer)
