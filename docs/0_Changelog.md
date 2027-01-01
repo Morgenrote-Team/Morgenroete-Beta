@@ -5,6 +5,7 @@ Changes:
 - Added DNA for Eugène Bourdon.
 - Added DNA for Henri Giffard.
 - Added DNA for Arthur Constantin Krebs.
+- Added DNA for Léon Delgrange.
 - Giffard can now also spawn as a Balloonist.
 
 Graphics:
