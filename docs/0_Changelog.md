@@ -15,4 +15,5 @@ Quality of Life:
 Characters:
 - Carlos Cordovez Borja (Ecuadorian Engineer)
 - Francisco José Landín Otoya (Ecuadorian Engineer)
+- Federico Páez Chiriboga (Ecuadorian Engineer)
 - Lucas Fernandez Peña (Venezuelan Engineer)
