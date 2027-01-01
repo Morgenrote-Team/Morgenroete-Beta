@@ -1,5 +1,8 @@
 Changelog for 2.9.3d "Tsiolkovsky"
 
+Compatibility:
+- added some built in compatibility with the Regional Power Grids Mod.
+
 Changes:
 -
 
