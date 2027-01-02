@@ -23,5 +23,5 @@ Characters:
 - Federico Páez Chiriboga (Ecuadorian Engineer)
 - Lucas Fernandez Peña (Venezuelan Engineer)
 - José Félix Merizalde (Colombian Physician)
-- Ezequiel Uricoechea and Rodríguez (Colombian Physician, Chemist and Geologist)
+- Ezequiel Uricoechea y Rodríguez (Colombian Physician, Chemist and Geologist)
 - Antonio Vargas Reyes (Colombian Physician)
