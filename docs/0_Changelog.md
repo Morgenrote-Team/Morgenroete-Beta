@@ -23,6 +23,7 @@ Characters:
 - Federico Páez Chiriboga (Ecuadorian Engineer)
 - Lucas Fernandez Peña (Venezuelan Engineer)
 - Benedicto Domínguez del Castillo (Colombian Astronomer)
+- Jorge Álvarez Lleras (Colombian Astronomer and Physicist)
 - José María González Benito (Colombian Astronomer and Physicist)
 - Jorge Bejarano (Colombian Physician)
 - Miguel Jiménez López (Colombian Physician)
