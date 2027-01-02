@@ -22,4 +22,8 @@ Characters:
 - Francisco José Landín Otoya (Ecuadorian Engineer)
 - Federico Páez Chiriboga (Ecuadorian Engineer)
 - Lucas Fernandez Peña (Venezuelan Engineer)
+- Jorge Bejarano (Colombian Physician)
+- Miguel Jiménez López (Colombian Physician)
 - José Félix Merizalde (Colombian Physician)
+- Ezequiel Uricoechea y Rodríguez (Colombian Physician, Chemist and Geologist)
+- Antonio Vargas Reyes (Colombian Physician)
